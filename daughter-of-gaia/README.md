@@ -184,3 +184,18 @@ Parti pris visuel : aucun trait de séparation, tout centré sauf la section
 - Une page « Le refuge » racontant l'histoire de chacun des sept chevaux recueillis.
 - Les photos définitives du domaine, une fois les aménagements terminés.
 - Le tarif à la journée pour les tournages.
+
+## Page d'invitation (`/invitation`)
+
+Invitation animée (enveloppe, cachet, domaine) servie telle quelle depuis
+`public/invitation/`, hors de l'application React. Un lien par invité :
+`https://www.daughterofgaia.com/invitation#prenom-nom`.
+
+- **Ajouter un invité** : liste `GUESTS` en bas de `public/invitation/invitation.js`
+  (nom affiché et nombre de places). Un invité absent de la liste fonctionne quand même :
+  son nom est déduit du lien.
+- **Textes de l'événement** (date, programme, prix, dress code…) : objet `content`
+  dans `DGInvite`, même fichier.
+- La page n'est pas référencée (`noindex`) et n'est pas dans le plan du site.
+- Le JS est dans un fichier séparé : la politique de sécurité de `vercel.json`
+  interdit le JS écrit directement dans la page.
