@@ -14,7 +14,7 @@ const P_DOMAINE = "/images/domaine-espace-couvert-jardin.jpg";
 const P_DOMAINE_SALON = "/images/domaine-salon-jardin.jpg";
 const P_GRANDE_JARDIN = "/images/grande-jardin-pas-japonais.jpg";
 const P_GRANDE_SOIR = "/images/grande-espace-couvert-soir.jpg";
-const P_HISTOIRE = "/images/histoire-cheval-lumiere.jpg";
+const P_HISTOIRE = "/images/histoire-cheval-contre-jour.jpg";
 const P_REFUGE = "/images/refuge-cheval-pie-galop.jpg";
 const P_REFUGE_TEL = "/images/refuge-tel-deux-chevaux.jpg";
 const P_G_BOXES = "/images/galerie-boxes.jpg";
@@ -149,7 +149,7 @@ fr: {
     p2: "Certains animaux y ont trouvé refuge, d'autres y sont nés. Tous font partie de l'histoire du domaine et de ce qui le rend si particulier.",
     p3: "Chaque espace a été imaginé avec cette même attention, pour accueillir des événements dans un cadre singulier tout en préservant l'équilibre et la tranquillité du lieu.",
     citation: "There are places you visit. And there are places you feel.",
-    alt: "Un cheval gris à contre-jour, une main tendue vers lui à travers les lauriers" },
+    alt: "Un cheval gris à contre-jour, les yeux fermés, aperçu à travers les lauriers" },
   experiences: { eyebrow: "Expériences", titre: "Ce que le domaine accueille", bientot: "bientôt",
     note: "Les événements en journée sont privilégiés, afin de préserver la tranquillité des animaux et du voisinage." },
   prestations: [
@@ -297,7 +297,7 @@ en: {
     p2: "Some animals found refuge here, others were born here. All of them are part of the estate's story and of what makes it so special.",
     p3: "Every space was designed with the same care, to host events in a distinctive setting while preserving the balance and tranquillity of the place.",
     citation: "There are places you visit. And there are places you feel.",
-    alt: "A grey horse against the light, a hand reaching out to it through the oleanders" },
+    alt: "A grey horse against the light, eyes closed, seen through the oleanders" },
   experiences: { eyebrow: "Experiences", titre: "What the estate hosts", bientot: "soon",
     note: "Daytime events are favoured, to preserve the peace of the animals and of the neighbourhood." },
   prestations: [
@@ -2221,7 +2221,7 @@ export default function App() {
         {/* L'image n'est plus agrandie au dela du cadre (reste de l'ancienne
             parallaxe, 64 px rognes en haut et en bas) : l'oreille du cheval
             n'est plus coupee. Version retouchee par la proprietaire (le bout
-            de tissu sur la joue est retire). */}
+            de tissu sur la joue et la main tendue sont retires). */}
         <VoletsReveal className={`${CADRE_LARGE} mt-14 sm:mt-20`}>
           <Photo src={P_HISTOIRE} alt={t.histoire.alt} className="w-full h-full" tone={2} pos="56% 32%" />
         </VoletsReveal>
