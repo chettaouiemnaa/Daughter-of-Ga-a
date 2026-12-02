@@ -2113,12 +2113,14 @@ export default function App() {
             Sur telephone, les photos vont d'un bord a l'autre, en 2/3, collees
             l'une a l'autre (pas de marge sur les cotes, donc pas d'espace au
             milieu non plus), a la demande de la proprietaire. Sur ordinateur,
-            les marges laterales sont gardees, donc l'espace de 18 px aussi. */}
+            les marges laterales sont gardees, donc l'espace de 18 px aussi.
+            Les deux volets s'ouvrent en meme temps (pas de delai sur la
+            seconde) : collees, elles se lisent comme une seule image. */}
         <div className="flex sm:gap-[18px] max-w-[1120px] mx-auto mt-16 sm:px-8">
           <VoletsReveal className="relative flex-1 aspect-[2/3] sm:aspect-[3/4] overflow-hidden">
             <Photo src={P_DOMAINE} alt={t.domaine.alt} className="w-full h-full" tone={1} pos="60% center" />
           </VoletsReveal>
-          <VoletsReveal delay={150} className="relative flex-1 aspect-[2/3] sm:aspect-[3/4] overflow-hidden">
+          <VoletsReveal className="relative flex-1 aspect-[2/3] sm:aspect-[3/4] overflow-hidden">
             <Photo src={P_DOMAINE_SALON} alt={t.domaine.alt2} className="w-full h-full" tone={1} pos="center 55%" />
           </VoletsReveal>
         </div>
