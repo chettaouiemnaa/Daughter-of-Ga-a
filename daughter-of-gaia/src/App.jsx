@@ -2109,12 +2109,14 @@ export default function App() {
         {/* Diptyque : deux photos verticales cote a cote, meme taille, fin
             espace couleur sable. L'espace couvert garde ainsi sa hauteur (en
             horizontal il perdait le toit et les pas japonais), et le salon de
-            jardin orange repond a cote. Choix de la proprietaire. */}
-        <div className="flex gap-2.5 sm:gap-[18px] max-w-[1120px] mx-auto mt-16 px-4 sm:px-8">
-          <VoletsReveal className="relative flex-1 aspect-[3/4] overflow-hidden">
+            jardin orange repond a cote. Choix de la proprietaire.
+            Sur telephone, les photos vont d'un bord a l'autre, en 2/3, avec
+            un espace de 6 px : plus grandes, a la demande de la proprietaire. */}
+        <div className="flex gap-1.5 sm:gap-[18px] max-w-[1120px] mx-auto mt-16 sm:px-8">
+          <VoletsReveal className="relative flex-1 aspect-[2/3] sm:aspect-[3/4] overflow-hidden">
             <Photo src={P_DOMAINE} alt={t.domaine.alt} className="w-full h-full" tone={1} pos="60% center" />
           </VoletsReveal>
-          <VoletsReveal delay={150} className="relative flex-1 aspect-[3/4] overflow-hidden">
+          <VoletsReveal delay={150} className="relative flex-1 aspect-[2/3] sm:aspect-[3/4] overflow-hidden">
             <Photo src={P_DOMAINE_SALON} alt={t.domaine.alt2} className="w-full h-full" tone={1} pos="center 55%" />
           </VoletsReveal>
         </div>
