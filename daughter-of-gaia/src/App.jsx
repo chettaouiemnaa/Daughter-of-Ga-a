@@ -11,6 +11,7 @@ import {
    ═══════════════════════════════════════════════════════════ */
 const P_OUVERTURE = "/images/ouverture-cheval-bar.jpg";
 const P_DOMAINE = "/images/domaine-espace-couvert-jardin.jpg";
+const P_DOMAINE_SALON = "/images/domaine-salon-jardin.jpg";
 const P_GRANDE_JARDIN = "/images/grande-jardin-pas-japonais.jpg";
 const P_GRANDE_SOIR = "/images/grande-espace-couvert-soir.jpg";
 const P_HISTOIRE = "/images/histoire-cheval-lumiere.jpg";
@@ -19,7 +20,6 @@ const P_G_BOXES = "/images/galerie-boxes.jpg";
 const P_G_PALMIER = "/images/galerie-palmier-bougainvilliers.jpg";
 const P_G_TERRASSE = "/images/galerie-terrasse-suspension.jpg";
 const P_G_CHEVAL_TERRASSE = "/images/galerie-cheval-terrasse.jpg";
-const P_G_SALON = "/images/galerie-salon-jardin-arbre.jpg";
 const P_G_ALLEE = "/images/galerie-allee-cheval.jpg";
 const P_G_COUPE = "/images/galerie-coupe-bois.jpg";
 const P_G_CHEVAUX_BOIS = "/images/galerie-chevaux-de-bois.jpg";
@@ -123,7 +123,8 @@ fr: {
   domaine: { eyebrow: "Le domaine", titre: "4 000 m² où la ville disparaît",
     texte: "Une propriété privée où la nature occupe toute sa place. Des espaces pensés pour recevoir, dans un environnement qui se prête aussi bien aux événements professionnels qu'aux célébrations privées.",
     citation: "Un domaine où la nature et l'art de recevoir se rencontrent.",
-    alt: "L'espace couvert au milieu du jardin, sous les arbres" },
+    alt: "L'espace couvert au milieu du jardin, sous les arbres",
+    alt2: "Le salon de jardin orangé autour du feu, devant le bar et l'espace couvert" },
   grandesPhotos: { jardin: "Le jardin et ses pas japonais, jusqu'à l'espace couvert", soir: "L'espace couvert éclairé à la tombée du jour" },
   espaces: [
     { t: "Le domaine", v: "4 000 m²" }, { t: "Espace aménagé", v: "650 m²" },
@@ -159,7 +160,7 @@ fr: {
   galerie: { eyebrow: "Galerie", titre: "Le domaine en images", faire: "Faites défiler",
     suivante: "Photo suivante", precedente: "Photo précédente",
     legendes: ["Ils sont chez eux, à la porte de leurs boxes", "Un palmier entre les bougainvilliers", "La terrasse et sa grande suspension",
-      "Un cheval traverse la terrasse de l'espace couvert", "Le salon de jardin autour du feu, devant l'espace couvert", "Un cheval au bout de l'allée",
+      "Un cheval traverse la terrasse de l'espace couvert", "Un cheval au bout de l'allée",
       "Une coupe sculptée posée sur le bois", "Chevaux de bois à la fenêtre du salon",
       "Le bar, le soir", "L'espace couvert, le soir"] },
   refuge: { eyebrow: "Le refuge", titre: "Leur maison, avant tout.",
@@ -262,7 +263,8 @@ en: {
   domaine: { eyebrow: "The estate", titre: "4,000 m² where the city disappears",
     texte: "A private estate where nature has all the room it needs. Spaces designed for hosting, in a setting suited as much to professional events as to private celebrations.",
     citation: "An estate where nature and the art of hosting meet.",
-    alt: "The covered space in the middle of the garden, under the trees" },
+    alt: "The covered space in the middle of the garden, under the trees",
+    alt2: "The orange garden lounge around the fire, in front of the bar and the covered space" },
   grandesPhotos: { jardin: "The garden and its stepping stones, leading to the covered space", soir: "The covered space lit at dusk" },
   espaces: [
     { t: "The estate", v: "4 000 m²" }, { t: "Landscaped area", v: "650 m²" },
@@ -298,7 +300,7 @@ en: {
   galerie: { eyebrow: "Gallery", titre: "The estate in pictures", faire: "Scroll across",
     suivante: "Next photo", precedente: "Previous photo",
     legendes: ["They are at home, at the doors of their stalls", "A palm tree among the bougainvillea", "The terrace and its large pendant light",
-      "A horse crossing the terrace of the covered space", "The garden lounge around the fire, in front of the covered space", "A horse at the end of the path",
+      "A horse crossing the terrace of the covered space", "A horse at the end of the path",
       "A carved bowl resting on wood", "Wooden horses in the lounge window",
       "The bar at night", "The covered space at night"] },
   refuge: { eyebrow: "The sanctuary", titre: "Their home, above all.",
@@ -858,7 +860,7 @@ function MaskText({ children, delay = 0, className = "", style = {} }) {
 
 /* Image révélée par deux volets qui s'écartent */
 /* Cadre commun a toutes les grandes photos horizontales de l'accueil
-   (domaine, histoire, grandes photos) : le meme format partout, demande de
+   (histoire, grandes photos) : le meme format partout, demande de
    la proprietaire. Meme hauteur que la photo des tournages. */
 const CADRE_LARGE = "relative w-full h-[56vh] sm:h-[70vh] overflow-hidden";
 
@@ -2100,13 +2102,18 @@ export default function App() {
           </Reveal>
         </div>
 
-        {/* Meme cadre que toutes les grandes photos horizontales du site
-            (CADRE_LARGE) : toute la largeur, 56 % de la hauteur d'ecran sur
-            telephone, 70 % sur ordinateur. Source en 2400 px de large. */}
-        <VoletsReveal className={`${CADRE_LARGE} mt-16`}>
-          <LumiereFiltree />
-          <Photo src={P_DOMAINE} alt={t.domaine.alt} className="w-full h-full" tone={1} pos="60% 28%" />
-        </VoletsReveal>
+        {/* Diptyque : deux photos verticales cote a cote, meme taille, fin
+            espace couleur sable. L'espace couvert garde ainsi sa hauteur (en
+            horizontal il perdait le toit et les pas japonais), et le salon de
+            jardin orange repond a cote. Choix de la proprietaire. */}
+        <div className="flex gap-2.5 sm:gap-[18px] max-w-[1120px] mx-auto mt-16 px-4 sm:px-8">
+          <VoletsReveal className="relative flex-1 aspect-[3/4] overflow-hidden">
+            <Photo src={P_DOMAINE} alt={t.domaine.alt} className="w-full h-full" tone={1} pos="60% center" />
+          </VoletsReveal>
+          <VoletsReveal delay={150} className="relative flex-1 aspect-[3/4] overflow-hidden">
+            <Photo src={P_DOMAINE_SALON} alt={t.domaine.alt2} className="w-full h-full" tone={1} pos="center 55%" />
+          </VoletsReveal>
+        </div>
 
         <div className="relative max-w-5xl mx-auto px-8 mt-16">
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-y-14 gap-x-8 max-w-3xl mx-auto">
@@ -2262,15 +2269,14 @@ export default function App() {
           { src: P_G_PALMIER, l: t.galerie.legendes[1], pos: "center 55%" },
           { src: P_G_TERRASSE, l: t.galerie.legendes[2], pos: "center 40%" },
           { src: P_G_CHEVAL_TERRASSE, l: t.galerie.legendes[3], pos: "center 60%" },
-          { src: P_G_SALON, l: t.galerie.legendes[4], pos: "center 55%" },
-          { src: P_G_ALLEE, l: t.galerie.legendes[5], pos: "center 50%" },
+          { src: P_G_ALLEE, l: t.galerie.legendes[4], pos: "center 50%" },
           /* Photo en paysage : sur telephone elle garde un cadre 4/3
              (mw/mh) ; sur ordinateur, le cadre 3:4 commun est cale par opos
              sur le coin du bar. */
-          { src: P_G_COUPE, l: t.galerie.legendes[6], pos: "center 50%" },
-          { src: P_G_CHEVAUX_BOIS, l: t.galerie.legendes[7], pos: "center 55%" },
-          { src: P_G_BAR, l: t.galerie.legendes[8], pos: "center", opos: "42% center", mw: "86vw", mh: "64.5vw" },
-          { src: P_G_SOIR, l: t.galerie.legendes[9], pos: "center 60%" },
+          { src: P_G_COUPE, l: t.galerie.legendes[5], pos: "center 50%" },
+          { src: P_G_CHEVAUX_BOIS, l: t.galerie.legendes[6], pos: "center 55%" },
+          { src: P_G_BAR, l: t.galerie.legendes[7], pos: "center", opos: "42% center", mw: "86vw", mh: "64.5vw" },
+          { src: P_G_SOIR, l: t.galerie.legendes[8], pos: "center 60%" },
         ]} />
       </section>
 
