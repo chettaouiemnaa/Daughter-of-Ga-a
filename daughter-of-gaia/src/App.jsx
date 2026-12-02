@@ -19,6 +19,9 @@ const P_REFUGE = "/images/refuge-cheval-pie-galop.jpg";
 const P_REFUGE_TEL = "/images/refuge-tel-deux-chevaux.jpg";
 const P_G_BOXES = "/images/galerie-boxes.jpg";
 const P_G_PALMIER = "/images/galerie-palmier-bougainvilliers.jpg";
+const P_G_PALMIER_JARDIN = "/images/galerie-palmier-jardin.jpg";
+const P_G_PALMIER_CIEL = "/images/galerie-palmier-ciel.jpg";
+const P_G_JARDIN_LUNE = "/images/galerie-jardin-lune.jpg";
 const P_G_TERRASSE = "/images/galerie-terrasse-suspension.jpg";
 const P_G_CHEVAL_TERRASSE = "/images/galerie-cheval-terrasse.jpg";
 const P_G_ALLEE = "/images/galerie-allee-cheval.jpg";
@@ -161,10 +164,10 @@ fr: {
   bandeau: ["Respect du vivant", "Animaux sauvés", "Nature préservée", "Domaine privatisable", "Sur réservation"],
   galerie: { eyebrow: "Galerie", titre: "Le domaine en images", faire: "Faites défiler",
     suivante: "Photo suivante", precedente: "Photo précédente",
-    legendes: ["Ils sont chez eux, à la porte de leurs boxes", "Un palmier entre les bougainvilliers", "La terrasse et sa grande suspension",
-      "Un cheval traverse la terrasse de l'espace couvert", "Un cheval au bout de l'allée",
-      "Une coupe sculptée posée sur le bois", "Chevaux de bois à la fenêtre du salon",
-      "Le bar, le soir", "Un cheval alezan et un cheval gris devant l'espace couvert"] },
+    legendes: ["Ils sont chez eux, à la porte de leurs boxes", "Un palmier entre les bougainvilliers", "Un cheval traverse la terrasse de l'espace couvert",
+      "La terrasse et sa grande suspension", "Un palmier veille sur le jardin et son salon", "Un cheval au bout de l'allée",
+      "Le bar, le soir", "Un palmier vu d'en bas, sur le ciel bleu", "Chevaux de bois à la fenêtre du salon",
+      "Une coupe sculptée posée sur le bois", "Le jardin la nuit, sous la lune", "Un cheval alezan et un cheval gris devant l'espace couvert"] },
   refuge: { eyebrow: "Le refuge", titre: "Leur maison, avant tout.",
     p1: "Daughter of Gaïa est aussi un refuge pour les chevaux, les chiens et les autres animaux qui y vivent. Certains ont été recueillis et soignés, d'autres y ont vu le jour. Chacun a son histoire et tous partagent aujourd'hui un environnement où leur bien-être est une priorité.",
     p2: "Au fil du temps, plusieurs chevaux ont retrouvé un nouveau foyer après avoir été remis sur pied. D'autres continuent de vivre paisiblement sur le domaine, à leur propre rythme.",
@@ -302,10 +305,10 @@ en: {
   bandeau: ["Respect for the living", "Rescued animals", "Protected nature", "Exclusive hire", "By reservation"],
   galerie: { eyebrow: "Gallery", titre: "The estate in pictures", faire: "Scroll across",
     suivante: "Next photo", precedente: "Previous photo",
-    legendes: ["They are at home, at the doors of their stalls", "A palm tree among the bougainvillea", "The terrace and its large pendant light",
-      "A horse crossing the terrace of the covered space", "A horse at the end of the path",
-      "A carved bowl resting on wood", "Wooden horses in the lounge window",
-      "The bar at night", "A chestnut horse and a grey horse in front of the covered space"] },
+    legendes: ["They are at home, at the doors of their stalls", "A palm tree among the bougainvillea", "A horse crossing the terrace of the covered space",
+      "The terrace and its large pendant light", "A palm tree watching over the garden and its lounge", "A horse at the end of the path",
+      "The bar at night", "A palm tree seen from below against the blue sky", "Wooden horses in the lounge window",
+      "A carved bowl resting on wood", "The garden at night, under the moon", "A chestnut horse and a grey horse in front of the covered space"] },
   refuge: { eyebrow: "The sanctuary", titre: "Their home, above all.",
     p1: "Daughter of Gaïa is also a sanctuary for the horses, dogs and other animals that live here. Some were taken in and cared for, others were born here. Each has its own story, and all of them now share surroundings where their wellbeing comes first.",
     p2: "Over time, several horses have found a new home once back on their feet. Others continue to live peacefully on the estate, at their own pace.",
@@ -2275,21 +2278,25 @@ export default function App() {
           </Reveal>
         </div>
         <GalerieHorizontale label={t.galerie.titre} suivante={t.galerie.suivante} precedente={t.galerie.precedente} items={[
+          /* Rythme voulu par la proprietaire : jamais deux photos de chevaux
+             a la suite, un cheval puis un lieu ; la galerie commence et finit
+             par les chevaux. */
           { src: P_G_BOXES, l: t.galerie.legendes[0], pos: "center 45%" },
           { src: P_G_PALMIER, l: t.galerie.legendes[1], pos: "center 55%" },
-          { src: P_G_TERRASSE, l: t.galerie.legendes[2], pos: "center 40%" },
-          { src: P_G_CHEVAL_TERRASSE, l: t.galerie.legendes[3], pos: "center 60%" },
-          { src: P_G_ALLEE, l: t.galerie.legendes[4], pos: "center 50%" },
-          { src: P_G_COUPE, l: t.galerie.legendes[5], pos: "center 50%" },
-          { src: P_G_CHEVAUX_BOIS, l: t.galerie.legendes[6], pos: "center 55%" },
+          { src: P_G_CHEVAL_TERRASSE, l: t.galerie.legendes[2], pos: "center 60%" },
+          { src: P_G_TERRASSE, l: t.galerie.legendes[3], pos: "center 40%" },
+          { src: P_G_PALMIER_JARDIN, l: t.galerie.legendes[4], pos: "center 60%" },
+          { src: P_G_ALLEE, l: t.galerie.legendes[5], pos: "center 50%" },
           /* Le bar en paysage reste sur ordinateur (cadre 3:4 commun, cale
              par opos sur le coin du bar). Sur telephone, ou toutes les photos
              sont verticales, il est remplace par le bar le soir en portrait
              (msrc), pour garder un seul format. */
-          { src: P_G_BAR, msrc: P_G_BAR_TEL, l: t.galerie.legendes[7], opos: "42% center", mpos: "center 55%" },
-          /* L'espace couvert la nuit faisait doublon avec la grande photo du
-             soir : place aux chevaux, de jour. */
-          { src: P_G_CHEVAUX_COUVERT, l: t.galerie.legendes[8], pos: "center 60%" },
+          { src: P_G_BAR, msrc: P_G_BAR_TEL, l: t.galerie.legendes[6], opos: "42% center", mpos: "center 55%" },
+          { src: P_G_PALMIER_CIEL, l: t.galerie.legendes[7], pos: "center 45%" },
+          { src: P_G_CHEVAUX_BOIS, l: t.galerie.legendes[8], pos: "center 55%" },
+          { src: P_G_COUPE, l: t.galerie.legendes[9], pos: "center 50%" },
+          { src: P_G_JARDIN_LUNE, l: t.galerie.legendes[10], pos: "center 55%" },
+          { src: P_G_CHEVAUX_COUVERT, l: t.galerie.legendes[11], pos: "center 60%" },
         ]} />
       </section>
 
