@@ -10,7 +10,9 @@ import {
    servies depuis /public/images.
    ═══════════════════════════════════════════════════════════ */
 const P_OUVERTURE = "/images/ouverture-cheval-bar.jpg";
-const P_DOMAINE = "/images/domaine-jardin-pas-japonais.jpg";
+const P_DOMAINE = "/images/domaine-espace-couvert-jardin.jpg";
+const P_GRANDE_JARDIN = "/images/grande-jardin-pas-japonais.jpg";
+const P_GRANDE_SOIR = "/images/grande-espace-couvert-soir.jpg";
 const P_HISTOIRE = "/images/histoire-cheval-lumiere.jpg";
 const P_REFUGE = "/images/refuge-cheval-pie-galop.jpg";
 const P_G_BOXES = "/images/galerie-boxes.jpg";
@@ -19,7 +21,6 @@ const P_G_TERRASSE = "/images/galerie-terrasse-suspension.jpg";
 const P_G_CHEVAL_TERRASSE = "/images/galerie-cheval-terrasse.jpg";
 const P_G_SALON = "/images/galerie-salon-jardin-arbre.jpg";
 const P_G_ALLEE = "/images/galerie-allee-cheval.jpg";
-const P_G_ESPACE_COUVERT = "/images/galerie-espace-couvert-jardin.jpg";
 const P_G_COUPE = "/images/galerie-coupe-bois.jpg";
 const P_G_CHEVAUX_BOIS = "/images/galerie-chevaux-de-bois.jpg";
 const P_G_BAR = "/images/galerie-bar-soir.jpg";
@@ -122,7 +123,8 @@ fr: {
   domaine: { eyebrow: "Le domaine", titre: "4 000 m² où la ville disparaît",
     texte: "Une propriété privée où la nature occupe toute sa place. Des espaces pensés pour recevoir, dans un environnement qui se prête aussi bien aux événements professionnels qu'aux célébrations privées.",
     citation: "Un domaine où la nature et l'art de recevoir se rencontrent.",
-    alt: "Le jardin et ses pas japonais, jusqu'à l'espace couvert" },
+    alt: "L'espace couvert au milieu du jardin, sous les arbres" },
+  grandesPhotos: { jardin: "Le jardin et ses pas japonais, jusqu'à l'espace couvert", soir: "L'espace couvert éclairé à la tombée du jour" },
   espaces: [
     { t: "Le domaine", v: "4 000 m²" }, { t: "Espace aménagé", v: "650 m²" },
     { t: "Espace couvert", v: "135 m²" }, { t: "Capacité d'accueil", v: "100 invités" },
@@ -158,7 +160,7 @@ fr: {
     suivante: "Photo suivante", precedente: "Photo précédente",
     legendes: ["Ils sont chez eux, à la porte de leurs boxes", "Un palmier entre les bougainvilliers", "La terrasse et sa grande suspension",
       "Un cheval traverse la terrasse de l'espace couvert", "Le salon de jardin autour du feu, devant l'espace couvert", "Un cheval au bout de l'allée",
-      "L'espace couvert au milieu du jardin", "Une coupe sculptée posée sur le bois", "Chevaux de bois à la fenêtre du salon",
+      "Une coupe sculptée posée sur le bois", "Chevaux de bois à la fenêtre du salon",
       "Le bar, le soir", "L'espace couvert, le soir"] },
   refuge: { eyebrow: "Le refuge", titre: "Leur maison, avant tout.",
     p1: "Daughter of Gaïa est aussi un refuge pour les chevaux, les chiens et les autres animaux qui y vivent. Certains ont été recueillis et soignés, d'autres y ont vu le jour. Chacun a son histoire et tous partagent aujourd'hui un environnement où leur bien-être est une priorité.",
@@ -260,7 +262,8 @@ en: {
   domaine: { eyebrow: "The estate", titre: "4,000 m² where the city disappears",
     texte: "A private estate where nature has all the room it needs. Spaces designed for hosting, in a setting suited as much to professional events as to private celebrations.",
     citation: "An estate where nature and the art of hosting meet.",
-    alt: "The garden and its stepping stones, leading to the covered space" },
+    alt: "The covered space in the middle of the garden, under the trees" },
+  grandesPhotos: { jardin: "The garden and its stepping stones, leading to the covered space", soir: "The covered space lit at dusk" },
   espaces: [
     { t: "The estate", v: "4 000 m²" }, { t: "Landscaped area", v: "650 m²" },
     { t: "Covered space", v: "135 m²" }, { t: "Guest capacity", v: "100 guests" },
@@ -296,7 +299,7 @@ en: {
     suivante: "Next photo", precedente: "Previous photo",
     legendes: ["They are at home, at the doors of their stalls", "A palm tree among the bougainvillea", "The terrace and its large pendant light",
       "A horse crossing the terrace of the covered space", "The garden lounge around the fire, in front of the covered space", "A horse at the end of the path",
-      "The covered space in the middle of the garden", "A carved bowl resting on wood", "Wooden horses in the lounge window",
+      "A carved bowl resting on wood", "Wooden horses in the lounge window",
       "The bar at night", "The covered space at night"] },
   refuge: { eyebrow: "The sanctuary", titre: "Their home, above all.",
     p1: "Daughter of Gaïa is also a sanctuary for the horses, dogs and other animals that live here. Some were taken in and cared for, others were born here. Each has its own story, and all of them now share surroundings where their wellbeing comes first.",
@@ -854,6 +857,20 @@ function MaskText({ children, delay = 0, className = "", style = {} }) {
 }
 
 /* Image révélée par deux volets qui s'écartent */
+/* Grande photo pleine largeur, sans texte : une respiration entre deux
+   sections. Meme hauteur que la photo des tournages, meme ouverture en
+   volets. */
+function GrandePhoto({ src, alt, pos = "center" }) {
+  return (
+    <figure className="m-0">
+      <VoletsReveal className="relative w-full h-[56vh] sm:h-[70vh] overflow-hidden">
+        <img src={src} alt={alt} loading="lazy" decoding="async"
+          className="w-full h-full object-cover" style={{ objectPosition: pos }} />
+      </VoletsReveal>
+    </figure>
+  );
+}
+
 function VoletsReveal({ children, delay = 0, className = "" }) {
   const ref = useRef(null);
   const [seen, setSeen] = useState(false);
@@ -2058,6 +2075,9 @@ export default function App() {
         </div>
       </section>
 
+      {/* ── GRANDE PHOTO : LE JARDIN ── */}
+      <GrandePhoto src={P_GRANDE_JARDIN} alt={t.grandesPhotos.jardin} pos="72% center" />
+
       {/* ── LE DOMAINE ── */}
       <section id="domaine" className="relative py-24">
         <FondAbstrait intensite={0.55} />
@@ -2086,7 +2106,7 @@ export default function App() {
             lieu de 1 040, de la fenetre entiere aux sabots des trois chevaux. */}
         <VoletsReveal className="relative mx-auto mt-16 w-full max-w-[780px] aspect-[3/4] lg:aspect-[5/4] overflow-hidden">
           <LumiereFiltree />
-          <Photo src={P_DOMAINE} alt={t.domaine.alt} className="w-full h-full" tone={1} pos="85% center" />
+          <Photo src={P_DOMAINE} alt={t.domaine.alt} className="w-full h-full" tone={1} pos="58% center" />
         </VoletsReveal>
 
         <div className="relative max-w-5xl mx-auto px-8 mt-16">
@@ -2243,14 +2263,13 @@ export default function App() {
           { src: P_G_CHEVAL_TERRASSE, l: t.galerie.legendes[3], pos: "center 60%" },
           { src: P_G_SALON, l: t.galerie.legendes[4], pos: "center 55%" },
           { src: P_G_ALLEE, l: t.galerie.legendes[5], pos: "center 50%" },
-          /* Photos en paysage : sur telephone elles gardent un cadre 4/3
+          /* Photo en paysage : sur telephone elle garde un cadre 4/3
              (mw/mh) ; sur ordinateur, le cadre 3:4 commun est cale par opos
-             sur le sujet (l'espace couvert, le coin du bar). */
-          { src: P_G_ESPACE_COUVERT, l: t.galerie.legendes[6], pos: "center", opos: "66% center", mw: "86vw", mh: "64.5vw" },
-          { src: P_G_COUPE, l: t.galerie.legendes[7], pos: "center 50%" },
-          { src: P_G_CHEVAUX_BOIS, l: t.galerie.legendes[8], pos: "center 55%" },
-          { src: P_G_BAR, l: t.galerie.legendes[9], pos: "center", opos: "42% center", mw: "86vw", mh: "64.5vw" },
-          { src: P_G_SOIR, l: t.galerie.legendes[10], pos: "center 60%" },
+             sur le coin du bar. */
+          { src: P_G_COUPE, l: t.galerie.legendes[6], pos: "center 50%" },
+          { src: P_G_CHEVAUX_BOIS, l: t.galerie.legendes[7], pos: "center 55%" },
+          { src: P_G_BAR, l: t.galerie.legendes[8], pos: "center", opos: "42% center", mw: "86vw", mh: "64.5vw" },
+          { src: P_G_SOIR, l: t.galerie.legendes[9], pos: "center 60%" },
         ]} />
       </section>
 
@@ -2422,6 +2441,9 @@ export default function App() {
           )}
         </Reveal>
       </section>
+
+      {/* ── GRANDE PHOTO : LE SOIR ── */}
+      <GrandePhoto src={P_GRANDE_SOIR} alt={t.grandesPhotos.soir} pos="center 60%" />
 
       {/* ── FAQ ── */}
       <section id="faq" className="relative max-w-2xl mx-auto px-8 py-28 text-center">
