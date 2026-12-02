@@ -59,6 +59,11 @@ const DECOR_IMG = [
    l'autre, ce qui donne au passage sa couleur à la page. */
 const A_TERRE = "#97543E";
 const A_OLIVE = "#626A4E";
+/* Texte courant : l'encre de la charte (#2B2118) posée à 85 % sur le sable.
+   Un ton plus foncé que l'ancien #5a4f42, pour la lecture sur téléphone. */
+const C_TEXTE = "#483E34";
+/* Date déjà réservée dans le calendrier public (même brun que le filet des champs). */
+const C_RESERVE = "#8C816D";
 
 const MOIS = {
   fr: ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"],
@@ -110,9 +115,10 @@ const ID_CHAMP = { date: "champ-date", name: "champ-nom", email: "champ-email", 
 const T = {
 fr: {
   hero: { sur: "Private Experiences \u00a0•\u00a0 By Reservation",
-    sur1: "Private Experiences", sur2: "By Reservation",
+    sur1: "Private Experiences", sur2: "By Reservation", lieu: "Tunis",
     alt: "Un cheval alezan regarde par la fenêtre du bar de l'espace couvert",
-    accroche: "Un domaine privé où chaque expérience célèbre le vivant.",
+    accroche: "Un domaine privé où la ville disparaît.",
+    description: "Réceptions privées, événements professionnels et expériences exclusives, aux portes de La Marsa.",
     btn1: "Découvrir le domaine", btn2: "Demander un devis" },
   nav: { domaine: "Le domaine", histoire: "Histoire", experiences: "Expériences", galerie: "Galerie",
     refuge: "Le refuge", tournages: "Tournages", dispo: "Disponibilités", devis: "Devis",
@@ -175,7 +181,9 @@ fr: {
     liste: ["Rencontres laissées à leur initiative", "Observation respectueuse, à distance", "Niveaux sonores et horaires encadrés", "Espaces de repos préservés"],
     alt: "Un cheval pie au galop dans le paddock",
     altTel: "Un cheval alezan et un cheval gris côte à côte dans le paddock" },
-  dispo: { eyebrow: "Disponibilités", titre: "Choisissez une date", note: "Les dates barrées sont déjà réservées" },
+  dispo: { eyebrow: "Disponibilités", titre: "Vérifiez la disponibilité du domaine",
+    libre: "Disponible", reservee: "Déjà réservée",
+    note: "Sélectionnez une date libre, elle s'ajoute à votre demande de devis. Nous confirmons ensuite la réservation avec vous." },
   devis: { eyebrow: "Demande de devis", titre: "Parlez-nous\nde votre projet",
     texte: "Chaque événement est étudié individuellement. Décrivez-nous ce que vous imaginez, nous revenons vers vous avec une proposition adaptée.",
     date: "Date souhaitée", datePh: "Sélectionnez une date dans le calendrier",
@@ -251,9 +259,10 @@ fr: {
 },
 en: {
   hero: { sur: "Private Experiences \u00a0•\u00a0 By Reservation",
-    sur1: "Private Experiences", sur2: "By Reservation",
+    sur1: "Private Experiences", sur2: "By Reservation", lieu: "Tunis",
     alt: "A chestnut horse looking in through the bar window of the covered space",
-    accroche: "A private estate where every experience celebrates the living.",
+    accroche: "A private estate where the city disappears.",
+    description: "Private receptions, corporate events and exclusive experiences, on the doorstep of La Marsa.",
     btn1: "Discover the estate", btn2: "Request a quote" },
   nav: { domaine: "The estate", histoire: "Story", experiences: "Experiences", galerie: "Gallery",
     refuge: "The sanctuary", tournages: "Filming", dispo: "Availability", devis: "Quote",
@@ -316,7 +325,9 @@ en: {
     liste: ["Encounters left to their initiative", "Respectful observation, from a distance", "Sound levels and hours kept in check", "Resting areas preserved"],
     alt: "A piebald horse galloping in the paddock",
     altTel: "A chestnut horse and a grey horse side by side in the paddock" },
-  dispo: { eyebrow: "Availability", titre: "Choose a date", note: "Crossed-out dates are already booked" },
+  dispo: { eyebrow: "Availability", titre: "Check the estate's availability",
+    libre: "Available", reservee: "Already booked",
+    note: "Select an available date and it is added to your quote request. We then confirm the booking with you." },
   devis: { eyebrow: "Request a quote", titre: "Tell us\nabout your project",
     texte: "Every event is considered individually. Describe what you have in mind and we will come back to you with a tailored proposal.",
     date: "Preferred date", datePh: "Select a date in the calendar",
@@ -1197,7 +1208,7 @@ function Calendrier({ blocked, onDayClick, admin = false, lang = "fr" }) {
           className="flex items-center justify-center w-11 h-11 -mr-2 disabled:opacity-25 transition-transform hover:translate-x-1" aria-label="Mois suivant"><ChevronRight size={18} /></button>
       </div>
       <div className="grid grid-cols-7 mb-3">
-        {JOURS_L.map((d, i) => <span key={i} className="mono text-[9px] text-center tracking-widest" style={{ color: "#6D6654" }}>{d}</span>)}
+        {JOURS_L.map((d, i) => <span key={i} className="mono text-[9px] text-center tracking-widest" style={{ color: "#5a4f42" }}>{d}</span>)}
       </div>
       <div className="grid grid-cols-7 gap-y-1 pb-6 transition-opacity duration-200" style={{ opacity: fade ? 0 : 1 }}>
         {cells.map((d, i) => {
@@ -1212,7 +1223,9 @@ function Calendrier({ blocked, onDayClick, admin = false, lang = "fr" }) {
               disabled={isPast || (!admin && isBlocked)} className="day-cell fu aspect-square text-sm body-font relative"
               style={{
                 animationDelay: `${i * 14}ms`, animationDuration: ".8s",
-                color: isPast ? "#c2b79f" : isBlocked ? (admin ? "#B5654A" : "#c2b79f") : "#2B2118",
+                /* Réservée : barrée, dans le brun des filets du formulaire,
+                   pour se distinguer des jours passés, plus pâles. */
+                color: isPast ? "#c2b79f" : isBlocked ? (admin ? "#B5654A" : C_RESERVE) : "#2B2118",
                 textDecoration: isBlocked && !admin && !isPast ? "line-through" : "none",
                 cursor: isPast || (!admin && isBlocked) ? "not-allowed" : "pointer",
                 fontWeight: isBlocked && admin && !isPast ? 600 : 400,
@@ -1230,13 +1243,13 @@ function FaqItem({ q, r, i }) {
     <Reveal delay={i * 60}>
       <div>
         <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-center gap-4 py-5 group">
-          <span className="body-font text-[15px]">{q}</span>
+          <span className="body-font texte-sm text-[15px]">{q}</span>
           <span className="shrink-0 transition-transform duration-500" style={{ color: "#B5654A", transform: open ? "rotate(180deg)" : "none" }}>
             {open ? <Minus size={14} /> : <Plus size={14} />}
           </span>
         </button>
         <div style={{ maxHeight: open ? 260 : 0, opacity: open ? 1 : 0, overflow: "hidden", transition: "max-height .6s cubic-bezier(.22,1,.36,1), opacity .5s" }}>
-          <p className="body-font pb-8 leading-relaxed max-w-md mx-auto" style={{ color: "#5a4f42" }}>{r}</p>
+          <p className="body-font texte pb-8 leading-relaxed max-w-md mx-auto" style={{ color: C_TEXTE }}>{r}</p>
         </div>
       </div>
     </Reveal>
@@ -1638,14 +1651,21 @@ export default function App() {
       .champ-type-vide{color:#6D6654;}
       .champ-type-vide option{color:#2B2118;}
 
-      /* Les mentions à 9-10px sont illisibles sur téléphone. Relevées au
-         minimum lisible sur petit écran seulement : le rendu bureau,
-         où la distance de lecture est plus grande, reste inchangé. */
+      /* Lisibilité sur téléphone. Les petites mentions en capitales passent
+         à 12 px, leur interlettrage est resserré, les textes courants passent
+         à 17 px (16 px pour les notes et les champs du formulaire, ce qui
+         évite aussi le zoom automatique d'iOS). Le rendu ordinateur, où la
+         distance de lecture est plus grande, reste inchangé. */
       @media (max-width:640px){
-        .text-\\[8px\\]{font-size:11px;}
-        .text-\\[9px\\]{font-size:11px;}
-        .text-\\[10px\\]{font-size:11px;}
+        .text-\\[8px\\],.text-\\[9px\\],.text-\\[10px\\],.text-\\[11px\\]{font-size:12px;}
+        .mono.uppercase{letter-spacing:.16em;}
+        .body-font.uppercase{letter-spacing:.18em;}
+        .texte{font-size:17px;line-height:1.7;}
+        .texte-sm{font-size:16px;line-height:1.65;}
       }
+      /* Boutons du hero : même hauteur, même largeur, zone de toucher large. */
+      .bouton-hero{min-height:54px;}
+      @media (min-width:640px){.bouton-hero{min-width:290px;}}
       input:focus,select:focus,textarea:focus{outline:none;border-color:#626A4E !important;}
       ::selection{background:#B5654A;color:#F6F1E7;}
       @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition-duration:.01ms !important;}}
@@ -1722,7 +1742,7 @@ export default function App() {
             <>
               <Eyebrow>{t.admin.dispo}</Eyebrow>
               <h1 className="display text-4xl mb-4" style={{ fontWeight: 300 }}>{t.admin.bloquer}</h1>
-              <p className="body-font text-sm mb-10 max-w-lg" style={{ color: "#5a4f42" }}>
+              <p className="body-font texte-sm text-sm mb-10 max-w-lg" style={{ color: C_TEXTE }}>
                 {t.admin.aide}
               </p>
               {loading ? <Loader2 className="animate-spin" color="#B5654A" /> : <Calendrier blocked={blocked} admin lang={lang} onDayClick={toggleBlocked} />}
@@ -1730,7 +1750,7 @@ export default function App() {
               {adminErreur && <p className="body-font text-sm mt-3" style={{ color: "#97543E" }} role="alert">{adminErreur}</p>}
               <div className="mt-12 max-w-xl">
                 <p className="mono text-[10px] uppercase tracking-[0.25em] mb-4" style={{ color: "#626A4E" }}>{t.admin.bloquees} ({blocked.size})</p>
-                {blocked.size === 0 ? <p className="body-font text-sm" style={{ color: "#5a4f42" }}>{t.admin.aucune}</p> : (
+                {blocked.size === 0 ? <p className="body-font texte-sm text-sm" style={{ color: C_TEXTE }}>{t.admin.aucune}</p> : (
                   <div className="flex flex-wrap gap-2">
                     {[...blocked].sort().map((k) => { const [y, m, d] = k.split("-");
                       return <button key={k} onClick={() => toggleBlocked(k)} className="mono text-[10px] px-3 py-1.5 transition-colors hover:opacity-70"
@@ -1834,7 +1854,7 @@ export default function App() {
               </WordReveal>
             </Reveal>
             <Reveal delay={350}>
-              <p className="body-font mt-10 max-w-xl mx-auto leading-relaxed" style={{ color: "#5a4f42" }}>
+              <p className="body-font texte mt-10 max-w-xl mx-auto leading-relaxed" style={{ color: C_TEXTE }}>
                 {t.tournages.intro}
               </p>
             </Reveal>
@@ -1861,7 +1881,7 @@ export default function App() {
                   <div className="max-w-2xl mx-auto px-8 mt-10 text-center">
                     <span className="mono text-[10px]" style={{ color: A_TERRE }}>{d.n}</span>
                     <h3 className="display text-2xl sm:text-4xl mt-3 mb-4" style={{ fontWeight: 300 }}>{d.t}</h3>
-                    <p className="body-font leading-relaxed max-w-xl mx-auto" style={{ color: "#5a4f42" }}>{d.d}</p>
+                    <p className="body-font texte leading-relaxed max-w-xl mx-auto" style={{ color: C_TEXTE }}>{d.d}</p>
                   </div>
                 </Reveal>
               </div>
@@ -1878,10 +1898,10 @@ export default function App() {
               {t.tournages.maisonT}
             </WordReveal>
             <Reveal delay={200}>
-              <p className="body-font leading-relaxed max-w-xl mx-auto" style={{ color: "#5a4f42" }}>
+              <p className="body-font texte leading-relaxed max-w-xl mx-auto" style={{ color: C_TEXTE }}>
                 {t.tournages.maison1}
               </p>
-              <p className="body-font leading-relaxed max-w-xl mx-auto mt-6" style={{ color: "#5a4f42" }}>
+              <p className="body-font texte leading-relaxed max-w-xl mx-auto mt-6" style={{ color: C_TEXTE }}>
                 {t.tournages.maison2}
               </p>
             </Reveal>
@@ -1902,13 +1922,13 @@ export default function App() {
                   <div className="text-center">
                     <span className="mono text-[10px]" style={{ color: A_TERRE }}>{String(i + 1).padStart(2, "0")}</span>
                     <h3 className="display text-2xl mt-4 mb-3" style={{ fontWeight: 400 }}>{a.t}</h3>
-                    <p className="body-font leading-relaxed" style={{ color: "#5a4f42" }}>{a.d}</p>
+                    <p className="body-font texte leading-relaxed" style={{ color: C_TEXTE }}>{a.d}</p>
                   </div>
                 </Reveal>
               ))}
             </div>
             <Reveal delay={300}>
-              <p className="body-font text-sm mt-16 max-w-xl mx-auto" style={{ color: "#8a7d63" }}>
+              <p className="body-font texte-sm text-sm mt-12 sm:mt-16 max-w-xl mx-auto" style={{ color: "#5a4f42" }}>
                 {t.tournages.pratiqueN}
               </p>
             </Reveal>
@@ -1930,13 +1950,13 @@ export default function App() {
             </Reveal>
             <Reveal delay={160}>
               <div className="mt-14 space-y-4">
-                <a href="mailto:contact@daughterofgaia.com" className="body-font text-sm flex items-center justify-center gap-3 link-u w-fit mx-auto min-h-[44px] py-2">
+                <a href="mailto:contact@daughterofgaia.com" className="body-font texte-sm text-sm flex items-center justify-center gap-3 link-u w-fit mx-auto min-h-[44px] py-2">
                   <Mail size={14} /> contact@daughterofgaia.com
                 </a>
-                <a href="tel:+21628980970" className="body-font text-sm flex items-center justify-center gap-3 link-u w-fit mx-auto min-h-[44px] py-2">
+                <a href="tel:+21628980970" className="body-font texte-sm text-sm flex items-center justify-center gap-3 link-u w-fit mx-auto min-h-[44px] py-2">
                   <Phone size={14} /> +216 28 980 970
                 </a>
-                <p className="body-font text-sm flex items-center justify-center gap-3" style={{ color: "rgba(237,228,211,.82)" }}>
+                <p className="body-font texte-sm text-sm flex items-center justify-center gap-3" style={{ color: "rgba(237,228,211,.82)" }}>
                   <MapPin size={14} /> 64 avenue Fattouma Bourguiba, Soukra, Tunis
                 </p>
               </div>
@@ -1979,14 +1999,11 @@ export default function App() {
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6 pb-20 sm:pb-14"
           ref={heroTexte}>
           {selecteurHero}
-          {/* Sur mobile, le fort interlettrage faisait revenir la mention à la
-              ligne n'importe où. Les deux membres sont donc empilés
-              volontairement, séparateur retiré ; une seule ligne dès 640px. */}
-          <p className="fi mono uppercase tracking-[0.28em] sm:tracking-[0.45em] text-[9px] sm:text-[11px] mb-10 leading-[1.9]"
-            style={{ color: "rgba(246,241,231,.82)", animationDelay: "2.4s" }}>
-            <span className="block sm:inline">{t.hero.sur1}</span>
-            <span className="hidden sm:inline">{" • "}</span>
-            <span className="block sm:inline">{t.hero.sur2}</span>
+          {/* Ce que l'on propose et où, lisible en un coup d'œil : la mention
+              tient sur une seule ligne, téléphone compris. */}
+          <p className="fi mono uppercase tracking-[0.16em] sm:tracking-[0.4em] text-[11px] sm:text-[12px] mb-6 sm:mb-9 leading-[1.9] whitespace-nowrap"
+            style={{ color: "#F6F1E7", animationDelay: "2.4s", textShadow: "0 1px 3px rgba(0,0,0,.55), 0 2px 18px rgba(0,0,0,.5)" }}>
+            {t.hero.sur1}{"\u00a0•\u00a0"}{t.hero.lieu}
           </p>
 
           <h1 className="display leading-[0.94] px-2" style={{ color: "#F6F1E7", fontWeight: 300 }}>
@@ -1998,16 +2015,24 @@ export default function App() {
             </LetterReveal>
           </h1>
 
-          <p className="fu body-font text-base sm:text-xl max-w-xl leading-relaxed mt-12"
-            style={{ color: "rgba(246,241,231,.94)", animationDelay: "3.7s", textShadow: "0 2px 20px rgba(0,0,0,.4)" }}>
+          {/* La promesse, puis ce que le domaine accueille et où il se trouve. */}
+          <p className="fu display text-[1.7rem] sm:text-[2.6rem] leading-[1.2] max-w-2xl mt-6 sm:mt-10 text-balance"
+            style={{ color: "#F6F1E7", fontWeight: 400, animationDelay: "3.5s", textShadow: "0 2px 24px rgba(0,0,0,.45)" }}>
             {t.hero.accroche}
           </p>
+          <p className="fu body-font texte text-base sm:text-lg max-w-md sm:max-w-xl leading-relaxed mt-4 sm:mt-5 text-balance"
+            style={{ color: "rgba(246,241,231,.94)", animationDelay: "3.75s", textShadow: "0 2px 20px rgba(0,0,0,.45)" }}>
+            {t.hero.description}
+          </p>
 
-          <div className="fu flex flex-col sm:flex-row items-center gap-5 mt-12" style={{ animationDelay: "4s" }}>
-            <Magnetique href="#mission" onClick={versSuite} className="btn btn-solid body-font px-11 py-4 text-[11px] uppercase tracking-[0.28em] inline-block"
-              style={{ background: "#F6F1E7", color: "#2B2118" }}><span>{t.hero.btn1}</span></Magnetique>
-            <Magnetique href="#devis" onClick={versDevis} className="body-font link-u text-[11px] uppercase tracking-[0.28em] px-3 py-4 inline-block"
-              style={{ color: "rgba(246,241,231,.88)" }}>{t.hero.btn2}</Magnetique>
+          {/* Deux vrais boutons, de même taille. La demande de devis est le
+              bouton plein, la découverte du domaine le bouton à contour. */}
+          <div className="fu flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-5 mt-8 sm:mt-12 w-full max-w-[320px] sm:max-w-none sm:w-auto"
+            style={{ animationDelay: "4s" }}>
+            <Magnetique href="#mission" onClick={versSuite} className="btn btn-solid body-font bouton-hero px-9 text-[12px] uppercase tracking-[0.18em] sm:tracking-[0.24em] flex items-center justify-center"
+              style={{ border: "1px solid rgba(246,241,231,.8)", color: "#F6F1E7", background: "rgba(30,22,14,.18)", "--btn-fill": "#F6F1E7", "--btn-fill-text": "#2B2118" }}><span>{t.hero.btn1}</span></Magnetique>
+            <Magnetique href="#devis" onClick={versDevis} className="btn btn-solid body-font bouton-hero px-9 text-[12px] uppercase tracking-[0.18em] sm:tracking-[0.24em] flex items-center justify-center"
+              style={{ border: "1px solid #F6F1E7", background: "#F6F1E7", color: "#2B2118", fontWeight: 400 }}><span>{t.hero.btn2}</span></Magnetique>
           </div>
         </div>
 
@@ -2057,7 +2082,7 @@ export default function App() {
         ]} />
 
       {/* ── MISSION ── */}
-      <section id="mission" className="relative max-w-4xl mx-auto px-8 pt-32 sm:pt-44 pb-24 sm:pb-32 text-center">
+      <section id="mission" className="relative max-w-4xl mx-auto px-8 pt-24 sm:pt-44 pb-16 sm:pb-32 text-center">
         <FondAbstrait intensite={0.9} />
         <div className="relative">
         <Reveal>
@@ -2066,7 +2091,7 @@ export default function App() {
           </WordReveal>
         </Reveal>
         <Reveal delay={400}>
-          <p className="body-font mt-10 max-w-xl mx-auto leading-relaxed" style={{ color: "#5a4f42" }}>
+          <p className="body-font texte mt-8 sm:mt-10 max-w-xl mx-auto leading-relaxed" style={{ color: C_TEXTE }}>
             {t.mission.texte}
           </p>
         </Reveal>
@@ -2074,14 +2099,14 @@ export default function App() {
       </section>
 
       {/* ── VALEURS ── */}
-      <section className="max-w-6xl mx-auto px-8 pt-20 sm:pt-28 pb-36">
-        <div className="relative grid sm:grid-cols-2 xl:grid-cols-4 gap-y-16 gap-x-10">
+      <section className="max-w-6xl mx-auto px-8 pt-12 sm:pt-28 pb-24 sm:pb-36">
+        <div className="relative grid sm:grid-cols-2 xl:grid-cols-4 gap-y-12 sm:gap-y-16 gap-x-10">
           {t.valeurs.map((v, i) => (
             <Reveal key={i} delay={i * 130}>
               <div className="text-center px-2 xl:px-0">
                 <RameauOlivier />
                 <h3 className="display text-2xl mt-5 mb-3" style={{ fontWeight: 400 }}>{v.t}</h3>
-                <p className="body-font leading-relaxed" style={{ color: "#5a4f42" }}>{v.d}</p>
+                <p className="body-font texte leading-relaxed" style={{ color: C_TEXTE }}>{v.d}</p>
               </div>
             </Reveal>
           ))}
@@ -2092,14 +2117,14 @@ export default function App() {
       <GrandePhoto src={P_GRANDE_SOIR} alt={t.grandesPhotos.soir} pos="center 60%" />
 
       {/* ── LE DOMAINE ── */}
-      <section id="domaine" className="relative py-24">
+      <section id="domaine" className="relative py-20 sm:py-24">
         <FondAbstrait intensite={0.55} />
         <div className="relative max-w-3xl mx-auto px-8 text-center">
           <Reveal><Eyebrow ton={A_OLIVE}>{t.domaine.eyebrow}</Eyebrow></Reveal>
           <WordReveal className="display text-4xl sm:text-6xl mb-8" style={{ fontWeight: 300 }}>
             {t.domaine.titre}
           </WordReveal>
-          <MaskText delay={160} className="body-font leading-relaxed max-w-xl mx-auto" style={{ color: "#5a4f42" }}>
+          <MaskText delay={160} className="body-font texte leading-relaxed max-w-xl mx-auto" style={{ color: C_TEXTE }}>
             {t.domaine.texte}
           </MaskText>
           <Reveal delay={320}>
@@ -2119,7 +2144,7 @@ export default function App() {
             les marges laterales sont gardees, donc l'espace de 18 px aussi.
             Les deux volets s'ouvrent en meme temps (pas de delai sur la
             seconde) : collees, elles se lisent comme une seule image. */}
-        <div className="flex sm:gap-[18px] max-w-[1120px] mx-auto mt-16 sm:px-8">
+        <div className="flex sm:gap-[18px] max-w-[1120px] mx-auto mt-12 sm:mt-16 sm:px-8">
           <VoletsReveal className="relative flex-1 aspect-[2/3] sm:aspect-[3/4] overflow-hidden">
             <Photo src={P_DOMAINE} alt={t.domaine.alt} className="w-full h-full" tone={1} pos="60% center" />
           </VoletsReveal>
@@ -2128,8 +2153,8 @@ export default function App() {
           </VoletsReveal>
         </div>
 
-        <div className="relative max-w-5xl mx-auto px-8 mt-16">
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-y-14 gap-x-8 max-w-3xl mx-auto">
+        <div className="relative max-w-5xl mx-auto px-8 mt-12 sm:mt-16">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-y-10 sm:gap-y-14 gap-x-6 sm:gap-x-8 max-w-3xl mx-auto">
             {t.espaces.map((e, i) => (
               <Reveal key={i} delay={i * 110}>
                 <div className="text-center">
@@ -2146,7 +2171,7 @@ export default function App() {
               120 m² » laissait imaginer une salle de reception fermee, alors
               que l'interieur en fait 45 et que tout le reste est dehors. */}
           <Reveal delay={700}>
-            <p className="body-font text-sm mt-16 max-w-2xl mx-auto leading-relaxed text-center" style={{ color: "#5a4f42" }}>
+            <p className="body-font texte-sm text-sm mt-12 sm:mt-16 max-w-2xl mx-auto leading-relaxed text-center" style={{ color: C_TEXTE }}>
               {t.espacesNote}
             </p>
           </Reveal>
@@ -2154,14 +2179,14 @@ export default function App() {
       </section>
 
       {/* ── HISTOIRE ── */}
-      <section id="histoire" className="py-24">
+      <section id="histoire" className="py-20 sm:py-24">
         <div className="max-w-3xl mx-auto px-8 text-center">
           <Reveal><Eyebrow ton={A_TERRE}>{t.histoire.eyebrow}</Eyebrow></Reveal>
           <WordReveal className="display titre-coupe mb-10" style={{ fontWeight: 300, "--ligne-em": 8.4 }}>
             {t.histoire.titre}
           </WordReveal>
           <Reveal delay={240}>
-            <div className="max-w-2xl mx-auto space-y-6 body-font leading-relaxed" style={{ color: "#5a4f42" }}>
+            <div className="max-w-2xl mx-auto space-y-6 body-font texte leading-relaxed" style={{ color: C_TEXTE }}>
               <p>
                 {t.histoire.p0}
               </p>
@@ -2175,7 +2200,7 @@ export default function App() {
                 {t.histoire.p3}
               </p>
             </div>
-            <p className="display italic citation-ligne mt-14 max-w-xl -mx-4 sm:mx-auto" style={{ color: "#B5654A", fontWeight: 300 }}>
+            <p className="display italic citation-ligne mt-10 sm:mt-14 max-w-xl -mx-4 sm:mx-auto" style={{ color: A_TERRE, fontWeight: 300 }}>
               {t.histoire.citation}
             </p>
           </Reveal>
@@ -2185,20 +2210,20 @@ export default function App() {
             parallaxe, 64 px rognes en haut et en bas) : l'oreille du cheval
             n'est plus coupee. Version retouchee par la proprietaire (le bout
             de tissu sur la joue est retire). */}
-        <VoletsReveal className={`${CADRE_LARGE} mt-20`}>
+        <VoletsReveal className={`${CADRE_LARGE} mt-14 sm:mt-20`}>
           <Photo src={P_HISTOIRE} alt={t.histoire.alt} className="w-full h-full" tone={2} pos="56% 32%" />
         </VoletsReveal>
       </section>
 
       {/* ── EXPÉRIENCES ── */}
-      <section id="experiences" className="relative max-w-4xl mx-auto px-8 py-28 text-center">
+      <section id="experiences" className="relative max-w-4xl mx-auto px-8 py-20 sm:py-28 text-center">
         <FondAbstrait intensite={0.7} />
         <div className="relative">
         <Reveal><Eyebrow ton={A_OLIVE}>{t.experiences.eyebrow}</Eyebrow></Reveal>
-        <WordReveal className="display text-4xl sm:text-6xl mb-16" style={{ fontWeight: 300 }}>
+        <WordReveal className="display text-4xl sm:text-6xl mb-12 sm:mb-16" style={{ fontWeight: 300 }}>
           {t.experiences.titre}
         </WordReveal>
-        <div className="space-y-12">
+        <div className="space-y-10 sm:space-y-12">
           {t.prestations.map((p, i) => (
             <Reveal key={i} delay={i * 70}>
               <div>
@@ -2207,13 +2232,13 @@ export default function App() {
                   <h3 className="display text-2xl sm:text-3xl" style={{ fontWeight: 400 }}>{p.t}</h3>
                   {p.soon && <span className="mono text-[8px] uppercase tracking-[0.2em] px-2 py-1" style={{ color: "#626A4E", background: "#e5dcc8" }}>{t.experiences.bientot}</span>}
                 </div>
-                <p className="body-font mt-3 leading-relaxed max-w-lg mx-auto" style={{ color: "#5a4f42" }}>{p.d}</p>
+                <p className="body-font texte mt-3 leading-relaxed max-w-lg mx-auto" style={{ color: C_TEXTE }}>{p.d}</p>
               </div>
             </Reveal>
           ))}
         </div>
         <Reveal delay={200}>
-          <p className="body-font text-sm mt-16 max-w-xl mx-auto" style={{ color: "#8a7d63" }}>
+          <p className="body-font texte-sm text-sm mt-12 sm:mt-16 max-w-xl mx-auto" style={{ color: "#5a4f42" }}>
             {t.experiences.note}
           </p>
         </Reveal>
@@ -2224,7 +2249,7 @@ export default function App() {
           Même vide au-dessus et en dessous (56 px), pour qu'il soit centré
           entre le cadre des expériences et la photo des tournages : la
           photo n'a plus de marge propre au-dessus d'elle. */}
-      <div className="overflow-hidden py-14">
+      <div className="overflow-hidden py-10 sm:py-14">
         <div className="marquee flex whitespace-nowrap">
           {[...Array(2)].map((_, k) => (
             <span key={k} className="flex items-center">
@@ -2240,7 +2265,7 @@ export default function App() {
       </div>
 
       {/* ── APPEL TOURNAGES ── */}
-      <section className="relative w-full overflow-hidden mb-16">
+      <section className="relative w-full overflow-hidden mb-10 sm:mb-16">
         <button onClick={() => allerA("tournages")} className="block w-full text-left group">
           <VoletsReveal className="relative w-full h-[56vh] sm:h-[70vh]">
             <img src={V_PERGOLA} alt={t.decors[0].t} loading="lazy" decoding="async"
@@ -2253,7 +2278,7 @@ export default function App() {
                 {t.appel.titre}
               </WordReveal>
               <Reveal delay={200}>
-                <p className="body-font max-w-lg mx-auto leading-relaxed" style={{ color: "rgba(246,241,231,.9)" }}>
+                <p className="body-font texte max-w-lg mx-auto leading-relaxed" style={{ color: "rgba(246,241,231,.9)" }}>
                   {t.appel.texte}
                 </p>
                 <span className="body-font inline-flex items-center gap-3 mt-9 text-[11px] uppercase tracking-[0.28em] link-u"
@@ -2265,14 +2290,14 @@ export default function App() {
       </section>
 
       {/* ── GALERIE ── */}
-      <section id="galerie" className="pt-24">
+      <section id="galerie" className="pt-16 sm:pt-24">
         <div className="max-w-4xl mx-auto px-8 text-center">
           <Reveal><Eyebrow ton={A_TERRE}>{t.galerie.eyebrow}</Eyebrow></Reveal>
           <WordReveal className="display text-4xl sm:text-6xl mb-6" style={{ fontWeight: 300 }}>
             {t.galerie.titre}
           </WordReveal>
           <Reveal delay={200}>
-            <p className="mono text-[10px] uppercase tracking-[0.24em] mb-4 tick flex items-center justify-center gap-3" style={{ color: "#6D6654" }}>
+            <p className="mono text-[10px] uppercase tracking-[0.24em] mb-4 tick flex items-center justify-center gap-3" style={{ color: "#5a4f42" }}>
               {t.galerie.faire} <ArrowRight size={12} />
             </p>
           </Reveal>
@@ -2319,25 +2344,25 @@ export default function App() {
           <div className="absolute inset-0 lg:hidden" style={{ background: "linear-gradient(to bottom, rgba(22,16,10,.04) 0%, rgba(22,16,10,.36) 100%)" }} />
           <LumiereFiltree />
         </Projecteur>
-        <div className="relative w-full max-w-6xl mx-auto px-8 sm:px-12 py-28">
+        <div className="relative w-full max-w-6xl mx-auto px-8 sm:px-12 py-20 sm:py-28">
           <div className="max-w-xl">
           <Reveal><Eyebrow light>{t.refuge.eyebrow}</Eyebrow></Reveal>
           <WordReveal className="display text-4xl sm:text-6xl mb-8" style={{ color: "#F6F1E7", fontWeight: 300 }}>
             {t.refuge.titre}
           </WordReveal>
           <Reveal delay={200}>
-            <p className="body-font leading-relaxed" style={{ color: "rgba(246,241,231,.9)" }}>
+            <p className="body-font texte leading-relaxed" style={{ color: "rgba(246,241,231,.9)" }}>
               {t.refuge.p1}
             </p>
-            <p className="body-font leading-relaxed mt-5" style={{ color: "rgba(246,241,231,.9)" }}>
+            <p className="body-font texte leading-relaxed mt-5" style={{ color: "rgba(246,241,231,.9)" }}>
               {t.refuge.p2}
             </p>
           </Reveal>
           <Reveal delay={340}>
-            <p className="body-font leading-relaxed mt-12" style={{ color: "rgba(246,241,231,.9)" }}>
+            <p className="body-font texte leading-relaxed mt-10 sm:mt-12" style={{ color: "rgba(246,241,231,.9)" }}>
               {t.refuge.principes}
             </p>
-            <ul className="body-font text-sm mt-5 space-y-4" style={{ color: "rgba(246,241,231,.82)" }}>
+            <ul className="body-font texte-sm text-sm mt-5 space-y-4" style={{ color: "rgba(246,241,231,.82)" }}>
               {t.refuge.liste.map((x, i) => (
                 <li key={i} className="flex items-center gap-3.5"><PictoRefuge i={i} /><span>{x}</span></li>
               ))}
@@ -2348,11 +2373,11 @@ export default function App() {
       </section>
 
       {/* ── DISPONIBILITÉS ── */}
-      <section id="disponibilites" className="relative max-w-3xl mx-auto px-8 py-28 text-center">
+      <section id="disponibilites" className="relative max-w-3xl mx-auto px-8 py-20 sm:py-28 text-center">
         <FondAbstrait intensite={0.6} />
         <div className="relative">
         <Reveal><Eyebrow ton={A_OLIVE}>{t.dispo.eyebrow}</Eyebrow></Reveal>
-        <WordReveal className="display text-4xl sm:text-6xl mb-12" style={{ fontWeight: 300 }}>
+        <WordReveal className="display text-4xl sm:text-6xl mb-8 sm:mb-10 text-balance" style={{ fontWeight: 300 }}>
           {t.dispo.titre}
         </WordReveal>
         <Reveal delay={150}>
@@ -2363,7 +2388,18 @@ export default function App() {
                   if (isB) return; setSelectedDate(label); versDevis();
                 }} />
               </div>
-              <p className="mono text-[10px] uppercase tracking-[0.2em] mt-6" style={{ color: "#6D6654" }}>
+              {/* Légende : la même apparence que les dates du calendrier. */}
+              <ul className="flex items-center justify-center gap-8 sm:gap-10 mt-2" aria-label={t.dispo.eyebrow}>
+                <li className="flex items-center gap-2.5">
+                  <span className="body-font text-sm" style={{ color: "#2B2118" }} aria-hidden="true">14</span>
+                  <span className="mono text-[10px] uppercase tracking-[0.2em]" style={{ color: "#5a4f42" }}>{t.dispo.libre}</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <span className="body-font text-sm line-through" style={{ color: C_RESERVE }} aria-hidden="true">14</span>
+                  <span className="mono text-[10px] uppercase tracking-[0.2em]" style={{ color: "#5a4f42" }}>{t.dispo.reservee}</span>
+                </li>
+              </ul>
+              <p className="body-font texte-sm text-sm mt-7 max-w-sm mx-auto leading-relaxed text-balance" style={{ color: C_TEXTE }}>
                 {t.dispo.note}
               </p>
             </>
@@ -2373,19 +2409,19 @@ export default function App() {
       </section>
 
       {/* ── DEVIS ── */}
-      <section id="devis" className="max-w-2xl mx-auto px-8 py-28 text-center">
+      <section id="devis" className="max-w-2xl mx-auto px-8 py-20 sm:py-28 text-center">
         <Reveal><Eyebrow ton={A_TERRE}>{t.devis.eyebrow}</Eyebrow></Reveal>
         <WordReveal className="display titre-coupe mb-6" style={{ fontWeight: 300, "--ligne-em": 7.5 }}>
           {t.devis.titre}
         </WordReveal>
         <Reveal delay={150}>
-          <p className="body-font mb-14 leading-relaxed max-w-lg mx-auto" style={{ color: "#5a4f42" }}>
+          <p className="body-font texte mb-10 sm:mb-14 leading-relaxed max-w-lg mx-auto" style={{ color: C_TEXTE }}>
             {t.devis.texte}
           </p>
           {submitted ? (
             <div className="fu py-10">
               <p className="display text-3xl mb-4" style={{ fontWeight: 300 }}>{t.devis.merci}</p>
-              <p className="body-font leading-relaxed max-w-md mx-auto" style={{ color: "#5a4f42" }}>
+              <p className="body-font texte leading-relaxed max-w-md mx-auto" style={{ color: C_TEXTE }}>
                 {t.devis.confirm1}{selectedDate ? ` ${t.devis.confirm2} ${selectedDate}` : ""}. {t.devis.confirm3}
               </p>
             </div>
@@ -2404,7 +2440,7 @@ export default function App() {
                 <button type="button" id="champ-date" onClick={versCalendrier}
                   aria-label={selectedDate ? `${t.devis.date}, ${selectedDate}, ${t.devis.dateModifier}` : `${t.devis.date}, ${t.devis.datePh}`}
                   aria-describedby={erreurs.date ? "champ-date-erreur" : undefined}
-                  className={`champ-date body-font w-full mt-3 px-0 py-3 min-h-[44px] bg-transparent text-sm text-center flex items-center justify-center gap-2${selectedDate ? "" : " champ-date-vide"}`}
+                  className={`champ-date body-font w-full mt-3 px-0 py-3 min-h-[44px] bg-transparent text-sm texte-sm text-center flex items-center justify-center gap-2${selectedDate ? "" : " champ-date-vide"}`}
                   style={erreurs.date ? { borderColor: "#97543E" } : undefined}>
                   <CalendarDays size={13} aria-hidden="true" />
                   <span>{selectedDate || t.devis.datePh}</span>
@@ -2415,24 +2451,24 @@ export default function App() {
                 <div><label htmlFor="champ-nom" className="mono text-[9px] uppercase tracking-[0.25em] block text-center" style={{ color: "#626A4E" }}>{t.devis.nom}</label>
                   <input id="champ-nom" type="text" required value={form.name} onChange={(e) => majChamp("name", e.target.value)}
                     aria-invalid={erreurs.name ? true : undefined} aria-describedby={erreurs.name ? "champ-nom-erreur" : undefined}
-                    className="body-font w-full mt-3 px-0 py-3 bg-transparent text-sm text-center" style={bordure("name")} />
+                    className="body-font w-full mt-3 px-0 py-3 bg-transparent text-sm texte-sm text-center" style={bordure("name")} />
                   {messageChamp("name")}</div>
                 <div><label htmlFor="champ-email" className="mono text-[9px] uppercase tracking-[0.25em] block text-center" style={{ color: "#626A4E" }}>{t.devis.email}</label>
                   <input id="champ-email" type="email" required value={form.email} onChange={(e) => majChamp("email", e.target.value)}
                     aria-invalid={erreurs.email ? true : undefined} aria-describedby={erreurs.email ? "champ-email-erreur" : undefined}
-                    className="body-font w-full mt-3 px-0 py-3 bg-transparent text-sm text-center" style={bordure("email")} />
+                    className="body-font w-full mt-3 px-0 py-3 bg-transparent text-sm texte-sm text-center" style={bordure("email")} />
                   {messageChamp("email")}</div>
               </div>
               <div className="grid sm:grid-cols-2 gap-8">
                 <div><label htmlFor="champ-tel" className="mono text-[9px] uppercase tracking-[0.25em] block text-center" style={{ color: "#626A4E" }}>{t.devis.tel}</label>
                   <input id="champ-tel" type="tel" required autoComplete="tel" value={form.phone} onChange={(e) => majChamp("phone", e.target.value)}
                     aria-invalid={erreurs.phone ? true : undefined} aria-describedby={erreurs.phone ? "champ-tel-erreur" : undefined}
-                    className="body-font w-full mt-3 px-0 py-3 bg-transparent text-sm text-center" style={bordure("phone")} />
+                    className="body-font w-full mt-3 px-0 py-3 bg-transparent text-sm texte-sm text-center" style={bordure("phone")} />
                   {messageChamp("phone")}</div>
                 <div><label htmlFor="champ-invites" className="mono text-[9px] uppercase tracking-[0.25em] block text-center" style={{ color: "#626A4E" }}>{t.devis.invites}</label>
                   <input id="champ-invites" type="number" min="1" required inputMode="numeric" value={form.guests} onChange={(e) => majChamp("guests", e.target.value)}
                     aria-invalid={erreurs.guests ? true : undefined} aria-describedby={erreurs.guests ? "champ-invites-erreur" : undefined}
-                    className="body-font w-full mt-3 px-0 py-3 bg-transparent text-sm text-center" style={bordure("guests")} />
+                    className="body-font w-full mt-3 px-0 py-3 bg-transparent text-sm texte-sm text-center" style={bordure("guests")} />
                   {messageChamp("guests")}</div>
               </div>
               <div><label htmlFor="champ-type" className="mono text-[9px] uppercase tracking-[0.25em] block text-center" style={{ color: "#626A4E" }}>{t.devis.type}</label>
@@ -2440,7 +2476,7 @@ export default function App() {
                     invite, et le choix est demande avant l'envoi. */}
                 <select id="champ-type" required value={form.type} onChange={(e) => majChamp("type", e.target.value)}
                   aria-invalid={erreurs.type ? true : undefined} aria-describedby={erreurs.type ? "champ-type-erreur" : undefined}
-                  className={`body-font w-full mt-3 px-0 py-3 bg-transparent text-sm text-center${form.type ? "" : " champ-type-vide"}`} style={bordure("type")}>
+                  className={`body-font w-full mt-3 px-0 py-3 bg-transparent text-sm texte-sm text-center${form.type ? "" : " champ-type-vide"}`} style={bordure("type")}>
                   <option value="" disabled>{t.devis.typePh}</option>
                   {t.prestations.map((p) => <option key={p.t}>{p.t}</option>)}<option>{t.devis.autre}</option>
                 </select>
@@ -2448,10 +2484,10 @@ export default function App() {
               <div><label htmlFor="champ-projet" className="mono text-[9px] uppercase tracking-[0.25em] block text-center" style={{ color: "#626A4E" }}>{t.devis.projet}</label>
                 <textarea id="champ-projet" rows={3} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })}
                   placeholder={t.devis.projetPh}
-                  className="body-font w-full mt-3 px-0 py-3 bg-transparent text-sm resize-none text-center" style={{ borderBottom: "1px solid #8C816D" }} /></div>
+                  className="body-font w-full mt-3 px-0 py-3 bg-transparent text-sm texte-sm resize-none text-center" style={{ borderBottom: "1px solid #8C816D" }} /></div>
               <div className="text-center pt-4">
                 <button type="submit" disabled={envoi === "envoi"}
-                  className="btn btn-solid body-font px-12 py-4 text-[11px] uppercase tracking-[0.28em] disabled:opacity-60"
+                  className="btn btn-solid body-font px-12 py-4 min-h-[54px] text-[11px] uppercase tracking-[0.28em] disabled:opacity-60"
                   style={{ background: "#666E51", color: "#F6F1E7" }}>
                   <span className="inline-flex items-center gap-3">
                     {envoi === "envoi" && <Loader2 size={13} className="animate-spin" />}
@@ -2481,11 +2517,11 @@ export default function App() {
       <GrandePhoto src={P_GRANDE_JARDIN} alt={t.grandesPhotos.jardin} pos="72% center" />
 
       {/* ── FAQ ── */}
-      <section id="faq" className="relative max-w-2xl mx-auto px-8 py-28 text-center">
+      <section id="faq" className="relative max-w-2xl mx-auto px-8 py-20 sm:py-28 text-center">
         <FondAbstrait intensite={0.5} />
         <div className="relative">
         <Reveal><Eyebrow ton={A_OLIVE}>{t.faqT.eyebrow}</Eyebrow></Reveal>
-        <WordReveal className="display text-4xl sm:text-6xl mb-14" style={{ fontWeight: 300 }}>
+        <WordReveal className="display text-4xl sm:text-6xl mb-10 sm:mb-14" style={{ fontWeight: 300 }}>
           {t.faqT.titre}
         </WordReveal>
         <div className="space-y-3">
@@ -2497,7 +2533,7 @@ export default function App() {
 
       {/* ── CONTACT ── */}
       <footer id="contact" style={{ background: "#2B2118", color: "#EDE4D3" }}>
-        <div className="max-w-4xl mx-auto px-8 py-28 text-center">
+        <div className="max-w-4xl mx-auto px-8 py-20 sm:py-28 text-center">
           <Reveal>
             <p className="display text-4xl sm:text-6xl" style={{ fontWeight: 300 }}>Daughter of Gaïa</p>
             {/* Même traitement que le hero : le fort interlettrage faisait
@@ -2510,25 +2546,25 @@ export default function App() {
           </Reveal>
 
           <Reveal delay={140}>
-            <div className="mt-20 space-y-4">
-              <a href="mailto:contact@daughterofgaia.com" className="body-font text-sm flex items-center justify-center gap-3 link-u w-fit mx-auto min-h-[44px] py-2">
+            <div className="mt-14 sm:mt-20 space-y-4">
+              <a href="mailto:contact@daughterofgaia.com" className="body-font texte-sm text-sm flex items-center justify-center gap-3 link-u w-fit mx-auto min-h-[44px] py-2">
                 <Mail size={14} /> contact@daughterofgaia.com
               </a>
-              <a href="tel:+21628980970" className="body-font text-sm flex items-center justify-center gap-3 link-u w-fit mx-auto min-h-[44px] py-2">
+              <a href="tel:+21628980970" className="body-font texte-sm text-sm flex items-center justify-center gap-3 link-u w-fit mx-auto min-h-[44px] py-2">
                 <Phone size={14} /> +216 28 980 970
               </a>
-              <p className="body-font text-sm flex items-center justify-center gap-3" style={{ color: "rgba(237,228,211,.82)" }}>
+              <p className="body-font texte-sm text-sm flex items-center justify-center gap-3" style={{ color: "rgba(237,228,211,.82)" }}>
                 <MapPin size={14} /> 64 avenue Fattouma Bourguiba, Soukra, Tunis
               </p>
             </div>
           </Reveal>
 
           <Reveal delay={260}>
-            <p className="body-font text-xs mt-10" style={{ color: "rgba(237,228,211,.5)" }}>
+            <p className="body-font text-xs mt-10" style={{ color: "rgba(237,228,211,.72)" }}>
               {t.contact.acces}
             </p>
             <div className="mt-12">
-              <a href="#devis" onClick={versDevis} className="btn body-font inline-block px-10 py-4 text-[10px] uppercase tracking-[0.25em]"
+              <a href="#devis" onClick={versDevis} className="btn body-font inline-flex items-center justify-center px-10 py-4 min-h-[54px] text-[10px] uppercase tracking-[0.25em]"
                 style={{ border: "1px solid rgba(237,228,211,.4)", color: "#EDE4D3" }}><span>{t.contact.devis}</span></a>
             </div>
             <button onClick={() => setAdminOpen(true)} className="mono text-[10px] flex items-center gap-2 mt-14 mx-auto px-4 min-h-[44px] opacity-40 hover:opacity-90 transition-opacity">
