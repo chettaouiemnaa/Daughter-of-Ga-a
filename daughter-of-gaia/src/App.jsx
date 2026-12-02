@@ -124,7 +124,7 @@ fr: {
     refuge: "Le refuge", tournages: "Tournages", dispo: "Disponibilités", devis: "Devis",
     menu: "Menu", ouvrirMenu: "Ouvrir le menu", fermerMenu: "Fermer le menu" },
   mission: { titre: "Bien plus qu'un lieu de réception. Un refuge vivant où chaque expérience contribue à une histoire plus grande.",
-    texte: "Chaque réservation contribue directement au bien-être des animaux recueillis sur le domaine et au développement de Daughter of Gaïa." },
+    texte: "En choisissant Daughter of Gaïa, vous participez directement au bien-être des animaux recueillis sur le domaine et à la pérennité de ce lieu singulier." },
   valeurs: [
     { t: "Une évasion aux portes de la ville", d: "À l'entrée de La Soukra, à proximité immédiate de La Marsa, Daughter of Gaïa offre le sentiment d'être à des kilomètres de la ville, sans jamais s'en éloigner." },
     { t: "Respect du vivant", d: "Chaque décision est pensée dans le respect des animaux, de la nature et de l'équilibre du lieu." },
@@ -272,7 +272,7 @@ en: {
     refuge: "The sanctuary", tournages: "Filming", dispo: "Availability", devis: "Quote",
     menu: "Menu", ouvrirMenu: "Open menu", fermerMenu: "Close menu" },
   mission: { titre: "Far more than a venue. A living sanctuary where every experience contributes to a larger story.",
-    texte: "Every booking directly supports the wellbeing of the animals taken in on the estate, and the growth of Daughter of Gaïa." },
+    texte: "By choosing Daughter of Gaïa, you contribute directly to the wellbeing of the animals taken in on the estate and to the lasting future of this singular place." },
   valeurs: [
     { t: "An escape at the city's edge", d: "At the entrance to La Soukra, right by La Marsa, Daughter of Gaïa gives the feeling of being miles from the city, without ever leaving it." },
     { t: "Respect for the living", d: "Every decision is made with the animals, the land and the balance of the place in mind." },
