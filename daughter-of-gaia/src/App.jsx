@@ -16,6 +16,7 @@ const P_GRANDE_JARDIN = "/images/grande-jardin-pas-japonais.jpg";
 const P_GRANDE_SOIR = "/images/grande-espace-couvert-soir.jpg";
 const P_HISTOIRE = "/images/histoire-cheval-lumiere.jpg";
 const P_REFUGE = "/images/refuge-cheval-pie-galop.jpg";
+const P_REFUGE_TEL = "/images/refuge-tel-deux-chevaux.jpg";
 const P_G_BOXES = "/images/galerie-boxes.jpg";
 const P_G_PALMIER = "/images/galerie-palmier-bougainvilliers.jpg";
 const P_G_TERRASSE = "/images/galerie-terrasse-suspension.jpg";
@@ -24,6 +25,7 @@ const P_G_ALLEE = "/images/galerie-allee-cheval.jpg";
 const P_G_COUPE = "/images/galerie-coupe-bois.jpg";
 const P_G_CHEVAUX_BOIS = "/images/galerie-chevaux-de-bois.jpg";
 const P_G_BAR = "/images/galerie-bar-soir.jpg";
+const P_G_BAR_TEL = "/images/galerie-tel-bar-soir.jpg";
 const P_G_SOIR = "/images/galerie-espace-couvert-soir.jpg";
 
 
@@ -168,7 +170,8 @@ fr: {
     p2: "Au fil du temps, plusieurs chevaux ont retrouvé un nouveau foyer après avoir été remis sur pied. D'autres continuent de vivre paisiblement sur le domaine, à leur propre rythme.",
     principes: "Les événements s'organisent dans le respect de leur tranquillité, avec quelques principes essentiels.",
     liste: ["Rencontres laissées à leur initiative", "Observation respectueuse, à distance", "Niveaux sonores et horaires encadrés", "Espaces de repos préservés"],
-    alt: "Un cheval pie au galop dans le paddock" },
+    alt: "Un cheval pie au galop dans le paddock",
+    altTel: "Un cheval alezan et un cheval gris côte à côte dans le paddock" },
   dispo: { eyebrow: "Disponibilités", titre: "Choisissez une date", note: "Les dates barrées sont déjà réservées" },
   devis: { eyebrow: "Demande de devis", titre: "Parlez-nous\nde votre projet",
     texte: "Chaque événement est étudié individuellement. Décrivez-nous ce que vous imaginez, nous revenons vers vous avec une proposition adaptée.",
@@ -308,7 +311,8 @@ en: {
     p2: "Over time, several horses have found a new home once back on their feet. Others continue to live peacefully on the estate, at their own pace.",
     principes: "Events are organised with respect for their peace, following a few essential principles.",
     liste: ["Encounters left to their initiative", "Respectful observation, from a distance", "Sound levels and hours kept in check", "Resting areas preserved"],
-    alt: "A piebald horse galloping in the paddock" },
+    alt: "A piebald horse galloping in the paddock",
+    altTel: "A chestnut horse and a grey horse side by side in the paddock" },
   dispo: { eyebrow: "Availability", titre: "Choose a date", note: "Crossed-out dates are already booked" },
   devis: { eyebrow: "Request a quote", titre: "Tell us\nabout your project",
     texte: "Every event is considered individually. Describe what you have in mind and we will come back to you with a tailored proposal.",
@@ -747,7 +751,7 @@ function GalerieHorizontale({ items, label, suivante, precedente }) {
             <figure key={i} className="shrink-0 relative overflow-hidden gal-fig" style={{ width: g.mw || "76vw", height: g.mh || "58vh", scrollSnapAlign: "center" }}>
               {/* Pas de légende sur la photo : le texte reste en alt, pour
                   Google et les lecteurs d'écran. */}
-              <img src={g.src} alt={g.l} loading="lazy" decoding="async" className="w-full h-full object-cover gal-img" style={{ objectPosition: g.pos || "center" }} />
+              <img src={g.msrc || g.src} alt={g.l} loading="lazy" decoding="async" className="w-full h-full object-cover gal-img" style={{ objectPosition: g.mpos || g.pos || "center" }} />
             </figure>
           ))}
         </div>
@@ -2270,12 +2274,13 @@ export default function App() {
           { src: P_G_TERRASSE, l: t.galerie.legendes[2], pos: "center 40%" },
           { src: P_G_CHEVAL_TERRASSE, l: t.galerie.legendes[3], pos: "center 60%" },
           { src: P_G_ALLEE, l: t.galerie.legendes[4], pos: "center 50%" },
-          /* Photo en paysage : sur telephone elle garde un cadre 4/3
-             (mw/mh) ; sur ordinateur, le cadre 3:4 commun est cale par opos
-             sur le coin du bar. */
           { src: P_G_COUPE, l: t.galerie.legendes[5], pos: "center 50%" },
           { src: P_G_CHEVAUX_BOIS, l: t.galerie.legendes[6], pos: "center 55%" },
-          { src: P_G_BAR, l: t.galerie.legendes[7], pos: "center", opos: "42% center", mw: "86vw", mh: "64.5vw" },
+          /* Le bar en paysage reste sur ordinateur (cadre 3:4 commun, cale
+             par opos sur le coin du bar). Sur telephone, ou toutes les photos
+             sont verticales, il est remplace par le bar le soir en portrait
+             (msrc), pour garder un seul format. */
+          { src: P_G_BAR, msrc: P_G_BAR_TEL, l: t.galerie.legendes[7], opos: "42% center", mpos: "center 55%" },
           { src: P_G_SOIR, l: t.galerie.legendes[8], pos: "center 60%" },
         ]} />
       </section>
@@ -2283,12 +2288,20 @@ export default function App() {
       {/* ── LE REFUGE ── */}
       <section id="refuge" className="relative min-h-[92svh] lg:min-h-[85vh] flex items-center overflow-hidden">
         <Projecteur className="absolute inset-0">
-          <Photo src={P_REFUGE} alt={t.refuge.alt} className="w-full h-full" tone={3} zoom pos="60% 60%" />
+          {/* Une photo par format. Sur telephone, le cheval au galop (photo en
+              largeur) ne se voyait plus derriere le texte : on montre l'alezan et
+              le gris en portrait, grands dans le cadre. L'ordinateur garde le
+              galop.
+              La photo masquee (display:none) n'est pas telechargee. */}
+          <Photo src={P_REFUGE_TEL} alt={t.refuge.altTel} className="w-full h-full lg:hidden" tone={3} zoom pos="center 30%" />
+          <Photo src={P_REFUGE} alt={t.refuge.alt} className="w-full h-full hidden lg:block" tone={3} zoom pos="60% 60%" />
           {/* Voile allege (0,44 vers 0,24) : la photo pro est deja sombre. Le
               texte reste au dessus de 5,5:1 sur la partie la plus claire. */}
           <div className="absolute inset-0" style={{ background: "rgba(22,16,10,.24)" }} />
           <div className="absolute inset-0 hidden lg:block" style={{ background: "linear-gradient(to right, rgba(22,16,10,.66) 0%, rgba(22,16,10,.22) 62%, transparent 100%)" }} />
-          <div className="absolute inset-0 lg:hidden" style={{ background: "linear-gradient(to bottom, rgba(22,16,10,.26) 0%, rgba(22,16,10,.6) 100%)" }} />
+          {/* Telephone : degrade allege (0,26-0,60 vers 0,04-0,36) pour que les
+              chevaux se voient ; texte mesure a 5,1:1 au plus faible. */}
+          <div className="absolute inset-0 lg:hidden" style={{ background: "linear-gradient(to bottom, rgba(22,16,10,.04) 0%, rgba(22,16,10,.36) 100%)" }} />
           <LumiereFiltree />
         </Projecteur>
         <div className="relative w-full max-w-6xl mx-auto px-8 sm:px-12 py-28">
