@@ -26,7 +26,7 @@ const P_G_COUPE = "/images/galerie-coupe-bois.jpg";
 const P_G_CHEVAUX_BOIS = "/images/galerie-chevaux-de-bois.jpg";
 const P_G_BAR = "/images/galerie-bar-soir.jpg";
 const P_G_BAR_TEL = "/images/galerie-tel-bar-soir.jpg";
-const P_G_SOIR = "/images/galerie-espace-couvert-soir.jpg";
+const P_G_CHEVAUX_COUVERT = "/images/galerie-chevaux-espace-couvert.jpg";
 
 
 const V_HERO = "/images/tournage-hero.jpg";
@@ -164,7 +164,7 @@ fr: {
     legendes: ["Ils sont chez eux, à la porte de leurs boxes", "Un palmier entre les bougainvilliers", "La terrasse et sa grande suspension",
       "Un cheval traverse la terrasse de l'espace couvert", "Un cheval au bout de l'allée",
       "Une coupe sculptée posée sur le bois", "Chevaux de bois à la fenêtre du salon",
-      "Le bar, le soir", "L'espace couvert, le soir"] },
+      "Le bar, le soir", "Un cheval alezan et un cheval gris devant l'espace couvert"] },
   refuge: { eyebrow: "Le refuge", titre: "Leur maison, avant tout.",
     p1: "Daughter of Gaïa est aussi un refuge pour les chevaux, les chiens et les autres animaux qui y vivent. Certains ont été recueillis et soignés, d'autres y ont vu le jour. Chacun a son histoire et tous partagent aujourd'hui un environnement où leur bien-être est une priorité.",
     p2: "Au fil du temps, plusieurs chevaux ont retrouvé un nouveau foyer après avoir été remis sur pied. D'autres continuent de vivre paisiblement sur le domaine, à leur propre rythme.",
@@ -305,7 +305,7 @@ en: {
     legendes: ["They are at home, at the doors of their stalls", "A palm tree among the bougainvillea", "The terrace and its large pendant light",
       "A horse crossing the terrace of the covered space", "A horse at the end of the path",
       "A carved bowl resting on wood", "Wooden horses in the lounge window",
-      "The bar at night", "The covered space at night"] },
+      "The bar at night", "A chestnut horse and a grey horse in front of the covered space"] },
   refuge: { eyebrow: "The sanctuary", titre: "Their home, above all.",
     p1: "Daughter of Gaïa is also a sanctuary for the horses, dogs and other animals that live here. Some were taken in and cared for, others were born here. Each has its own story, and all of them now share surroundings where their wellbeing comes first.",
     p2: "Over time, several horses have found a new home once back on their feet. Others continue to live peacefully on the estate, at their own pace.",
@@ -2281,7 +2281,9 @@ export default function App() {
              sont verticales, il est remplace par le bar le soir en portrait
              (msrc), pour garder un seul format. */
           { src: P_G_BAR, msrc: P_G_BAR_TEL, l: t.galerie.legendes[7], opos: "42% center", mpos: "center 55%" },
-          { src: P_G_SOIR, l: t.galerie.legendes[8], pos: "center 60%" },
+          /* L'espace couvert la nuit faisait doublon avec la grande photo du
+             soir : place aux chevaux, de jour. */
+          { src: P_G_CHEVAUX_COUVERT, l: t.galerie.legendes[8], pos: "center 60%" },
         ]} />
       </section>
 
