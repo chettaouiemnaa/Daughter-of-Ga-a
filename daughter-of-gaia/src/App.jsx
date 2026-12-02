@@ -10,16 +10,19 @@ import {
    servies depuis /public/images.
    ═══════════════════════════════════════════════════════════ */
 const P_OUVERTURE = "/images/ouverture-cheval-bar.jpg";
-const P_DOMAINE = "/images/domaine-espace-couvert-jardin.jpg";
-const P_HISTOIRE = "/images/histoire-main-cheval.jpg";
-const P_REFUGE = "/images/refuge-cheval-espace-couvert.jpg";
+const P_DOMAINE = "/images/domaine-jardin-pas-japonais.jpg";
+const P_HISTOIRE = "/images/histoire-cheval-lumiere.jpg";
+const P_REFUGE = "/images/refuge-cheval-pie-galop.jpg";
 const P_G_BOXES = "/images/galerie-boxes.jpg";
-const P_G_CHEVAL_PIE = "/images/galerie-cheval-pie.jpg";
+const P_G_PALMIER = "/images/galerie-palmier-bougainvilliers.jpg";
 const P_G_TERRASSE = "/images/galerie-terrasse-suspension.jpg";
-const P_G_ESPACE_COUVERT = "/images/galerie-espace-couvert.jpg";
+const P_G_CHEVAL_TERRASSE = "/images/galerie-cheval-terrasse.jpg";
+const P_G_SALON = "/images/galerie-salon-jardin-arbre.jpg";
 const P_G_ALLEE = "/images/galerie-allee-cheval.jpg";
-const P_G_SALON = "/images/galerie-salon-feu.jpg";
+const P_G_ESPACE_COUVERT = "/images/galerie-espace-couvert-jardin.jpg";
+const P_G_COUPE = "/images/galerie-coupe-bois.jpg";
 const P_G_CHEVAUX_BOIS = "/images/galerie-chevaux-de-bois.jpg";
+const P_G_BAR = "/images/galerie-bar-soir.jpg";
 const P_G_SOIR = "/images/galerie-espace-couvert-soir.jpg";
 
 
@@ -119,7 +122,7 @@ fr: {
   domaine: { eyebrow: "Le domaine", titre: "4 000 m² où la ville disparaît",
     texte: "Une propriété privée où la nature occupe toute sa place. Des espaces pensés pour recevoir, dans un environnement qui se prête aussi bien aux événements professionnels qu'aux célébrations privées.",
     citation: "Un domaine où la nature et l'art de recevoir se rencontrent.",
-    alt: "L'espace couvert au milieu du jardin, sous les arbres" },
+    alt: "Le jardin et ses pas japonais, jusqu'à l'espace couvert" },
   espaces: [
     { t: "Le domaine", v: "4 000 m²" }, { t: "Espace aménagé", v: "650 m²" },
     { t: "Espace couvert", v: "135 m²" }, { t: "Capacité d'accueil", v: "100 invités" },
@@ -132,7 +135,7 @@ fr: {
     p2: "Certains animaux y ont trouvé refuge, d'autres y sont nés. Tous font partie de l'histoire du domaine et de ce qui le rend si particulier.",
     p3: "Chaque espace a été imaginé avec cette même attention, pour accueillir des événements dans un cadre singulier tout en préservant l'équilibre et la tranquillité du lieu.",
     citation: "There are places you visit. And there are places you feel.",
-    alt: "Une main tendue vers un cheval gris, à travers les lauriers" },
+    alt: "Un cheval gris à contre-jour, une main tendue vers lui à travers les lauriers" },
   experiences: { eyebrow: "Expériences", titre: "Ce que le domaine accueille", bientot: "bientôt",
     note: "Les événements en journée sont privilégiés, afin de préserver la tranquillité des animaux et du voisinage." },
   prestations: [
@@ -153,15 +156,16 @@ fr: {
   bandeau: ["Respect du vivant", "Animaux sauvés", "Nature préservée", "Domaine privatisable", "Sur réservation"],
   galerie: { eyebrow: "Galerie", titre: "Le domaine en images", faire: "Faites défiler",
     suivante: "Photo suivante", precedente: "Photo précédente",
-    legendes: ["Ils sont chez eux, à la porte de leurs boxes", "La terrasse et sa grande suspension", "L'espace couvert, ouvert sur les arbres",
-      "Un cheval au bout de l'allée", "Le salon de jardin autour du feu", "Un cheval pie dans son paddock",
-      "Chevaux de bois à la fenêtre du salon", "L'espace couvert, le soir"] },
+    legendes: ["Ils sont chez eux, à la porte de leurs boxes", "Un palmier entre les bougainvilliers", "La terrasse et sa grande suspension",
+      "Un cheval traverse la terrasse de l'espace couvert", "Le salon de jardin autour du feu, devant l'espace couvert", "Un cheval au bout de l'allée",
+      "L'espace couvert au milieu du jardin", "Une coupe sculptée posée sur le bois", "Chevaux de bois à la fenêtre du salon",
+      "Le bar, le soir", "L'espace couvert, le soir"] },
   refuge: { eyebrow: "Le refuge", titre: "Leur maison, avant tout.",
     p1: "Daughter of Gaïa est aussi un refuge pour les chevaux, les chiens et les autres animaux qui y vivent. Certains ont été recueillis et soignés, d'autres y ont vu le jour. Chacun a son histoire et tous partagent aujourd'hui un environnement où leur bien-être est une priorité.",
     p2: "Au fil du temps, plusieurs chevaux ont retrouvé un nouveau foyer après avoir été remis sur pied. D'autres continuent de vivre paisiblement sur le domaine, à leur propre rythme.",
     principes: "Les événements s'organisent dans le respect de leur tranquillité, avec quelques principes essentiels.",
     liste: ["Rencontres laissées à leur initiative", "Observation respectueuse, à distance", "Niveaux sonores et horaires encadrés", "Espaces de repos préservés"],
-    alt: "Un cheval alezan devant l'espace couvert, un cheval gris un peu plus loin" },
+    alt: "Un cheval pie au galop dans le paddock" },
   dispo: { eyebrow: "Disponibilités", titre: "Choisissez une date", note: "Les dates barrées sont déjà réservées" },
   devis: { eyebrow: "Demande de devis", titre: "Parlez-nous\nde votre projet",
     texte: "Chaque événement est étudié individuellement. Décrivez-nous ce que vous imaginez, nous revenons vers vous avec une proposition adaptée.",
@@ -256,7 +260,7 @@ en: {
   domaine: { eyebrow: "The estate", titre: "4,000 m² where the city disappears",
     texte: "A private estate where nature has all the room it needs. Spaces designed for hosting, in a setting suited as much to professional events as to private celebrations.",
     citation: "An estate where nature and the art of hosting meet.",
-    alt: "The covered space in the middle of the garden, under the trees" },
+    alt: "The garden and its stepping stones, leading to the covered space" },
   espaces: [
     { t: "The estate", v: "4 000 m²" }, { t: "Landscaped area", v: "650 m²" },
     { t: "Covered space", v: "135 m²" }, { t: "Guest capacity", v: "100 guests" },
@@ -269,7 +273,7 @@ en: {
     p2: "Some animals found refuge here, others were born here. All of them are part of the estate's story and of what makes it so special.",
     p3: "Every space was designed with the same care, to host events in a distinctive setting while preserving the balance and tranquillity of the place.",
     citation: "There are places you visit. And there are places you feel.",
-    alt: "A hand reaching out to a grey horse through the oleanders" },
+    alt: "A grey horse against the light, a hand reaching out to it through the oleanders" },
   experiences: { eyebrow: "Experiences", titre: "What the estate hosts", bientot: "soon",
     note: "Daytime events are favoured, to preserve the peace of the animals and of the neighbourhood." },
   prestations: [
@@ -290,15 +294,16 @@ en: {
   bandeau: ["Respect for the living", "Rescued animals", "Protected nature", "Exclusive hire", "By reservation"],
   galerie: { eyebrow: "Gallery", titre: "The estate in pictures", faire: "Scroll across",
     suivante: "Next photo", precedente: "Previous photo",
-    legendes: ["They are at home, at the doors of their stalls", "The terrace and its large pendant light", "The covered space, open to the trees",
-      "A horse at the end of the path", "The garden lounge around the fire", "A piebald horse in its paddock",
-      "Wooden horses in the lounge window", "The covered space at night"] },
+    legendes: ["They are at home, at the doors of their stalls", "A palm tree among the bougainvillea", "The terrace and its large pendant light",
+      "A horse crossing the terrace of the covered space", "The garden lounge around the fire, in front of the covered space", "A horse at the end of the path",
+      "The covered space in the middle of the garden", "A carved bowl resting on wood", "Wooden horses in the lounge window",
+      "The bar at night", "The covered space at night"] },
   refuge: { eyebrow: "The sanctuary", titre: "Their home, above all.",
     p1: "Daughter of Gaïa is also a sanctuary for the horses, dogs and other animals that live here. Some were taken in and cared for, others were born here. Each has its own story, and all of them now share surroundings where their wellbeing comes first.",
     p2: "Over time, several horses have found a new home once back on their feet. Others continue to live peacefully on the estate, at their own pace.",
     principes: "Events are organised with respect for their peace, following a few essential principles.",
     liste: ["Encounters left to their initiative", "Respectful observation, from a distance", "Sound levels and hours kept in check", "Resting areas preserved"],
-    alt: "A chestnut horse in front of the covered space, a grey horse a little further away" },
+    alt: "A piebald horse galloping in the paddock" },
   dispo: { eyebrow: "Availability", titre: "Choose a date", note: "Crossed-out dates are already booked" },
   devis: { eyebrow: "Request a quote", titre: "Tell us\nabout your project",
     texte: "Every event is considered individually. Describe what you have in mind and we will come back to you with a tailored proposal.",
@@ -2081,7 +2086,7 @@ export default function App() {
             lieu de 1 040, de la fenetre entiere aux sabots des trois chevaux. */}
         <VoletsReveal className="relative mx-auto mt-16 w-full max-w-[780px] aspect-[3/4] lg:aspect-[5/4] overflow-hidden">
           <LumiereFiltree />
-          <Photo src={P_DOMAINE} alt={t.domaine.alt} className="w-full h-full" tone={1} pos="58% center" />
+          <Photo src={P_DOMAINE} alt={t.domaine.alt} className="w-full h-full" tone={1} pos="85% center" />
         </VoletsReveal>
 
         <div className="relative max-w-5xl mx-auto px-8 mt-16">
@@ -2139,7 +2144,7 @@ export default function App() {
 
         <VoletsReveal className="relative w-full h-[48vh] sm:h-[66vh] mt-20 overflow-hidden">
           <div className="absolute inset-0 -top-16 -bottom-16">
-            <Photo src={P_HISTOIRE} alt={t.histoire.alt} className="w-full h-full" tone={2} pos="center 38%" />
+            <Photo src={P_HISTOIRE} alt={t.histoire.alt} className="w-full h-full" tone={2} pos="55% 30%" />
           </div>
         </VoletsReveal>
       </section>
@@ -2233,20 +2238,26 @@ export default function App() {
         </div>
         <GalerieHorizontale label={t.galerie.titre} suivante={t.galerie.suivante} precedente={t.galerie.precedente} items={[
           { src: P_G_BOXES, l: t.galerie.legendes[0], pos: "center 45%" },
-          { src: P_G_TERRASSE, l: t.galerie.legendes[1], pos: "center 40%" },
-          { src: P_G_ESPACE_COUVERT, l: t.galerie.legendes[2], pos: "center 55%" },
-          { src: P_G_ALLEE, l: t.galerie.legendes[3], pos: "center 50%" },
-          { src: P_G_SALON, l: t.galerie.legendes[4], pos: "center 60%" },
-          { src: P_G_CHEVAL_PIE, l: t.galerie.legendes[5], pos: "center 55%" },
-          { src: P_G_CHEVAUX_BOIS, l: t.galerie.legendes[6], pos: "center 55%" },
-          { src: P_G_SOIR, l: t.galerie.legendes[7], pos: "center 60%" },
+          { src: P_G_PALMIER, l: t.galerie.legendes[1], pos: "center 55%" },
+          { src: P_G_TERRASSE, l: t.galerie.legendes[2], pos: "center 40%" },
+          { src: P_G_CHEVAL_TERRASSE, l: t.galerie.legendes[3], pos: "center 60%" },
+          { src: P_G_SALON, l: t.galerie.legendes[4], pos: "center 55%" },
+          { src: P_G_ALLEE, l: t.galerie.legendes[5], pos: "center 50%" },
+          /* Photos en paysage : sur telephone elles gardent un cadre 4/3
+             (mw/mh) ; sur ordinateur, le cadre 3:4 commun est cale par opos
+             sur le sujet (l'espace couvert, le coin du bar). */
+          { src: P_G_ESPACE_COUVERT, l: t.galerie.legendes[6], pos: "center", opos: "66% center", mw: "86vw", mh: "64.5vw" },
+          { src: P_G_COUPE, l: t.galerie.legendes[7], pos: "center 50%" },
+          { src: P_G_CHEVAUX_BOIS, l: t.galerie.legendes[8], pos: "center 55%" },
+          { src: P_G_BAR, l: t.galerie.legendes[9], pos: "center", opos: "42% center", mw: "86vw", mh: "64.5vw" },
+          { src: P_G_SOIR, l: t.galerie.legendes[10], pos: "center 60%" },
         ]} />
       </section>
 
       {/* ── LE REFUGE ── */}
       <section id="refuge" className="relative min-h-[92svh] lg:min-h-[85vh] flex items-center overflow-hidden">
         <Projecteur className="absolute inset-0">
-          <Photo src={P_REFUGE} alt={t.refuge.alt} className="w-full h-full" tone={3} zoom pos="center 40%" />
+          <Photo src={P_REFUGE} alt={t.refuge.alt} className="w-full h-full" tone={3} zoom pos="60% 60%" />
           {/* Voile allege (0,44 vers 0,24) : la photo pro est deja sombre. Le
               texte reste au dessus de 5,5:1 sur la partie la plus claire. */}
           <div className="absolute inset-0" style={{ background: "rgba(22,16,10,.24)" }} />
