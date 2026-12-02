@@ -164,8 +164,8 @@ fr: {
   bandeau: ["Respect du vivant", "Animaux sauvés", "Nature préservée", "Domaine privatisable", "Sur réservation"],
   galerie: { eyebrow: "Galerie", titre: "Le domaine en images", faire: "Faites défiler",
     suivante: "Photo suivante", precedente: "Photo précédente",
-    legendes: ["Ils sont chez eux, à la porte de leurs boxes", "Un palmier entre les bougainvilliers", "Un cheval traverse la terrasse de l'espace couvert",
-      "Un palmier veille sur le jardin et son salon", "La terrasse et sa grande suspension", "Un cheval au bout de l'allée",
+    legendes: ["Un cheval au bout de l'allée", "Un palmier entre les bougainvilliers", "Un cheval traverse la terrasse de l'espace couvert",
+      "Un palmier veille sur le jardin et son salon", "La terrasse et sa grande suspension", "Ils sont chez eux, à la porte de leurs boxes",
       "Le bar, le soir", "Un palmier vu d'en bas, sur le ciel bleu", "Chevaux de bois à la fenêtre du salon",
       "Une coupe sculptée posée sur le bois", "Le jardin la nuit, sous la lune", "Un cheval alezan et un cheval gris devant l'espace couvert"] },
   refuge: { eyebrow: "Le refuge", titre: "Leur maison, avant tout.",
@@ -305,8 +305,8 @@ en: {
   bandeau: ["Respect for the living", "Rescued animals", "Protected nature", "Exclusive hire", "By reservation"],
   galerie: { eyebrow: "Gallery", titre: "The estate in pictures", faire: "Scroll across",
     suivante: "Next photo", precedente: "Previous photo",
-    legendes: ["They are at home, at the doors of their stalls", "A palm tree among the bougainvillea", "A horse crossing the terrace of the covered space",
-      "A palm tree watching over the garden and its lounge", "The terrace and its large pendant light", "A horse at the end of the path",
+    legendes: ["A horse at the end of the path", "A palm tree among the bougainvillea", "A horse crossing the terrace of the covered space",
+      "A palm tree watching over the garden and its lounge", "The terrace and its large pendant light", "They are at home, at the doors of their stalls",
       "The bar at night", "A palm tree seen from below against the blue sky", "Wooden horses in the lounge window",
       "A carved bowl resting on wood", "The garden at night, under the moon", "A chestnut horse and a grey horse in front of the covered space"] },
   refuge: { eyebrow: "The sanctuary", titre: "Their home, above all.",
@@ -2281,12 +2281,12 @@ export default function App() {
           /* Rythme voulu par la proprietaire : jamais deux photos de chevaux
              a la suite, un cheval puis un lieu ; la galerie commence et finit
              par les chevaux. */
-          { src: P_G_BOXES, l: t.galerie.legendes[0], pos: "center 45%" },
+          { src: P_G_ALLEE, l: t.galerie.legendes[0], pos: "center 50%" },
           { src: P_G_PALMIER, l: t.galerie.legendes[1], pos: "center 55%" },
           { src: P_G_CHEVAL_TERRASSE, l: t.galerie.legendes[2], pos: "center 60%" },
           { src: P_G_PALMIER_JARDIN, l: t.galerie.legendes[3], pos: "center 60%" },
           { src: P_G_TERRASSE, l: t.galerie.legendes[4], pos: "center 40%" },
-          { src: P_G_ALLEE, l: t.galerie.legendes[5], pos: "center 50%" },
+          { src: P_G_BOXES, l: t.galerie.legendes[5], pos: "center 45%" },
           /* Le bar en paysage reste sur ordinateur (cadre 3:4 commun, cale
              par opos sur le coin du bar). Sur telephone, ou toutes les photos
              sont verticales, il est remplace par le bar le soir en portrait
