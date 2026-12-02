@@ -201,14 +201,18 @@ fr: {
     confirm3: "Nous revenons vers vous rapidement avec une proposition personnalisée." },
   faqT: { eyebrow: "Questions fréquentes", titre: "Bon à savoir" },
   faq: [
-    { q: "Le lieu est-il ouvert au public\u00a0?", r: "Daughter of Gaïa accueille uniquement des événements privés, sur réservation. Chaque réservation privatise entièrement le domaine, et vous êtes les seuls sur place." },
+    { q: "Quelle est la capacité maximale du domaine\u00a0?", r: "Le domaine accueille jusqu'à 100 invités. Ils se répartissent entre 650\u00a0m² d'espaces aménagés en plein air, une terrasse couverte de 70\u00a0m² et une salle de 45\u00a0m². Décrivez-nous votre format, nous vous dirons ce qu'il permet." },
+    { q: "Le domaine est-il entièrement privatisé\u00a0?", r: "Oui. Chaque réservation vous offre l'exclusivité du domaine. Daughter of Gaïa accueille un seul événement à la fois, uniquement sur réservation, et vous êtes les seuls sur place." },
+    { q: "Peut-on choisir son propre traiteur\u00a0?", r: "Oui, vous choisissez librement votre traiteur. Une cuisine de 20\u00a0m², entièrement équipée, est à sa disposition sur place. Vous pouvez aussi y cuisiner vous-mêmes." },
+    { q: "Que se passe-t-il en cas de pluie\u00a0?", r: "Le domaine est pensé pour des réceptions en plein air, avec un abri quand il le faut. La terrasse couverte de 70\u00a0m² et la salle de 45\u00a0m² accueillent vos invités en cas de pluie. Pour un grand nombre d'invités, nous étudions ensemble la solution la plus adaptée." },
+    { q: "Peut-on visiter le domaine avant de réserver\u00a0?", r: "Oui, sur rendez-vous. Une visite vous permet de découvrir les espaces et d'imaginer votre événement sur place. Écrivez-nous pour convenir d'un moment." },
+    { q: "Quels sont les horaires autorisés\u00a0?", r: "Les événements en journée sont privilégiés, pour préserver la tranquillité des animaux et le repos du voisinage. Les horaires de votre événement sont convenus avec vous au moment du devis." },
+    { q: "Les enfants sont-ils les bienvenus\u00a0?", r: "Avec plaisir. Le grand terrain et la verdure se prêtent aux événements en famille. Les enfants découvrent les animaux en les observant à distance, accompagnés d'un adulte." },
     { q: "Peut-on approcher les animaux\u00a0?", r: "Les animaux vivent chez eux. On les observe à distance, dans le respect de leur tranquillité, et la rencontre reste à leur initiative." },
-    { q: "Pourquoi privilégier les événements en journée\u00a0?", r: "Pour préserver le calme des animaux et le repos du voisinage. Les formats en journée sont donc favorisés." },
-    { q: "Combien de personnes le lieu peut-il accueillir\u00a0?", r: "Jusqu'à 100 invités, avec un parking de 40 places à l'entrée. Ces 100 personnes se répartissent entre les 650 m² aménagés, la terrasse couverte de 70 m² et la salle de 45 m². Le domaine est un lieu de plein air, conçu pour des réceptions qui se vivent dehors, à l'abri quand il le faut. Décrivez-nous votre format, nous vous dirons ce qu'il permet." },
-    { q: "Quelle est la surface des espaces couverts\u00a0?", r: "135 m² au total, avec 70 m² de terrasse couverte ouverte sur l'extérieur, une salle de 45 m² et une cuisine de 20 m². Autour, 650 m² aménagés, et tout le reste des 4 000 m² en plein air." },
-    { q: "La cuisine est-elle utilisable\u00a0?", r: "Oui. Une cuisine de 20 m², entièrement équipée, fait partie de l'ensemble couvert. Vous pouvez y recevoir votre traiteur ou cuisiner sur place." },
-    { q: "La maison fait-elle partie du lieu de réception ?", r: "La maison et ses décors sont réservés aux tournages et aux prises de vue. Les événements privés se tiennent dans le jardin, la terrasse et l'espace couvert du domaine." },
-    { q: "Comment obtenir un devis\u00a0?", r: "Choisissez une date dans le calendrier, décrivez votre projet, et nous revenons vers vous avec une proposition adaptée." },
+    { q: "Le mobilier est-il inclus\u00a0?", r: "Le domaine est aménagé de salons de jardin et d'un bar. Pour les tables, les chaises ou une décoration particulière, dites-nous ce que vous imaginez, nous vous indiquons ce qui est disponible sur place et ce qu'il reste à prévoir." },
+    { q: "Disposez-vous d'un parking\u00a0?", r: "Oui. Un parking privé de 40 places vous attend à l'entrée du domaine." },
+    { q: "Quelles sont les conditions de réservation\u00a0?", r: "Chaque événement fait l'objet d'un devis personnalisé. Choisissez une date libre dans le calendrier et décrivez votre projet, nous revenons vers vous avec une proposition adaptée. La date vous est réservée une fois le devis validé." },
+    { q: "La maison fait-elle partie du lieu de réception\u00a0?", r: "La maison et ses décors sont réservés aux tournages et aux prises de vue. Les événements privés se tiennent dans le jardin, la terrasse et l'espace couvert du domaine." },
   ],
   contact: { sur: "Private Experiences \u00a0•\u00a0 By Reservation",
     acces: "Domaine privé, accessible uniquement sur réservation confirmée.", devis: "Demander un devis", admin: "Espace propriétaire" },
@@ -345,14 +349,18 @@ en: {
     confirm3: "We will come back to you shortly with a personalised proposal." },
   faqT: { eyebrow: "Frequently asked", titre: "Good to know" },
   faq: [
-    { q: "Is the estate open to the public?", r: "Daughter of Gaïa hosts private events by reservation only. Each booking privatises the entire estate, and you are the only ones on site." },
+    { q: "What is the estate's maximum capacity?", r: "The estate hosts up to 100 guests. They spread across 650\u00a0m² of open-air spaces laid out for events, a 70\u00a0m² covered terrace and a 45\u00a0m² room. Tell us your format and we will tell you what it allows." },
+    { q: "Is the estate fully private?", r: "Yes. Each booking gives you exclusive use of the estate. Daughter of Gaïa hosts one event at a time, by reservation only, and you are the only ones on site." },
+    { q: "Can we choose our own caterer?", r: "Yes, you are free to choose your caterer. A fully fitted 20\u00a0m² kitchen is at their disposal on site. You may also cook there yourselves." },
+    { q: "What happens if it rains?", r: "The estate is designed for open-air receptions, with shelter when it is needed. The 70\u00a0m² covered terrace and the 45\u00a0m² room welcome your guests if it rains. For a large number of guests, we find the best solution together." },
+    { q: "Can we visit the estate before booking?", r: "Yes, by appointment. A visit lets you discover the spaces and picture your event on site. Write to us to arrange a time." },
+    { q: "What hours are allowed?", r: "Daytime events are favoured, to preserve the calm of the animals and the rest of the neighbourhood. The hours of your event are agreed with you when we prepare your quote." },
+    { q: "Are children welcome?", r: "With pleasure. The large grounds and greenery lend themselves to family events. Children discover the animals by watching them from a distance, accompanied by an adult." },
     { q: "Can we approach the animals?", r: "The animals are at home here. They are observed from a distance, with respect for their quiet, and any encounter is left to their initiative." },
-    { q: "Why favour daytime events?", r: "To preserve the calm of the animals and the rest of the neighbourhood. Daytime formats are therefore preferred." },
-    { q: "How many people can the estate host?", r: "Up to 100 guests, with 40 parking spaces at the entrance. Those 100 people spread across the 650 m² laid out for events, the 70 m² covered terrace and the 45 m² room. This is an open-air estate, built for receptions that happen outdoors, with shelter when it is needed. Tell us your format and we will tell you what it allows." },
-    { q: "How big are the covered spaces?", r: "135 m² in all, with a 70 m² covered terrace open to the outside, a 45 m² room and a 20 m² kitchen. Around them, 650 m² laid out for events, and all the rest of the 4,000 m² in the open air." },
-    { q: "Can we use the kitchen?", r: "Yes. A fully fitted kitchen of 20 m² is part of the covered space. You are welcome to bring your caterer or cook on site." },
+    { q: "Is furniture included?", r: "The estate is furnished with garden lounges and a bar. For tables, chairs or a particular decor, tell us what you have in mind and we will let you know what is available on site and what remains to be arranged." },
+    { q: "Is there parking?", r: "Yes. A private car park with 40 spaces awaits you at the entrance to the estate." },
+    { q: "What are the booking conditions?", r: "Each event receives a personalised quote. Choose an available date in the calendar and describe your project, and we will come back to you with a tailored proposal. The date is reserved for you once the quote is approved." },
     { q: "Is the house part of the event venue?", r: "The house and its locations are reserved for filming and photo shoots. Private events take place in the estate's garden, terrace and covered area." },
-    { q: "How do I get a quote?", r: "Choose a date in the calendar, describe your project, and we will come back to you with a tailored proposal." },
   ],
   contact: { sur: "Private Experiences \u00a0•\u00a0 By Reservation",
     acces: "Private estate, accessible only with a confirmed reservation.", devis: "Request a quote", admin: "Owner access" },
@@ -1239,16 +1247,20 @@ function Calendrier({ blocked, onDayClick, admin = false, lang = "fr" }) {
 
 function FaqItem({ q, r, i }) {
   const [open, setOpen] = useState(false);
+  /* Hauteur réelle de la réponse : un plafond fixe de 260 px coupait les
+     réponses longues sur téléphone, où le texte passe à 17 px. */
+  const corps = useRef(null);
+  const id = `faq-reponse-${i}`;
   return (
     <Reveal delay={i * 60}>
       <div>
-        <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-center gap-4 py-5 group">
+        <button onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={id} className="w-full flex items-center justify-center gap-4 py-5 group">
           <span className="body-font texte-sm text-[15px]">{q}</span>
           <span className="shrink-0 transition-transform duration-500" style={{ color: "#B5654A", transform: open ? "rotate(180deg)" : "none" }}>
             {open ? <Minus size={14} /> : <Plus size={14} />}
           </span>
         </button>
-        <div style={{ maxHeight: open ? 260 : 0, opacity: open ? 1 : 0, overflow: "hidden", transition: "max-height .6s cubic-bezier(.22,1,.36,1), opacity .5s" }}>
+        <div id={id} ref={corps} style={{ maxHeight: open ? (corps.current ? corps.current.scrollHeight : 600) : 0, opacity: open ? 1 : 0, overflow: "hidden", transition: "max-height .6s cubic-bezier(.22,1,.36,1), opacity .5s" }}>
           <p className="body-font texte pb-8 leading-relaxed max-w-md mx-auto" style={{ color: C_TEXTE }}>{r}</p>
         </div>
       </div>
