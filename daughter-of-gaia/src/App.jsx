@@ -857,13 +857,17 @@ function MaskText({ children, delay = 0, className = "", style = {} }) {
 }
 
 /* Image révélée par deux volets qui s'écartent */
+/* Cadre commun a toutes les grandes photos horizontales de l'accueil
+   (domaine, histoire, grandes photos) : le meme format partout, demande de
+   la proprietaire. Meme hauteur que la photo des tournages. */
+const CADRE_LARGE = "relative w-full h-[56vh] sm:h-[70vh] overflow-hidden";
+
 /* Grande photo pleine largeur, sans texte : une respiration entre deux
-   sections. Meme hauteur que la photo des tournages, meme ouverture en
-   volets. */
+   sections, avec la meme ouverture en volets. */
 function GrandePhoto({ src, alt, pos = "center" }) {
   return (
     <figure className="m-0">
-      <VoletsReveal className="relative w-full h-[56vh] sm:h-[70vh] overflow-hidden">
+      <VoletsReveal className={CADRE_LARGE}>
         <img src={src} alt={alt} loading="lazy" decoding="async"
           className="w-full h-full object-cover" style={{ objectPosition: pos }} />
       </VoletsReveal>
@@ -2075,8 +2079,8 @@ export default function App() {
         </div>
       </section>
 
-      {/* ── GRANDE PHOTO : LE JARDIN ── */}
-      <GrandePhoto src={P_GRANDE_JARDIN} alt={t.grandesPhotos.jardin} pos="72% center" />
+      {/* ── GRANDE PHOTO : LE SOIR ── */}
+      <GrandePhoto src={P_GRANDE_SOIR} alt={t.grandesPhotos.soir} pos="center 60%" />
 
       {/* ── LE DOMAINE ── */}
       <section id="domaine" className="relative py-24">
@@ -2096,17 +2100,12 @@ export default function App() {
           </Reveal>
         </div>
 
-        {/* La photo est en portrait (1020 x 1360). Etiree sur toute la
-            largeur, elle etait agrandie jusqu'a 2,5x sa taille reelle sur un
-            grand ecran et n'en montrait que 43 % : floue et coupee. Elle
-            garde donc son format. Le cadre suit son ratio 3/4 et ne depasse
-            jamais 780 px, donc la source n'est plus jamais agrandie. Sur
-            telephone il occupe toute la largeur, comme avant.
-            Sur ordinateur (lg), le cadre passe en 5/4 : 624 px de haut au
-            lieu de 1 040, de la fenetre entiere aux sabots des trois chevaux. */}
-        <VoletsReveal className="relative mx-auto mt-16 w-full max-w-[780px] aspect-[3/4] lg:aspect-[5/4] overflow-hidden">
+        {/* Meme cadre que toutes les grandes photos horizontales du site
+            (CADRE_LARGE) : toute la largeur, 56 % de la hauteur d'ecran sur
+            telephone, 70 % sur ordinateur. Source en 2400 px de large. */}
+        <VoletsReveal className={`${CADRE_LARGE} mt-16`}>
           <LumiereFiltree />
-          <Photo src={P_DOMAINE} alt={t.domaine.alt} className="w-full h-full" tone={1} pos="58% center" />
+          <Photo src={P_DOMAINE} alt={t.domaine.alt} className="w-full h-full" tone={1} pos="60% 28%" />
         </VoletsReveal>
 
         <div className="relative max-w-5xl mx-auto px-8 mt-16">
@@ -2162,10 +2161,12 @@ export default function App() {
           </Reveal>
         </div>
 
-        <VoletsReveal className="relative w-full h-[48vh] sm:h-[66vh] mt-20 overflow-hidden">
-          <div className="absolute inset-0 -top-16 -bottom-16">
-            <Photo src={P_HISTOIRE} alt={t.histoire.alt} className="w-full h-full" tone={2} pos="55% 30%" />
-          </div>
+        {/* L'image n'est plus agrandie au dela du cadre (reste de l'ancienne
+            parallaxe, 64 px rognes en haut et en bas) : l'oreille du cheval
+            n'est plus coupee. Version retouchee par la proprietaire (le bout
+            de tissu sur la joue est retire). */}
+        <VoletsReveal className={`${CADRE_LARGE} mt-20`}>
+          <Photo src={P_HISTOIRE} alt={t.histoire.alt} className="w-full h-full" tone={2} pos="56% 32%" />
         </VoletsReveal>
       </section>
 
@@ -2442,8 +2443,8 @@ export default function App() {
         </Reveal>
       </section>
 
-      {/* ── GRANDE PHOTO : LE SOIR ── */}
-      <GrandePhoto src={P_GRANDE_SOIR} alt={t.grandesPhotos.soir} pos="center 60%" />
+      {/* ── GRANDE PHOTO : LE JARDIN ── */}
+      <GrandePhoto src={P_GRANDE_JARDIN} alt={t.grandesPhotos.jardin} pos="72% center" />
 
       {/* ── FAQ ── */}
       <section id="faq" className="relative max-w-2xl mx-auto px-8 py-28 text-center">
