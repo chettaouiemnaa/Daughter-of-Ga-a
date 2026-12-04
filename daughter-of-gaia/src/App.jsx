@@ -635,9 +635,13 @@ function Visionneuse({ photos, depart, titre, fermer, tv }) {
     <div role="dialog" aria-modal="true" aria-label={titre}
       className="fixed inset-0 z-[90] flex flex-col apparition"
       style={{ background: "#2B2118", color: "#EDE4D3" }}
-      onTouchStart={(e) => { toucheX.current = e.touches[0].clientX; }}
+      onTouchStart={(e) => { toucheX.current = e.touches.length === 1 ? e.touches[0].clientX : null; }}
+      onTouchMove={(e) => { if (e.touches.length > 1) toucheX.current = null; }}
       onTouchEnd={(e) => {
         if (toucheX.current == null) return;
+        /* Pendant un zoom à deux doigts, ou sur une photo déjà agrandie,
+           un glissement sert à se déplacer dans la photo, pas à en changer. */
+        if (window.visualViewport && window.visualViewport.scale > 1.01) { toucheX.current = null; return; }
         const dx = e.changedTouches[0].clientX - toucheX.current;
         toucheX.current = null;
         if (Math.abs(dx) > 45) (dx > 0 ? prec : suiv)();
