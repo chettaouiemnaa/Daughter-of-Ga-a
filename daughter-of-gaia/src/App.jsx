@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect, useLayoutEffect, useRef } from "react";
 import {
   ChevronLeft, ChevronRight, ChevronDown, ArrowRight, ArrowLeft, Mail, Phone, MapPin,
-  Users, Lock, LogOut, Loader2, Plus, Minus, Eye, EyeOff, CalendarDays,
+  Users, Lock, LogOut, Loader2, Plus, Minus, Eye, EyeOff, CalendarDays, X,
 } from "lucide-react";
 
 /* ═══════════════════════════════════════════════════════════
@@ -38,6 +38,22 @@ const V_PISCINE = "/images/piscine.jpg";
 const V_JARDIN_V = "/images/jardin-bougainvilliers.jpg";
 const V_PALMIERS = "/images/palmiers.jpg";
 const V_SALON = "/images/salon.jpg";
+
+/* Visite privée (/visite) : photos du shooting professionnel, rangées par
+   espace et désignées par leur numéro de prise de vue. Chacune existe en
+   800 px pour le défilement et en 1600 px pour le plein écran. Aucune
+   photo de la maison : elle reste réservée aux tournages. */
+const VISITE = [
+  { id: "arrivee", photos: ["046", "016", "187", "181", "191", "202"] },
+  { id: "exterieurs", photos: ["003", "014", "025", "033", "030", "048", "244", "249"] },
+  { id: "terrasse", photos: ["004", "010", "055", "206", "216", "219", "228"] },
+  { id: "interieur", photos: ["270", "135", "276", "278", "259", "283", "147"] },
+  { id: "cuisine", photos: ["288", "289", "290"] },
+  { id: "sanitaires", photos: ["159", "162", "166", "173", "175", "169"] },
+  { id: "chevaux", photos: ["085", "081", "091", "110", "112", "117", "129", "104"] },
+];
+const vPhoto = (n, hd = false) => `/images/visite/v${n}${hd ? "-hd" : ""}.jpg`;
+const P_VISITE_HERO = vPhoto("206", true);
 
 const DECOR_IMG = [
   { src: V_PERGOLA,  pos: "center 55%" },
@@ -79,10 +95,13 @@ const API_DATES = "/api/dates";
    Chaque page a désormais sa propre adresse. Auparavant tout vivait
    sous « / » : la page tournages était introuvable par les moteurs de
    recherche et impossible à partager par un lien direct. */
-const CHEMINS = { accueil: "/", tournages: "/tournages" };
+const CHEMINS = { accueil: "/", tournages: "/tournages", visite: "/visite" };
 
 function pageDepuisChemin(chemin) {
-  return chemin.replace(/\/+$/, "") === "/tournages" ? "tournages" : "accueil";
+  const c = chemin.replace(/\/+$/, "");
+  if (c === "/tournages") return "tournages";
+  if (c === "/visite") return "visite";
+  return "accueil";
 }
 
 /* Titre et description propres à chaque page : ce que Google affiche
@@ -97,6 +116,13 @@ const META = {
     titre: "Daughter of Gaïa, lieu de tournage à La Soukra près de Tunis",
     description:
       "Décor de tournage à 20 minutes de Tunis, avec des décors extérieurs variés, une maison entièrement filmable, une lumière naturelle toute la journée et des chevaux sur place.",
+  },
+  /* Page privée, envoyée par lien aux professionnels : jamais indexée. */
+  visite: {
+    titre: "Daughter of Gaïa, visite privée du domaine",
+    description:
+      "Le domaine espace par espace, en images. L'arrivée, le jardin, la terrasse couverte, l'intérieur, la cuisine, les sanitaires et le côté des chevaux.",
+    prive: true,
   },
 };
 
@@ -216,6 +242,50 @@ fr: {
   ],
   contact: { sur: "Private Experiences \u00a0•\u00a0 By Reservation",
     acces: "Domaine privé, accessible uniquement sur réservation confirmée.", devis: "Demander un devis", admin: "Espace propriétaire" },
+  visite: {
+    sur: "Visite privée",
+    titre: "Le domaine, espace par espace",
+    accroche: "Une visite en images réservée aux professionnels, pour découvrir chaque lieu avant de venir sur place.",
+    btn: "Commencer la visite",
+    introT: "Tout ce qui vous attend sur place, en un regard.",
+    intro: "Daughter of Gaïa accueille un seul événement à la fois. Voici les espaces mis à votre disposition, de l'arrivée jusqu'au côté des chevaux.",
+    chiffres: [
+      { v: "4\u00a0000\u00a0m²", t: "de domaine privé" },
+      { v: "100", t: "invités au maximum" },
+      { v: "70\u00a0m²", t: "de terrasse couverte" },
+      { v: "45\u00a0m²", t: "de salle intérieure" },
+    ],
+    chapitres: {
+      arrivee: { nav: "Arrivée", titre: "L'arrivée et le parking",
+        texte: "Un portail privé, une allée sous les arbres et un espace de stationnement à l'entrée du domaine. Vos invités arrivent au calme, loin de l'agitation de la ville.",
+        reperes: ["Portail privé", "Stationnement sur place", "Allées éclairées le soir"] },
+      exterieurs: { nav: "Jardin", titre: "Le jardin et les extérieurs",
+        texte: "650\u00a0m² aménagés à l'ombre des arbres, une pelouse généreuse et un salon autour du foyer extérieur. Le cœur de vos réceptions en plein air, de jour comme de nuit.",
+        reperes: ["650\u00a0m² aménagés", "Salon autour du foyer", "Lumière du soir"] },
+      terrasse: { nav: "Terrasse", titre: "La terrasse couverte et le bar",
+        texte: "Une terrasse couverte de 70\u00a0m², ouverte sur le jardin, avec son bar. Elle abrite vos invités du soleil comme de la pluie et prend toute sa chaleur à la tombée du jour.",
+        reperes: ["70\u00a0m² couverts", "Bar", "Ouverte sur le jardin"] },
+      interieur: { nav: "Intérieur", titre: "L'intérieur",
+        texte: "Une salle de 45\u00a0m² aux larges baies vitrées, tournée vers le paddock. Un espace chaleureux pour accueillir, servir ou se retrouver à l'abri.",
+        reperes: ["45\u00a0m²", "Baies vitrées", "Vue sur les chevaux"] },
+      cuisine: { nav: "Cuisine", titre: "La cuisine",
+        texte: "Une cuisine de 20\u00a0m², entièrement équipée, pour faciliter le travail de votre traiteur.",
+        reperes: ["20\u00a0m²", "Entièrement équipée"] },
+      sanitaires: { nav: "Sanitaires", titre: "Les sanitaires",
+        texte: "Des sanitaires soignés, pensés avec le même souci du détail que le reste du domaine.",
+        reperes: [] },
+      chevaux: { nav: "Chevaux", titre: "Côté chevaux",
+        texte: "Les chevaux recueillis vivent à quelques pas des espaces de réception. Vos invités les observent dans le respect de leur tranquillité, et les approchent lorsque notre équipe le permet.",
+        reperes: ["7 chevaux", "Boxes et paddock"] },
+    },
+    photo: "photo", agrandir: "Agrandir la photo", fermer: "Fermer",
+    prec: "Photo précédente", suiv: "Photo suivante",
+    contactE: "Visite sur place",
+    contactT: "Venez découvrir le domaine",
+    contactP: "Nous vous accueillons sur rendez-vous pour vous faire découvrir les espaces et échanger autour de votre projet.",
+    devis: "Demander un devis",
+    retour: "Découvrir le site",
+  },
   tournages: {
     sur: "Daughter of Gaïa \u00a0•\u00a0 Production",
     titre: "Un lieu à part, réservé aux tournages.",
@@ -364,6 +434,50 @@ en: {
   ],
   contact: { sur: "Private Experiences \u00a0•\u00a0 By Reservation",
     acces: "Private estate, accessible only with a confirmed reservation.", devis: "Request a quote", admin: "Owner access" },
+  visite: {
+    sur: "Private tour",
+    titre: "The estate, space by space",
+    accroche: "A tour in pictures for professionals, to discover each space before you visit in person.",
+    btn: "Start the tour",
+    introT: "Everything that awaits you on site, at a glance.",
+    intro: "Daughter of Gaïa hosts one event at a time. Here are the spaces at your disposal, from the arrival to the horses' side.",
+    chiffres: [
+      { v: "4,000\u00a0m²", t: "of private estate" },
+      { v: "100", t: "guests at most" },
+      { v: "70\u00a0m²", t: "of covered terrace" },
+      { v: "45\u00a0m²", t: "indoor room" },
+    ],
+    chapitres: {
+      arrivee: { nav: "Arrival", titre: "Arrival and parking",
+        texte: "A private gate, a tree-lined drive and parking at the entrance to the estate. Your guests arrive in calm, far from the bustle of the city.",
+        reperes: ["Private gate", "Parking on site", "Paths lit at night"] },
+      exterieurs: { nav: "Garden", titre: "The garden and outdoor spaces",
+        texte: "650\u00a0m² laid out in the shade of the trees, a generous lawn and a lounge around the outdoor fire pit. The heart of your open-air receptions, by day and by night.",
+        reperes: ["650\u00a0m² laid out", "Lounge around the fire pit", "Evening light"] },
+      terrasse: { nav: "Terrace", titre: "The covered terrace and the bar",
+        texte: "A 70\u00a0m² covered terrace opening onto the garden, with its bar. It shelters your guests from sun and rain alike, and takes on all its warmth as night falls.",
+        reperes: ["70\u00a0m² covered", "Bar", "Open to the garden"] },
+      interieur: { nav: "Indoors", titre: "Indoors",
+        texte: "A 45\u00a0m² room with wide bay windows facing the paddock. A warm space to welcome, serve or gather under cover.",
+        reperes: ["45\u00a0m²", "Bay windows", "View of the horses"] },
+      cuisine: { nav: "Kitchen", titre: "The kitchen",
+        texte: "A fully equipped 20\u00a0m² kitchen, to make your caterer's work easier.",
+        reperes: ["20\u00a0m²", "Fully equipped"] },
+      sanitaires: { nav: "Restrooms", titre: "The restrooms",
+        texte: "Restrooms designed with the same attention to detail as the rest of the estate.",
+        reperes: [] },
+      chevaux: { nav: "Horses", titre: "The horses' side",
+        texte: "The rescued horses live a few steps from the reception spaces. Your guests watch them with respect for their quiet, and approach them when our team allows.",
+        reperes: ["7 horses", "Stables and paddock"] },
+    },
+    photo: "photo", agrandir: "Enlarge the photo", fermer: "Close",
+    prec: "Previous photo", suiv: "Next photo",
+    contactE: "Visit in person",
+    contactT: "Come and discover the estate",
+    contactP: "We welcome you by appointment to show you the spaces and talk through your project.",
+    devis: "Request a quote",
+    retour: "Discover the website",
+  },
   tournages: {
     sur: "Daughter of Gaïa \u00a0•\u00a0 Production",
     titre: "A place apart, reserved for filming.",
@@ -412,6 +526,151 @@ en: {
 };
 
 /* ─────────── Fond photo, avec repli dégradé ─────────── */
+/* ─── Visite privée : défilement d'un espace ──────────────────────
+   Les photos d'un espace se suivent sur une ligne que l'on fait glisser
+   au doigt, ou avec les flèches sur ordinateur. Un toucher ouvre la
+   photo en plein écran. La ligne s'aligne sur la colonne de texte et
+   déborde jusqu'au bord de l'écran, pour laisser deviner la suite. */
+const MARGE_VISITE = "max(1.5rem, calc((100vw - 72rem) / 2 + 2rem))";
+
+function Defilement({ photos, titre, ouvrir, tv }) {
+  const ref = useRef(null);
+  const [etat, setEtat] = useState({ i: 0, debut: true, fin: false });
+  const n = photos.length;
+  const pas = () => {
+    const el = ref.current;
+    const item = el && el.firstElementChild;
+    if (!item) return 1;
+    return item.getBoundingClientRect().width + (parseFloat(getComputedStyle(el).columnGap) || 0);
+  };
+  const mesurer = () => {
+    const el = ref.current;
+    if (!el) return;
+    const i = Math.max(0, Math.min(n - 1, Math.round(el.scrollLeft / pas())));
+    const fin = el.scrollLeft >= el.scrollWidth - el.clientWidth - 4;
+    setEtat({ i: fin ? n - 1 : i, debut: el.scrollLeft <= 4, fin });
+  };
+  useEffect(() => {
+    mesurer();
+    window.addEventListener("resize", mesurer);
+    return () => window.removeEventListener("resize", mesurer);
+  }, []);
+  const aller = (d) => ref.current && ref.current.scrollBy({ left: d * pas(), behavior: "smooth" });
+  const deux = (k) => String(k).padStart(2, "0");
+  const fleche = "w-12 h-12 rounded-full flex items-center justify-center transition-opacity duration-500";
+
+  return (
+    <div>
+      <div ref={ref} onScroll={mesurer}
+        className="defile flex gap-3 sm:gap-5 overflow-x-auto snap-x snap-mandatory"
+        style={{ paddingLeft: MARGE_VISITE, paddingRight: MARGE_VISITE, scrollPaddingLeft: MARGE_VISITE }}>
+        {photos.map((num, i) => (
+          <button key={num} type="button" onClick={() => ouvrir(i)}
+            aria-label={`${tv.agrandir}, ${titre}, ${tv.photo} ${i + 1} / ${n}`}
+            className="zoom-wrap snap-start shrink-0 relative overflow-hidden w-[84vw] sm:w-[46vw] lg:w-[40vw] max-w-[760px] aspect-[3/2]"
+            style={{ background: "#D9CCB4" }}>
+            <img src={vPhoto(num)} srcSet={`${vPhoto(num)} 800w, ${vPhoto(num, true)} 1600w`}
+              sizes="(min-width: 1024px) 40vw, (min-width: 640px) 46vw, 84vw"
+              alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+          </button>
+        ))}
+      </div>
+      <div className="flex items-center justify-between mt-5 sm:mt-6" style={{ paddingLeft: MARGE_VISITE, paddingRight: MARGE_VISITE }}>
+        <p className="mono text-[11px] uppercase tracking-[0.2em]" style={{ color: A_OLIVE }} aria-hidden="true">
+          {deux(etat.i + 1)} <span style={{ color: "#8C816D" }}>/ {deux(n)}</span>
+        </p>
+        <div className="flex items-center gap-3">
+          <button type="button" onClick={() => aller(-1)} aria-label={tv.prec} disabled={etat.debut}
+            className={fleche} style={{ border: "1px solid #C7B79A", opacity: etat.debut ? 0.35 : 1 }}>
+            <ChevronLeft size={18} />
+          </button>
+          <button type="button" onClick={() => aller(1)} aria-label={tv.suiv} disabled={etat.fin}
+            className={fleche} style={{ border: "1px solid #C7B79A", opacity: etat.fin ? 0.35 : 1 }}>
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Visite privée : plein écran ─────────────────────────────────
+   Photo en 1600 px sur fond encre. Échap ferme, les flèches du clavier
+   ou un glissement du doigt passent d'une photo à l'autre. Les photos
+   voisines sont préchargées pour que le passage soit immédiat. */
+function Visionneuse({ photos, depart, titre, fermer, tv }) {
+  const [i, setI] = useState(depart);
+  const n = photos.length;
+  const boutonFermer = useRef(null);
+  const toucheX = useRef(null);
+  const prec = () => setI((v) => (v - 1 + n) % n);
+  const suiv = () => setI((v) => (v + 1) % n);
+
+  useEffect(() => {
+    const avant = document.activeElement;
+    const debordement = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    if (boutonFermer.current) boutonFermer.current.focus();
+    const surTouche = (e) => {
+      if (e.key === "Escape") fermer();
+      else if (e.key === "ArrowLeft") prec();
+      else if (e.key === "ArrowRight") suiv();
+    };
+    window.addEventListener("keydown", surTouche);
+    return () => {
+      window.removeEventListener("keydown", surTouche);
+      document.body.style.overflow = debordement;
+      if (avant && avant.focus) avant.focus();
+    };
+  }, []);
+
+  useEffect(() => {
+    [i - 1, i + 1].forEach((k) => { const im = new Image(); im.src = vPhoto(photos[(k + n) % n], true); });
+  }, [i]);
+
+  const rond = "w-12 h-12 rounded-full flex items-center justify-center";
+  const bord = { border: "1px solid rgba(237,228,211,.35)" };
+
+  return (
+    <div role="dialog" aria-modal="true" aria-label={titre}
+      className="fixed inset-0 z-[90] flex flex-col apparition"
+      style={{ background: "#2B2118", color: "#EDE4D3" }}
+      onTouchStart={(e) => { toucheX.current = e.touches[0].clientX; }}
+      onTouchEnd={(e) => {
+        if (toucheX.current == null) return;
+        const dx = e.changedTouches[0].clientX - toucheX.current;
+        toucheX.current = null;
+        if (Math.abs(dx) > 45) (dx > 0 ? prec : suiv)();
+      }}>
+      <div className="flex items-center justify-between gap-4 px-5 sm:px-8 py-4">
+        <p className="mono text-[11px] uppercase tracking-[0.2em] leading-relaxed">
+          {titre}<span style={{ color: "rgba(237,228,211,.6)" }}>{"  "}{i + 1} / {n}</span>
+        </p>
+        <button ref={boutonFermer} type="button" onClick={fermer} aria-label={tv.fermer} className={`${rond} shrink-0`} style={bord}>
+          <X size={18} />
+        </button>
+      </div>
+      <div className="relative flex-1 min-h-0 flex items-center justify-center px-3 sm:px-24"
+        onClick={(e) => { if (e.target === e.currentTarget) fermer(); }}>
+        <img key={photos[i]} src={vPhoto(photos[i], true)} alt={`${titre}, ${tv.photo} ${i + 1}`}
+          className="max-w-full max-h-full object-contain apparition" />
+        <button type="button" onClick={prec} aria-label={tv.prec}
+          className={`${rond} hidden sm:flex absolute left-6 top-1/2 -translate-y-1/2`} style={bord}>
+          <ChevronLeft size={20} />
+        </button>
+        <button type="button" onClick={suiv} aria-label={tv.suiv}
+          className={`${rond} hidden sm:flex absolute right-6 top-1/2 -translate-y-1/2`} style={bord}>
+          <ChevronRight size={20} />
+        </button>
+      </div>
+      <div className="flex sm:hidden items-center justify-center gap-6 py-6">
+        <button type="button" onClick={prec} aria-label={tv.prec} className={rond} style={bord}><ChevronLeft size={20} /></button>
+        <button type="button" onClick={suiv} aria-label={tv.suiv} className={rond} style={bord}><ChevronRight size={20} /></button>
+      </div>
+    </div>
+  );
+}
+
 function Photo({ src, alt = "", className = "", tone = 0, zoom = false, pos = "center", children }) {
   const tones = [
     "linear-gradient(160deg,#d9c9a8 0%,#c2a87f 38%,#a8825c 70%,#7d6247 100%)",
@@ -1300,6 +1559,8 @@ export default function App() {
   const [page, setPage] = useState(() => pageDepuisChemin(window.location.pathname));
   const [lang, setLang] = useState("fr");
   const [menuOuvert, setMenuOuvert] = useState(false);
+  /* Visite privée : espace et photo ouverts en plein écran */
+  const [plein, setPlein] = useState(null);
   const t = T[lang];
 
   /* "auto" ne veut pas dire instantané : il suit scroll-behavior, réglé sur
@@ -1345,6 +1606,8 @@ export default function App() {
     if (d) d.setAttribute("content", m.description);
     const c = document.querySelector('link[rel="canonical"]');
     if (c) c.setAttribute("href", "https://www.daughterofgaia.com" + CHEMINS[page]);
+    const r = document.querySelector('meta[name="robots"]');
+    if (r) r.setAttribute("content", m.prive ? "noindex, nofollow" : "index, follow, max-image-preview:large");
   }, [page]);
 
   /* Envoi de la demande de devis vers la boîte du domaine.
@@ -1586,6 +1849,10 @@ export default function App() {
       .fu{animation:fadeUp 1.5s cubic-bezier(.22,1,.36,1) both;}
       .fi{animation:fadeIn 2.2s ease both;}
       .slow-zoom{animation:slowZoom 34s ease-in-out infinite;}
+      .defile{scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+      .defile::-webkit-scrollbar{display:none;}
+      .apparition{animation:apparition .45s ease both;}
+      @keyframes apparition{from{opacity:0}to{opacity:1}}
       .cue{animation:cueBob 2.8s ease-in-out infinite;}
       .vline{animation:lineGrow 1.4s cubic-bezier(.22,1,.36,1) both;transform-origin:top;}
       .marquee{animation:marquee 60s linear infinite;width:max-content;}
@@ -1773,6 +2040,176 @@ export default function App() {
             </>
           )}
         </div>
+      </div>
+    );
+  }
+
+  /* ══════════ PAGE VISITE PRIVÉE ══════════
+     Envoyée par lien aux professionnels. Aucun lien du site n'y mène et
+     elle n'est pas indexée. Sur téléphone, chaque espace se parcourt au
+     doigt, et un toucher ouvre la photo en plein écran. */
+  if (page === "visite") {
+    const tv = t.visite;
+    const espaces = VISITE.map((e, k) => ({ ...e, ...tv.chapitres[e.id], n: k + 1 }));
+    const ouvert = plein && espaces.find((e) => e.id === plein.id);
+    return (
+      <div style={{ background: "#EDE4D3", color: "#2B2118", overflowX: "clip" }} className="min-h-screen">
+        {styleTag}
+        <Grain />
+        <Progression />
+
+        <main>
+        {/* HERO */}
+        <section className="relative h-[100svh] w-full overflow-hidden">
+          <div className="absolute inset-0">
+            <img src={P_VISITE_HERO} alt="" className="w-full h-full object-cover slow-zoom" style={{ objectPosition: "center 62%" }} />
+          </div>
+          <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 90% 46% at 50% 50%, rgba(20,14,8,.40) 0%, rgba(20,14,8,.28) 60%, rgba(20,14,8,0) 100%), linear-gradient(to bottom, rgba(20,14,8,.26) 0%, rgba(20,14,8,.06) 25%, rgba(20,14,8,.06) 75%, rgba(20,14,8,.24) 100%)" }} />
+          <div className="relative h-full flex flex-col items-center justify-center text-center px-6 pb-20" ref={heroTexte}>
+            {selecteurHero}
+            <p className="fi mono uppercase tracking-[0.3em] sm:tracking-[0.45em] text-[11px] mb-8 sm:mb-9"
+              style={{ color: "#F6F1E7", animationDelay: ".3s", textShadow: "0 1px 3px rgba(0,0,0,.55), 0 2px 18px rgba(0,0,0,.5)" }}>
+              Daughter of Gaïa{" • "}{tv.sur}
+            </p>
+            <h1 className="fu display leading-[1.02] text-[11vw] sm:text-[4.6rem] lg:text-[5.6rem] max-w-4xl text-balance"
+              style={{ color: "#F6F1E7", fontWeight: 300, animationDelay: ".6s", textShadow: "0 4px 40px rgba(0,0,0,.4)" }}>
+              {tv.titre}
+            </h1>
+            <p className="fu body-font texte text-base sm:text-xl max-w-xl leading-relaxed mt-8 sm:mt-10 text-balance"
+              style={{ color: "rgba(246,241,231,.94)", animationDelay: "1.1s", textShadow: "0 2px 20px rgba(0,0,0,.45)" }}>
+              {tv.accroche}
+            </p>
+            <div className="fu mt-10 sm:mt-12" style={{ animationDelay: "1.4s" }}>
+              <a href="#intro-v" className="btn btn-solid body-font bouton-hero px-11 text-[12px] uppercase tracking-[0.2em] sm:tracking-[0.28em] inline-flex items-center justify-center"
+                style={{ background: "#F6F1E7", color: "#2B2118" }}><span>{tv.btn}</span></a>
+            </div>
+          </div>
+          <div className="absolute bottom-7 inset-x-0 flex justify-center z-10 pointer-events-none">
+            <a href="#intro-v" className="cue pointer-events-auto p-3" aria-label="Faire défiler">
+              <ChevronDown size={20} color="rgba(246,241,231,.8)" />
+            </a>
+          </div>
+        </section>
+
+        {/* NAV */}
+        <nav className="sticky top-0 z-40 transition-all duration-700"
+          style={{ background: navSolid ? "rgba(237,228,211,.94)" : "rgba(237,228,211,0)", backdropFilter: navSolid ? "blur(8px)" : "none" }}>
+          <div className="max-w-6xl mx-auto px-8 py-5 flex flex-col items-center gap-3 transition-opacity duration-500"
+            style={{ opacity: navSolid ? 1 : 0, pointerEvents: navSolid ? "auto" : "none" }}>
+            <button onClick={() => allerA("accueil")} className="display text-base tracking-[0.08em] flex items-center min-h-[44px]">Daughter of Gaïa</button>
+            <div className="hidden sm:flex items-center gap-6 lg:gap-8 mono text-[10px] uppercase tracking-[0.2em] leading-none" style={{ color: "#626A4E" }}>
+              {espaces.map((e) => <a key={e.id} href={`#v-${e.id}`} className="link-u">{e.nav}</a>)}
+              <a href="#contact-v" className="link-u" style={{ color: A_TERRE }}>{tv.contactE}</a>
+              {selecteurNav}
+            </div>
+          </div>
+        </nav>
+
+        <BoutonMenu onClick={() => setMenuOuvert(true)} label={t.nav.ouvrirMenu}
+          ouvert={menuOuvert} surFondClair={navSolid} masqueDes="sm" />
+        <MenuMobile ouvert={menuOuvert} fermer={() => setMenuOuvert(false)}
+          t={t} lang={lang} setLang={setLang} masqueDes="sm"
+          entrees={[
+            ...espaces.map((e) => ({ href: `#v-${e.id}`, texte: e.nav })),
+            { href: "#contact-v", texte: tv.contactE, accent: true },
+          ]} />
+
+        {/* INTRO ET CHIFFRES */}
+        <section id="intro-v" className="relative max-w-4xl mx-auto px-8 pt-24 sm:pt-32 pb-16 sm:pb-24 text-center">
+          <FondAbstrait intensite={0.85} />
+          <div className="relative">
+            <Reveal>
+              <WordReveal className="display text-3xl sm:text-5xl leading-[1.15] text-balance" style={{ fontWeight: 300 }}>
+                {tv.introT}
+              </WordReveal>
+            </Reveal>
+            <Reveal delay={300}>
+              <p className="body-font texte mt-8 sm:mt-10 max-w-xl mx-auto leading-relaxed" style={{ color: C_TEXTE }}>
+                {tv.intro}
+              </p>
+            </Reveal>
+            <Reveal delay={450}>
+              <ul className="grid grid-cols-2 sm:grid-cols-4 gap-y-10 gap-x-6 mt-14 sm:mt-20">
+                {tv.chiffres.map((c) => (
+                  <li key={c.v}>
+                    <p className="display text-3xl sm:text-4xl" style={{ fontWeight: 300 }}>{c.v}</p>
+                    <p className="body-font texte-sm text-sm mt-2" style={{ color: C_TEXTE }}>{c.t}</p>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* LES ESPACES */}
+        {espaces.map((e) => (
+          <section key={e.id} id={`v-${e.id}`} className="py-14 sm:py-20 scroll-mt-24" style={{ borderTop: "1px solid rgba(199,183,154,.55)" }}>
+            <div className="max-w-6xl mx-auto px-6 sm:px-8 mb-8 sm:mb-10 grid sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-6 sm:gap-14 items-end">
+              <Reveal>
+                <p className="mono text-[11px] uppercase tracking-[0.2em] mb-4" style={{ color: A_OLIVE }}>
+                  {String(e.n).padStart(2, "0")}{"  "}/{"  "}{String(espaces.length).padStart(2, "0")}
+                </p>
+                <h2 className="display text-[2.1rem] sm:text-5xl leading-[1.1]" style={{ fontWeight: 300 }}>{e.titre}</h2>
+              </Reveal>
+              <Reveal delay={150}>
+                <p className="body-font texte leading-relaxed" style={{ color: C_TEXTE }}>{e.texte}</p>
+                {e.reperes.length > 0 && (
+                  <ul className="flex flex-wrap gap-2 mt-5">
+                    {e.reperes.map((r) => (
+                      <li key={r} className="mono text-[11px] uppercase tracking-[0.14em] px-3 py-2 rounded-full"
+                        style={{ border: "1px solid #C7B79A", color: "#2B2118" }}>{r}</li>
+                    ))}
+                  </ul>
+                )}
+              </Reveal>
+            </div>
+            <Reveal delay={200}>
+              <Defilement photos={e.photos} titre={e.titre} tv={tv} ouvrir={(i) => setPlein({ id: e.id, i })} />
+            </Reveal>
+          </section>
+        ))}
+        </main>
+
+        {ouvert && (
+          <Visionneuse photos={ouvert.photos} depart={plein.i} titre={ouvert.titre} tv={tv} fermer={() => setPlein(null)} />
+        )}
+
+        {/* CONTACT */}
+        <footer id="contact-v" style={{ background: "#2B2118", color: "#EDE4D3" }}>
+          <div className="max-w-3xl mx-auto px-8 py-20 sm:py-28 text-center">
+            <Reveal>
+              <Eyebrow light>{tv.contactE}</Eyebrow>
+              <p className="display text-4xl sm:text-6xl leading-tight text-balance" style={{ fontWeight: 300 }}>
+                {tv.contactT}
+              </p>
+              <p className="body-font texte mt-8 max-w-lg mx-auto leading-relaxed" style={{ color: "rgba(237,228,211,.8)" }}>
+                {tv.contactP}
+              </p>
+            </Reveal>
+            <Reveal delay={160}>
+              <a href="/#devis" className="btn btn-solid body-font inline-flex items-center justify-center min-h-[54px] px-10 mt-12 text-[12px] uppercase tracking-[0.2em] sm:tracking-[0.24em]"
+                style={{ background: "#EDE4D3", color: "#2B2118" }}><span>{tv.devis}</span></a>
+              <div className="mt-12 space-y-4">
+                <a href="tel:+21628980970" className="body-font texte-sm text-sm flex items-center justify-center gap-3 link-u w-fit mx-auto min-h-[44px] py-2">
+                  <Phone size={14} /> +216 28 980 970
+                </a>
+                <a href="mailto:contact@daughterofgaia.com" className="body-font texte-sm text-sm flex items-center justify-center gap-3 link-u w-fit mx-auto min-h-[44px] py-2">
+                  <Mail size={14} /> contact@daughterofgaia.com
+                </a>
+                <p className="body-font texte-sm text-sm flex items-center justify-center gap-3" style={{ color: "rgba(237,228,211,.82)" }}>
+                  <MapPin size={14} /> 64 avenue Fattouma Bourguiba, Soukra, Tunis
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={280}>
+              <button onClick={() => allerA("accueil")}
+                className="body-font text-[11px] uppercase tracking-[0.22em] inline-flex items-center gap-3 mt-14 min-h-[44px] px-2 link-u"
+                style={{ color: "rgba(237,228,211,.72)" }}>
+                {tv.retour} <ArrowRight size={12} />
+              </button>
+            </Reveal>
+          </div>
+        </footer>
       </div>
     );
   }
