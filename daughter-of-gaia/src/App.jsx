@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect, useLayoutEffect, useRef } from "react";
 import {
   ChevronLeft, ChevronRight, ChevronDown, ArrowRight, ArrowLeft, Mail, Phone, MapPin,
-  Users, Lock, LogOut, Loader2, Plus, Minus, Eye, EyeOff, CalendarDays, X,
+  Users, Lock, LogOut, Loader2, Plus, Minus, Eye, EyeOff, CalendarDays, X, MessageCircle,
 } from "lucide-react";
 
 /* ═══════════════════════════════════════════════════════════
@@ -44,12 +44,12 @@ const V_SALON = "/images/salon.jpg";
    800 px pour le défilement et en 1600 px pour le plein écran. Aucune
    photo de la maison : elle reste réservée aux tournages. */
 const VISITE = [
-  { id: "arrivee", photos: ["046", "016", "187", "181", "191", "202"] },
+  { id: "arrivee", photos: ["046", "016", "191", "202", "187", "181", "189"] },
   { id: "exterieurs", photos: ["003", "014", "025", "033", "030", "048", "244", "249"] },
   { id: "terrasse", photos: ["004", "010", "055", "206", "216", "219", "228"] },
-  { id: "interieur", photos: ["270", "135", "276", "278", "259", "283", "147"] },
-  { id: "cuisine", photos: ["288", "289", "290"] },
-  { id: "sanitaires", photos: ["159", "162", "166", "173", "175", "169"] },
+  { id: "interieur", photos: ["270", "135", "151", "155", "264", "276", "259"] },
+  { id: "cuisine", photos: ["288", "289", "290", "291"] },
+  { id: "sanitaires", photos: ["159", "166", "173", "175", "169", "170"] },
   { id: "chevaux", photos: ["085", "081", "091", "110", "112", "117", "129", "104"] },
 ];
 const vPhoto = (n, hd = false) => `/images/visite/v${n}${hd ? "-hd" : ""}.jpg`;
@@ -258,7 +258,8 @@ fr: {
     chapitres: {
       arrivee: { nav: "Arrivée", titre: "L'arrivée et le parking",
         texte: "Un portail privé, une allée sous les arbres et un espace de stationnement à l'entrée du domaine. Vos invités arrivent au calme, loin de l'agitation de la ville.",
-        reperes: ["Portail privé", "Stationnement sur place", "Allées éclairées le soir"] },
+        reperes: ["Portail privé", "Stationnement sur place", "Allées éclairées le soir"],
+        legendes: { "187": "L'espace de stationnement", "181": "L'espace de stationnement", "189": "L'espace de stationnement" } },
       exterieurs: { nav: "Jardin", titre: "Le jardin et les extérieurs",
         texte: "650\u00a0m² aménagés à l'ombre des arbres, une pelouse généreuse et un salon autour du foyer extérieur. Le cœur de vos réceptions en plein air, de jour comme de nuit.",
         reperes: ["650\u00a0m² aménagés", "Salon autour du foyer", "Lumière du soir"] },
@@ -266,14 +267,17 @@ fr: {
         texte: "Une terrasse couverte de 70\u00a0m², ouverte sur le jardin, avec son bar. Elle abrite vos invités du soleil comme de la pluie et prend toute sa chaleur à la tombée du jour.",
         reperes: ["70\u00a0m² couverts", "Bar", "Ouverte sur le jardin"] },
       interieur: { nav: "Intérieur", titre: "L'intérieur",
-        texte: "Une salle de 45\u00a0m² aux larges baies vitrées, tournée vers le paddock. Un espace chaleureux pour accueillir, servir ou se retrouver à l'abri.",
-        reperes: ["45\u00a0m²", "Baies vitrées", "Vue sur les chevaux"] },
+        texte: "Une salle de 45\u00a0m² aux larges baies vitrées, avec son comptoir d'accueil et une grande baie fixe ouverte sur les chevaux. Un espace chaleureux pour accueillir, servir ou se retrouver à l'abri.",
+        reperes: ["45\u00a0m²", "Baies vitrées", "Comptoir d'accueil"],
+        legendes: { "151": "La grande baie vitrée fixe, face aux chevaux", "155": "La baie vitrée et le comptoir d'accueil", "264": "Le comptoir d'accueil" } },
       cuisine: { nav: "Cuisine", titre: "La cuisine",
-        texte: "Une cuisine de 20\u00a0m², entièrement équipée, pour faciliter le travail de votre traiteur.",
-        reperes: ["20\u00a0m²", "Entièrement équipée"] },
+        texte: "Une cuisine de 20\u00a0m², entièrement équipée, reliée à la salle par un passe-plat. Tout y est pensé pour faciliter le travail de votre traiteur.",
+        reperes: ["20\u00a0m²", "Entièrement équipée", "Passe-plat"],
+        legendes: { "291": "Le passe-plat" } },
       sanitaires: { nav: "Sanitaires", titre: "Les sanitaires",
-        texte: "Des sanitaires soignés, pensés avec le même souci du détail que le reste du domaine.",
-        reperes: [] },
+        texte: "Des sanitaires soignés, pensés avec le même souci du détail que le reste du domaine. Les tons caramel pour les femmes, le noir pour les hommes.",
+        reperes: ["Espace femmes", "Espace hommes"],
+        legendes: { "173": "Toilettes des femmes", "175": "Toilettes des femmes", "169": "Toilettes des hommes", "170": "Toilettes des hommes" } },
       chevaux: { nav: "Chevaux", titre: "Côté chevaux",
         texte: "Les chevaux recueillis vivent à quelques pas des espaces de réception. Vos invités les observent dans le respect de leur tranquillité, et les approchent lorsque notre équipe le permet.",
         reperes: ["7 chevaux", "Boxes et paddock"] },
@@ -284,6 +288,8 @@ fr: {
     contactT: "Venez découvrir le domaine",
     contactP: "Nous vous accueillons sur rendez-vous pour vous faire découvrir les espaces et échanger autour de votre projet.",
     devis: "Demander un devis",
+    whatsapp: "Écrire sur WhatsApp",
+    whatsappMsg: "Bonjour, je viens de découvrir la visite du domaine Daughter of Gaïa et je souhaite en savoir plus.",
     retour: "Découvrir le site",
   },
   tournages: {
@@ -450,7 +456,8 @@ en: {
     chapitres: {
       arrivee: { nav: "Arrival", titre: "Arrival and parking",
         texte: "A private gate, a tree-lined drive and parking at the entrance to the estate. Your guests arrive in calm, far from the bustle of the city.",
-        reperes: ["Private gate", "Parking on site", "Paths lit at night"] },
+        reperes: ["Private gate", "Parking on site", "Paths lit at night"],
+        legendes: { "187": "Parking area", "181": "Parking area", "189": "Parking area" } },
       exterieurs: { nav: "Garden", titre: "The garden and outdoor spaces",
         texte: "650\u00a0m² laid out in the shade of the trees, a generous lawn and a lounge around the outdoor fire pit. The heart of your open-air receptions, by day and by night.",
         reperes: ["650\u00a0m² laid out", "Lounge around the fire pit", "Evening light"] },
@@ -458,14 +465,17 @@ en: {
         texte: "A 70\u00a0m² covered terrace opening onto the garden, with its bar. It shelters your guests from sun and rain alike, and takes on all its warmth as night falls.",
         reperes: ["70\u00a0m² covered", "Bar", "Open to the garden"] },
       interieur: { nav: "Indoors", titre: "Indoors",
-        texte: "A 45\u00a0m² room with wide bay windows facing the paddock. A warm space to welcome, serve or gather under cover.",
-        reperes: ["45\u00a0m²", "Bay windows", "View of the horses"] },
+        texte: "A 45\u00a0m² room with wide bay windows, its reception counter and a large fixed window looking out onto the horses. A warm space to welcome, serve or gather under cover.",
+        reperes: ["45\u00a0m²", "Bay windows", "Reception counter"],
+        legendes: { "151": "The large fixed window, facing the horses", "155": "The bay window and the reception counter", "264": "The reception counter" } },
       cuisine: { nav: "Kitchen", titre: "The kitchen",
-        texte: "A fully equipped 20\u00a0m² kitchen, to make your caterer's work easier.",
-        reperes: ["20\u00a0m²", "Fully equipped"] },
+        texte: "A fully equipped 20\u00a0m² kitchen, linked to the room by a pass-through. Everything is designed to make your caterer's work easier.",
+        reperes: ["20\u00a0m²", "Fully equipped", "Pass-through"],
+        legendes: { "291": "The pass-through" } },
       sanitaires: { nav: "Restrooms", titre: "The restrooms",
-        texte: "Restrooms designed with the same attention to detail as the rest of the estate.",
-        reperes: [] },
+        texte: "Restrooms designed with the same attention to detail as the rest of the estate. Caramel tones for women, black for men.",
+        reperes: ["Women's area", "Men's area"],
+        legendes: { "173": "Women's restroom", "175": "Women's restroom", "169": "Men's restroom", "170": "Men's restroom" } },
       chevaux: { nav: "Horses", titre: "The horses' side",
         texte: "The rescued horses live a few steps from the reception spaces. Your guests watch them with respect for their quiet, and approach them when our team allows.",
         reperes: ["7 horses", "Stables and paddock"] },
@@ -476,6 +486,8 @@ en: {
     contactT: "Come and discover the estate",
     contactP: "We welcome you by appointment to show you the spaces and talk through your project.",
     devis: "Request a quote",
+    whatsapp: "Message us on WhatsApp",
+    whatsappMsg: "Hello, I have just seen the Daughter of Gaïa estate tour and would like to know more.",
     retour: "Discover the website",
   },
   tournages: {
@@ -533,7 +545,7 @@ en: {
    déborde jusqu'au bord de l'écran, pour laisser deviner la suite. */
 const MARGE_VISITE = "max(1.5rem, calc((100vw - 72rem) / 2 + 2rem))";
 
-function Defilement({ photos, titre, ouvrir, tv }) {
+function Defilement({ photos, titre, legendes = {}, ouvrir, tv }) {
   const ref = useRef(null);
   const [etat, setEtat] = useState({ i: 0, debut: true, fin: false });
   const n = photos.length;
@@ -565,14 +577,21 @@ function Defilement({ photos, titre, ouvrir, tv }) {
         className="defile flex gap-3 sm:gap-5 overflow-x-auto snap-x snap-mandatory"
         style={{ paddingLeft: MARGE_VISITE, paddingRight: MARGE_VISITE, scrollPaddingLeft: MARGE_VISITE }}>
         {photos.map((num, i) => (
-          <button key={num} type="button" onClick={() => ouvrir(i)}
-            aria-label={`${tv.agrandir}, ${titre}, ${tv.photo} ${i + 1} / ${n}`}
-            className="zoom-wrap snap-start shrink-0 relative overflow-hidden w-[84vw] sm:w-[46vw] lg:w-[40vw] max-w-[760px] aspect-[3/2]"
-            style={{ background: "#D9CCB4" }}>
-            <img src={vPhoto(num)} srcSet={`${vPhoto(num)} 800w, ${vPhoto(num, true)} 1600w`}
-              sizes="(min-width: 1024px) 40vw, (min-width: 640px) 46vw, 84vw"
-              alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
-          </button>
+          <figure key={num} className="snap-start shrink-0 w-[84vw] sm:w-[46vw] lg:w-[40vw] max-w-[760px]">
+            <button type="button" onClick={() => ouvrir(i)}
+              aria-label={`${tv.agrandir}, ${legendes[num] || titre}, ${tv.photo} ${i + 1} / ${n}`}
+              className="zoom-wrap block w-full relative overflow-hidden aspect-[3/2] cursor-zoom-in"
+              style={{ background: "#D9CCB4" }}>
+              <img src={vPhoto(num)} srcSet={`${vPhoto(num)} 800w, ${vPhoto(num, true)} 1600w`}
+                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 46vw, 84vw"
+                alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+            </button>
+            {legendes[num] && (
+              <figcaption className="mono text-[11px] uppercase tracking-[0.14em] mt-3" style={{ color: C_TEXTE }}>
+                {legendes[num]}
+              </figcaption>
+            )}
+          </figure>
         ))}
       </div>
       <div className="flex items-center justify-between mt-5 sm:mt-6" style={{ paddingLeft: MARGE_VISITE, paddingRight: MARGE_VISITE }}>
@@ -598,7 +617,7 @@ function Defilement({ photos, titre, ouvrir, tv }) {
    Photo en 1600 px sur fond encre. Échap ferme, les flèches du clavier
    ou un glissement du doigt passent d'une photo à l'autre. Les photos
    voisines sont préchargées pour que le passage soit immédiat. */
-function Visionneuse({ photos, depart, titre, fermer, tv }) {
+function Visionneuse({ photos, depart, titre, legendes = {}, fermer, tv }) {
   const [i, setI] = useState(depart);
   const n = photos.length;
   const boutonFermer = useRef(null);
@@ -649,6 +668,7 @@ function Visionneuse({ photos, depart, titre, fermer, tv }) {
       <div className="flex items-center justify-between gap-4 px-5 sm:px-8 py-4">
         <p className="mono text-[11px] uppercase tracking-[0.2em] leading-relaxed">
           {titre}<span style={{ color: "rgba(237,228,211,.6)" }}>{"  "}{i + 1} / {n}</span>
+          {legendes[photos[i]] && <span className="block mt-1" style={{ color: "rgba(237,228,211,.82)" }}>{legendes[photos[i]]}</span>}
         </p>
         <button ref={boutonFermer} type="button" onClick={fermer} aria-label={tv.fermer} className={`${rond} shrink-0`} style={bord}>
           <X size={18} />
@@ -656,7 +676,7 @@ function Visionneuse({ photos, depart, titre, fermer, tv }) {
       </div>
       <div className="relative flex-1 min-h-0 flex items-center justify-center px-3 sm:px-24"
         onClick={(e) => { if (e.target === e.currentTarget) fermer(); }}>
-        <img key={photos[i]} src={vPhoto(photos[i], true)} alt={`${titre}, ${tv.photo} ${i + 1}`}
+        <img key={photos[i]} src={vPhoto(photos[i], true)} alt={legendes[photos[i]] || `${titre}, ${tv.photo} ${i + 1}`}
           className="max-w-full max-h-full object-contain apparition" />
         <button type="button" onClick={prec} aria-label={tv.prec}
           className={`${rond} hidden sm:flex absolute left-6 top-1/2 -translate-y-1/2`} style={bord}>
@@ -2168,14 +2188,14 @@ export default function App() {
               </Reveal>
             </div>
             <Reveal delay={200}>
-              <Defilement photos={e.photos} titre={e.titre} tv={tv} ouvrir={(i) => setPlein({ id: e.id, i })} />
+              <Defilement photos={e.photos} titre={e.titre} legendes={e.legendes} tv={tv} ouvrir={(i) => setPlein({ id: e.id, i })} />
             </Reveal>
           </section>
         ))}
         </main>
 
         {ouvert && (
-          <Visionneuse photos={ouvert.photos} depart={plein.i} titre={ouvert.titre} tv={tv} fermer={() => setPlein(null)} />
+          <Visionneuse photos={ouvert.photos} depart={plein.i} titre={ouvert.titre} legendes={ouvert.legendes} tv={tv} fermer={() => setPlein(null)} />
         )}
 
         {/* CONTACT */}
@@ -2191,8 +2211,13 @@ export default function App() {
               </p>
             </Reveal>
             <Reveal delay={160}>
-              <a href="/#devis" className="btn btn-solid body-font inline-flex items-center justify-center min-h-[54px] px-10 mt-12 text-[12px] uppercase tracking-[0.2em] sm:tracking-[0.24em]"
-                style={{ background: "#EDE4D3", color: "#2B2118" }}><span>{tv.devis}</span></a>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-5 mt-12 w-full max-w-[320px] sm:max-w-none mx-auto">
+                <a href={`https://wa.me/21628980970?text=${encodeURIComponent(tv.whatsappMsg)}`} target="_blank" rel="noopener noreferrer"
+                  className="btn btn-solid body-font inline-flex items-center justify-center gap-3 min-h-[54px] px-9 text-[12px] uppercase tracking-[0.18em] sm:tracking-[0.22em]"
+                  style={{ background: "#EDE4D3", color: "#2B2118" }}><MessageCircle size={15} /><span>{tv.whatsapp}</span></a>
+                <a href="/#devis" className="btn btn-solid body-font inline-flex items-center justify-center min-h-[54px] px-9 text-[12px] uppercase tracking-[0.18em] sm:tracking-[0.22em]"
+                  style={{ border: "1px solid rgba(237,228,211,.6)", color: "#EDE4D3", background: "transparent", "--btn-fill": "#EDE4D3", "--btn-fill-text": "#2B2118" }}><span>{tv.devis}</span></a>
+              </div>
               <div className="mt-12 space-y-4">
                 <a href="tel:+21628980970" className="body-font texte-sm text-sm flex items-center justify-center gap-3 link-u w-fit mx-auto min-h-[44px] py-2">
                   <Phone size={14} /> +216 28 980 970
