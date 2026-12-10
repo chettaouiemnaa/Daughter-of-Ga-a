@@ -205,7 +205,8 @@ window.DGInvite = function(root, opts = {}){
 const GUESTS = {
   "fares-seffen":     {name: "Fares Seffen",     places: 1},
   "nourhene-baroudi": {name: "Nourhene Baroudi", places: 1},
-  "zakia-siala-chettaoui": {name: "Zakia Siala Chettaoui", places: 1}
+  "zakia-siala-chettaoui": {name: "Zakia Siala Chettaoui", places: 1},
+  "molka-boujmil": {name: "Molka Boujmil", places: 1}
 };
 function guestFromHash(){
   const slug = (location.hash || '').slice(1).toLowerCase();
