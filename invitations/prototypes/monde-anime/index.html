@@ -1,0 +1,233 @@
+<meta charset="utf-8">
+<title>Le domaine en invitation</title>
+<meta name="claude:search" content="Invitation animée de Daughter of Gaïa : on touche un cachet de cire, une arche s'ouvre sur un domaine dessiné à l'ancienne et la caméra traverse le portail, le pavillon, les écuries et le jardin. Chevaux, oiseaux, papillons et fleurs bougent dans les scènes, puis le nom de l'invité et la date apparaissent. Ressemble à un papier peint panoramique ancien ou à un faire-part animé.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/portail.jpg">
+<link rel="preload" as="image" href="img/cachet.webp">
+<style>
+:root{color-scheme:light;--ink:#2B2118;--text:#5a4f42;--olive:#626A4E;--terre:#9A4420;--creme:#F3EDE1}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#1c120b;overflow:hidden;overscroll-behavior:none}
+body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
+#inv{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,calc(100dvh*.5628));transform:translateX(-50%);overflow:hidden;container-type:size;background:var(--terre);-webkit-tap-highlight-color:transparent}
+
+/* ---------- couverture terracotta ---------- */
+.cover{position:absolute;inset:0;background:var(--terre) url(img/papier.jpg) center/cover;background-blend-mode:multiply}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 42%,rgba(255,210,170,.16),rgba(40,10,0,.32))}
+.hint{position:absolute;left:0;right:0;top:76%;z-index:4;display:flex;flex-direction:column;align-items:center;color:#EBC592;text-align:center;transition:opacity .8s ease;pointer-events:none}
+.hint b{font:500 min(2.3cqh,4.4cqw)/1.2 'Cormorant Garamond',serif;letter-spacing:.22em;text-transform:uppercase;padding-left:.22em}
+.hint i{display:block;width:min(6cqh,13cqw);height:1px;background:#E0B37C;margin:2cqh 0}
+.hint span{font:300 min(1.25cqh,2.8cqw)/1.2 'Jost',sans-serif;letter-spacing:.34em;text-transform:uppercase;padding-left:.34em}
+.seal{position:absolute;z-index:5;width:min(30cqh,62cqw);left:50%;top:44%;transform:translate(-50%,-50%);border:0;padding:0;background:none;cursor:pointer;transition:transform .15s ease,opacity .6s ease;filter:drop-shadow(0 .6cqh .8cqh rgba(40,12,2,.45))}
+.seal img{display:block;width:100%;height:auto}
+.seal:focus-visible{outline:2px solid #EBC592;outline-offset:6px;border-radius:50%}
+
+/* ---------- le monde, révélé par une arche ---------- */
+.world{position:absolute;inset:0;z-index:3;overflow:hidden;background:#efe6d4;clip-path:inset(50% 50% 50% 50% round 0);transition:clip-path 1.6s cubic-bezier(.6,0,.2,1)}
+.s-arch .world{clip-path:inset(24% 22% 26% 22% round 28cqw 28cqw 1cqw 1cqw)}
+.s-full .world{clip-path:inset(0 0 0 0 round 0 0 0 0);transition-duration:2s}
+.s-arch .seal{transform:translate(-50%,-50%) scale(1.25);opacity:0}
+.s-arch .hint{opacity:0}
+
+.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity 1.6s ease;will-change:transform,opacity}
+.scene.on{opacity:1;animation:zoom 7s linear forwards}
+@keyframes zoom{from{transform:scale(1.02)}to{transform:scale(1.11) translateY(-1.2%)}}
+.mist{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2s ease;background:radial-gradient(125% 36% at 50% 25%,rgba(246,240,228,.95) 0,rgba(246,240,228,.82) 58%,rgba(246,240,228,0) 100%)}
+.s-final .mist{opacity:1}
+
+/* faune */
+.fauna{position:absolute;inset:0;pointer-events:none}
+.fauna>*{position:absolute;left:0;top:0;will-change:transform}
+.fauna img{display:block;width:100%;height:auto}
+.bf img{animation:flap var(--f,.2s) ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes flap{to{transform:scaleX(.22)}}
+.bird{width:7cqw}
+.bird img+img{position:absolute;inset:0}
+.bird img{animation:wing .28s steps(1) infinite}
+.bird img+img{animation-delay:-.14s}
+@keyframes wing{0%{opacity:1}50%{opacity:0}}
+.horse img{animation:trot var(--t,.46s) ease-in-out infinite}
+@keyframes trot{50%{transform:translateY(-2.5%) rotate(-.8deg)}}
+
+/* fleurs en cadre */
+.flora{position:absolute;inset:0;pointer-events:none}
+.fl{position:absolute;transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.fl img{display:block;width:100%;height:auto;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(2.5deg)}}
+
+/* texte final */
+.card{position:absolute;left:0;right:0;top:13%;padding:0 9cqw;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
+.card>*{opacity:0;transform:translateY(1.4cqh);transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.2,.6,.2,1)}
+.s-final .card>*{opacity:1;transform:none}
+.s-final .card>:nth-child(2){transition-delay:.4s}.s-final .card>:nth-child(3){transition-delay:.8s}
+.s-final .card>:nth-child(4){transition-delay:1.2s}.s-final .card>:nth-child(5){transition-delay:1.5s}.s-final .card>:nth-child(6){transition-delay:1.8s}
+.c-logo{margin:0;font:400 min(4.6cqh,10cqw)/1 'Cormorant Garamond',serif;color:var(--ink)}
+.c-sub{margin:1.2cqh 0 0;font:400 min(1.2cqh,2.7cqw)/1 'Jost',sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#B5654A;padding-left:.34em}
+.c-s{margin:3.4cqh 0 0;font:italic 300 min(2.5cqh,5.4cqw)/1.3 'Cormorant Garamond',serif;color:var(--text)}
+.c-guest{margin:1cqh 0 0;font:400 min(5cqh,10.6cqw)/1.05 'Cormorant Garamond',serif;color:var(--ink);text-wrap:balance}
+.c-title{margin:.8cqh 0 0;font:300 min(3cqh,6.6cqw)/1.15 'Cormorant Garamond',serif;color:var(--ink)}
+.c-date{margin:2.8cqh 0 0;font:400 min(1.6cqh,3.5cqw)/1.6 'Jost',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);padding-left:.26em}
+.c-date small{display:block;font-size:.86em;letter-spacing:.18em;color:var(--text)}
+
+.acts{position:absolute;z-index:6;left:0;right:0;bottom:calc(4cqh + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:1.4cqh;opacity:0;transform:translateY(2cqh);transition:opacity 1.2s ease 2.4s,transform 1.4s ease 2.4s;pointer-events:none}
+.s-final .acts{opacity:1;transform:none;pointer-events:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;width:min(70cqw,320px);border-radius:999px;border:1px solid rgba(243,237,225,.7);font:400 13px/1 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;padding:0 18px}
+.btn.main{background:var(--olive);border-color:var(--olive);color:#F6F1E7}
+.btn.ghost{background:rgba(243,237,225,.82);color:var(--ink);border-color:rgba(98,106,78,.35)}
+.btn:focus-visible{outline:2px solid #F6F1E7;outline-offset:3px}
+.skip{position:absolute;z-index:6;right:calc(3cqw + env(safe-area-inset-right,0px));bottom:calc(2.5cqh + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(43,33,24,.38);color:#F6F1E7;font:400 12px/1 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s ease}
+.s-visit .skip{opacity:1;pointer-events:auto}
+.s-final .skip{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.scene.on{animation:none}.fl img,.bf img,.bird img,.horse img{animation:none}}
+</style>
+
+<div id="inv">
+  <div class="cover"></div>
+  <div class="world" aria-hidden="true">
+    <div id="scenes"></div>
+    <div class="mist"></div>
+    <div class="fauna" id="fauna"></div>
+    <div class="flora" id="flora"></div>
+    <div class="card">
+      <p class="c-logo">Daughter of Gaïa</p>
+      <p class="c-sub">Domaine · La Soukra</p>
+      <p class="c-s">a le plaisir de convier</p>
+      <p class="c-guest" id="guest">nos invités</p>
+      <p class="c-title">à la découverte du domaine</p>
+      <p class="c-date">Samedi 26 décembre 2026<small>de 11 h à 17 h · La Soukra</small></p>
+    </div>
+  </div>
+  <div class="hint"><b>Une invitation vous attend</b><i></i><span>Touchez le cachet</span></div>
+  <button class="seal" id="seal" aria-label="Ouvrir l'invitation"><img src="img/cachet.webp" alt=""></button>
+  <div class="acts">
+    <a class="btn main" id="rsvp" href="#">Confirmer ma présence</a>
+    <button class="btn ghost" id="again">Revoir le domaine</button>
+  </div>
+  <button class="skip" id="skip">Passer</button>
+</div>
+
+<script>
+{
+const GUESTS = {
+  "fares-seffen": "Fares Seffen",
+  "nourhene-baroudi": "Nourhene Baroudi",
+  "zakia-siala-chettaoui": "Zakia Siala Chettaoui",
+  "molka-boujmil": "Molka Boujmil",
+  "yasmine-sellimi": "Yasmine Sellimi"
+};
+const SCENES = ['portail','pavillon','maison-chevaux','ecuries','paddock','salon-feu'];
+const STEP = 4300;
+/* cheval qui traverse la scène : [scène, image, y en %, largeur en %, durée en s, sens] */
+const HORSES = [[1,'cheval-2',93,40,8,1],[2,'cheval-1',99,30,7,1],[5,'cheval-3',57.5,11,18,1],[5,'cheval-4',57.5,7.5,24,1]];
+const FLORA = [
+  {src:'fleur-2', o:'0 0',       css:'left:-7%;top:-3%;width:42%;transform:translate(-34%,-34%)',            end:'translate(-14%,-22%)'},
+  {src:'fleur-1', o:'0 0',       css:'right:-7%;top:-3%;width:40%;transform:translate(34%,-34%) scaleX(-1)',  end:'translate(14%,-22%) scaleX(-1)'},
+  {src:'fleur-7', o:'0 100%',    css:'left:-9%;bottom:-3%;width:56%;transform:translate(-36%,36%)',           end:'translate(0,0)'},
+  {src:'fleur-4', o:'100% 100%', css:'right:-6%;bottom:-2%;width:40%;transform:translate(36%,36%)',           end:'translate(0,0)'},
+  {src:'fleur-5', o:'0 100%',    css:'left:-6%;top:48%;width:26%;transform:translate(-120%,0)',               end:'translate(-30%,0)'}
+];
+
+const inv = document.getElementById('inv'), fauna = document.getElementById('fauna');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const slug = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+const name = GUESTS[slug] || (/^[a-z0-9-]{2,60}$/.test(slug) ? slug.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ') : '');
+if (name) document.getElementById('guest').textContent = name;
+const msg = `Bonjour Daughter of Gaïa${name ? ', c’est ' + name : ''}. Je vous confirme ma présence le samedi 26 décembre 2026. À très bientôt !`;
+document.getElementById('rsvp').href = 'https://wa.me/21628980970?text=' + encodeURIComponent(msg);
+
+document.getElementById('scenes').innerHTML = SCENES.map(s => `<img class="scene" src="img/${s}.jpg" alt="">`).join('');
+const imgs = [...document.querySelectorAll('.scene')];
+const renderFlora = () => document.getElementById('flora').innerHTML = FLORA.map(f => `<div class="fl" style="${f.css}"><img src="img/${f.src}.webp" alt="" style="transform-origin:${f.o}"></div>`).join('');
+renderFlora();
+
+let timers = [], running = false, raf = 0, sprites = [], scene = -1;
+const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+const add = (cls, html, w) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; if (w) d.style.width = w; fauna.appendChild(d); return d; };
+
+function show(i){
+  scene = i;
+  imgs.forEach((im, k) => { if (k === i) { im.classList.remove('on'); void im.offsetWidth; im.classList.add('on'); } else if (k !== i - 1) im.classList.remove('on'); });
+  setTimeout(() => imgs[i - 1]?.classList.remove('on'), 1700);
+  HORSES.filter(h => h[0] === i).forEach(h => {
+    const el = add('horse', `<img src="img/${h[1]}.webp" alt="">`, h[3] + '%');
+    el.style.setProperty('--t', (h[4] > 10 ? .9 : .46) + 's');
+    sprites.push({el, kind: 'horse', t0: performance.now(), dur: h[4] * 1000, y: h[2], w: h[3]});
+  });
+}
+function bird(){
+  if (!running) return;
+  const dove = Math.random() < .4, dir = dove ? -1 : 1;
+  const el = add('bird', dove ? '<img src="img/oiseau-3.webp" alt=""><img src="img/oiseau-4.webp" alt="">' : '<img src="img/oiseau-1.webp" alt=""><img src="img/oiseau-2.webp" alt="">');
+  el.style.width = (dove ? 8 : 6.5) * (.7 + Math.random() * .5) + '%';
+  sprites.push({el, kind: 'bird', t0: performance.now(), dur: 7000 + Math.random() * 4000, y: 6 + Math.random() * 24, dir, ph: Math.random() * 6});
+  at(1800 + Math.random() * 2600, bird);
+}
+function butterflies(){
+  [1,2,3,4,5].forEach((n, k) => {
+    const el = add('bf', `<img src="img/papillon-${n}.webp" alt="">`, (8 + Math.random() * 3) + '%');
+    el.firstChild.style.setProperty('--f', (.14 + Math.random() * .1) + 's');
+    sprites.push({el, kind: 'bf', x: 15 + Math.random() * 70, y: 35 + Math.random() * 45, a: Math.random() * 6.28, v: .045 + Math.random() * .03, ph: k});
+  });
+}
+function tick(now){
+  const W = inv.clientWidth, H = inv.clientHeight, ymin = inv.classList.contains('s-final') ? 58 : 27;
+  sprites = sprites.filter(s => {
+    if (s.kind === 'bf') {
+      s.a += Math.sin(now / 900 + s.ph) * .035;
+      s.x += Math.cos(s.a) * s.v; s.y += Math.sin(s.a) * s.v;
+      if (s.x < 4 || s.x > 92) s.a = Math.PI - s.a;
+      if (s.y < ymin + 1 || s.y > 90) s.a = -s.a;
+      s.x = Math.min(93, Math.max(3, s.x)); s.y = Math.min(91, Math.max(ymin, s.y + (s.y < ymin ? .25 : 0)));
+      const deg = s.a * 57.3 + 90;
+      s.el.style.transform = `translate(${s.x * W / 100}px,${s.y * H / 100}px) rotate(${deg}deg)`;
+      return true;
+    }
+    const p = (now - s.t0) / s.dur;
+    if (p >= 1) { s.el.remove(); return false; }
+    const w = s.el.offsetWidth;
+    if (s.kind === 'bird') {
+      const x = s.dir > 0 ? -w + p * (W + 2 * w) : W + w - p * (W + 2 * w);
+      const y = s.y * H / 100 + Math.sin(p * 9 + s.ph) * H * .015;
+      s.el.style.transform = `translate(${x}px,${y}px)`;
+    } else {
+      const x = -w + p * (W + 2 * w), y = s.y * H / 100 - s.el.offsetHeight;
+      s.el.style.transform = `translate(${x}px,${y}px)`;
+    }
+    return true;
+  });
+  raf = requestAnimationFrame(tick);
+}
+function finish(){
+  timers.forEach(clearTimeout); timers = [];
+  for (let i = scene + 1; i < SCENES.length; i++) show(i);
+  inv.classList.add('s-final'); inv.classList.remove('s-visit');
+  document.querySelectorAll('.fl').forEach((f, k) => f.style.transform = FLORA[k]?.end || '');
+  at(4000, bird);
+}
+function open(){
+  if (running) return; running = true;
+  const seal = document.getElementById('seal');
+  seal.style.transform = 'translate(-50%,-50%) scale(.95)';
+  if (reduce) { inv.classList.add('s-arch','s-full'); show(SCENES.length - 1); finish(); return; }
+  at(140, () => { seal.style.transform = ''; show(0); inv.classList.add('s-arch'); });
+  at(1900, () => { inv.classList.add('s-full','s-visit'); butterflies(); bird(); });
+  SCENES.slice(1).forEach((_, k) => at(1900 + STEP * (k + 1), () => show(k + 1)));
+  at(1900 + STEP * (SCENES.length - 1) + 600, finish);
+  raf = requestAnimationFrame(tick);
+}
+function reset(){
+  timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
+  sprites.forEach(s => s.el.remove()); sprites = []; running = false; scene = -1;
+  imgs.forEach(im => im.classList.remove('on'));
+  inv.className = ''; renderFlora();
+  requestAnimationFrame(() => requestAnimationFrame(open));
+}
+document.getElementById('seal').addEventListener('click', open);
+document.getElementById('skip').addEventListener('click', finish);
+document.getElementById('again').addEventListener('click', reset);
+}
+</script>
