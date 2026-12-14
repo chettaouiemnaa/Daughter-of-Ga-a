@@ -1,14 +1,20 @@
 <meta charset="utf-8">
 <title>Le domaine en invitation</title>
-<meta name="claude:search" content="Invitation animée de Daughter of Gaïa : on pousse une porte cintrée en bois, on avance dans l'allée puis l'on visite le domaine dessiné : la cabane en bois, le salon de jardin autour du brasero et le paddock avec ses chevaux. Un cadre de fleurs se referme, le nom de l'invité s'écrit à la main et la date apparaît, avec quelques oiseaux et papillons. Ressemble à un papier peint panoramique ancien ou à un faire-part animé.">
+<meta name="claude:search" content="Invitation animée de Daughter of Gaïa : on pousse une porte cintrée en bois, on avance dans l'allée puis un montage rythmé montre les détails du lieu : claustras, porte à demi-lune, vasque en pierre, chevaux de bois, suspension en rotin, comptoir en carreaux verts, brasero, jusqu'au paddock et ses chevaux. Un cadre de fleurs se referme, le nom de l'invité s'écrit à la main et la date apparaît, avec quelques oiseaux et papillons. Ressemble à un papier peint panoramique ancien ou à un faire-part animé.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/porte.jpg">
 <link rel="preload" as="image" href="img/allee.jpg">
-<link rel="preload" as="image" href="img/pavillon.jpg">
-<link rel="preload" as="image" href="img/salon-feu.jpg">
+<link rel="preload" as="image" href="img/d-claustras.jpg">
+<link rel="preload" as="image" href="img/d-porte-demi-lune.jpg">
+<link rel="preload" as="image" href="img/d-vasque.jpg">
+<link rel="preload" as="image" href="img/d-chevaux-bois.jpg">
+<link rel="preload" as="image" href="img/d-suspension.jpg">
+<link rel="preload" as="image" href="img/d-comptoir.jpg">
+<link rel="preload" as="image" href="img/d-poignee.jpg">
+<link rel="preload" as="image" href="img/d-brasero.jpg">
 <link rel="preload" as="image" href="img/paddock.jpg">
 <style>
 :root{color-scheme:light;--ink:#2B2118;--text:#5a4f42;--olive:#626A4E}
@@ -22,8 +28,9 @@ body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
 /* le monde derrière la porte */
 #monde{z-index:0}#stage{z-index:1}
 #monde>.mist{z-index:10}#monde>.flora{z-index:11}#monde>.sky{z-index:12}#monde>.card{z-index:13}
-.scene{opacity:0;will-change:transform,opacity}
-.scene:first-child{opacity:1}
+.shot{position:absolute;inset:0;overflow:hidden;opacity:0;will-change:transform,clip-path,opacity}
+.shot:first-child{opacity:1}
+.shot img{will-change:transform}
 .skip{position:absolute;z-index:7;right:calc(3cqw + env(safe-area-inset-right,0px));bottom:calc(2.5cqh + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(43,33,24,.4);color:#F6F1E7;font:400 12px/1 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s ease}
 .s-visit .skip{opacity:1;pointer-events:auto}
 .s-final .skip{opacity:0;pointer-events:none}
@@ -150,14 +157,21 @@ const GUESTS = {
 const ARCH = {cx:.501, half:.207, spring:.442, base:.847};
 const DOOR = 'double';   /* 'simple' : un seul battant, gond à gauche */
 const IMG = {w:1504, h:2672};
-/* les scènes dessinées, chacune avec son mouvement de caméra (origine du mouvement, départ, arrivée) */
-const SCENES = [
-  {src:'allee',          o:'47% 64%', from:'scale(1)',                     to:'scale(1.9)',                    d:6600},  // on avance dans l'allée vers le cheval
-  {src:'pavillon',       o:'50% 62%', from:'scale(1.16) translateX(4%)',   to:'scale(1.26) translateX(-3%)',   d:6000},  // on longe la cabane
-  {src:'salon-feu',      o:'58% 70%', from:'scale(1.28) translateX(-5%)',  to:'scale(1.1) translateX(4%)',     d:6000},  // on tourne autour du canapé et du brasero
-  {src:'paddock',        o:'55% 68%', from:'scale(1.3)',                   to:'scale(1.02) translateY(6%)',    d:7000}   // la vue s'ouvre sur le paddock
+/* le montage : l'allée, puis les détails qui font la signature du lieu, en plans courts et rythmés.
+   o = point d'où part le mouvement, from/to = mouvement de caméra, in = transition d'entrée */
+const SHOTS = [
+  {src:'allee',             o:'47% 64%', from:'scale(1)',                    to:'scale(1.75)',                 d:3400},
+  {src:'d-claustras',       o:'40% 40%', from:'scale(1.06) translateX(4%)',  to:'scale(1.2) translateX(-3%)',  in:'slideL'},
+  {src:'d-porte-demi-lune', o:'50% 38%', from:'scale(1.28)',                 to:'scale(1.06)',                 in:'arch'},
+  {src:'d-vasque',          o:'45% 55%', from:'scale(1.06) translateX(-4%)', to:'scale(1.18) translateX(3%)',  in:'slideU'},
+  {src:'d-chevaux-bois',    o:'50% 62%', from:'scale(1.02)',                 to:'scale(1.22)',                 in:'iris'},
+  {src:'d-suspension',      o:'50% 14%', from:'scale(1.16) translateY(4%)',  to:'scale(1.04) translateY(-2%)', in:'slideR'},
+  {src:'d-comptoir',        o:'45% 72%', from:'scale(1.04)',                 to:'scale(1.22)',                 in:'zoom'},
+  {src:'d-poignee',         o:'50% 50%', from:'scale(1.32) rotate(-5deg)',   to:'scale(1.1) rotate(2deg)',     in:'iris'},
+  {src:'d-brasero',         o:'70% 70%', from:'scale(1.22) translateX(-4%)', to:'scale(1.06) translateX(3%)',  in:'slideL'},
+  {src:'paddock',           o:'55% 68%', from:'scale(1.3)',                  to:'scale(1.02) translateY(6%)',  d:7000, in:'arch'}
 ];
-const STEP = 4200, FADE = 1600;
+const FIRST = 2300, BEAT = 1400, EASE = 'cubic-bezier(.7,0,.2,1)';
 const FLORA = [
   {src:'fleur-3', o:'100% 0',    w:.0, css:'left:22%;top:-6%;width:56%;transform:translate(0,-110%) rotate(180deg) scaleY(-1)', end:'translate(0,-34%) rotate(180deg) scaleY(-1)'},
   {src:'fleur-2', o:'0 0',       w:.2, css:'left:-7%;top:-3%;width:46%;transform:translate(-80%,-80%)',            end:'translate(-12%,-18%)'},
@@ -223,12 +237,24 @@ function bird(delay, y, d){
     b.addEventListener('animationend', e => { if (e.target === b) b.remove(); });
   });
 }
-$('scenes').innerHTML = SCENES.map((s, k) => `<img class="pic scene" style="transform-origin:${s.o};transform:${s.from};z-index:${k}" src="img/${s.src}.jpg" alt="">`).join('');
-const scenes = [...document.querySelectorAll('.scene')];
+$('scenes').innerHTML = SHOTS.map((s, k) => `<div class="shot" style="z-index:${k}"><img class="pic" style="transform-origin:${s.o};transform:${s.from}" src="img/${s.src}.jpg" alt=""></div>`).join('');
+const shots = [...document.querySelectorAll('.shot')], pics = shots.map(w => w.firstChild);
+/* transitions d'entrée : glissés, arche, cercle qui s'ouvre, zoom sec */
+const ENTER = {
+  slideL: (w, p) => { go(w, [{transform: 'translateX(100%)', opacity: 1}, {transform: 'translateX(0)', opacity: 1}], {duration: 520, easing: EASE});
+                      go(p, [{transform: 'translateX(0)'}, {transform: 'translateX(-30%)'}], {duration: 520, easing: EASE}); },
+  slideR: (w, p) => { go(w, [{transform: 'translateX(-100%)', opacity: 1}, {transform: 'translateX(0)', opacity: 1}], {duration: 520, easing: EASE});
+                      go(p, [{transform: 'translateX(0)'}, {transform: 'translateX(30%)'}], {duration: 520, easing: EASE}); },
+  slideU: (w, p) => { go(w, [{transform: 'translateY(100%)', opacity: 1}, {transform: 'translateY(0)', opacity: 1}], {duration: 560, easing: EASE});
+                      go(p, [{transform: 'translateY(0)'}, {transform: 'translateY(-25%)'}], {duration: 560, easing: EASE}); },
+  arch:   (w) => go(w, [{clipPath: 'inset(36% 30% 12% 30% round 40cqw 40cqw 0 0)', opacity: 1}, {clipPath: 'inset(0% 0% 0% 0% round 0cqw 0cqw 0 0)', opacity: 1}], {duration: 700, easing: EASE}),
+  iris:   (w) => go(w, [{clipPath: 'circle(0% at 50% 55%)', opacity: 1}, {clipPath: 'circle(80% at 50% 55%)', opacity: 1}], {duration: 620, easing: EASE}),
+  zoom:   (w) => go(w, [{transform: 'scale(1.3)', opacity: 0}, {transform: 'scale(1)', opacity: 1}], {duration: 380, easing: 'cubic-bezier(.2,0,.2,1)'})
+};
 function play(k){
-  const s = SCENES[k], el = scenes[k];
-  go(el, [{transform: s.from}, {transform: s.to}], {duration: s.d, easing: k === SCENES.length - 1 ? 'cubic-bezier(.3,0,.2,1)' : 'linear'});
-  if (k) go(el, [{opacity: 0}, {opacity: 1}], {duration: FADE, easing: 'ease-in-out'});
+  const s = SHOTS[k], last = k === SHOTS.length - 1;
+  go(pics[k], [{transform: s.from}, {transform: s.to}], {duration: s.d || BEAT + 900, easing: last ? 'cubic-bezier(.3,0,.2,1)' : 'linear'});
+  if (k) { ENTER[s.in](shots[k], shots[k - 1]); at(800, () => { if (k > 1) shots[k - 2].style.visibility = 'hidden'; }); }
 }
 function final(){
   inv.classList.add('s-final'); inv.classList.remove('s-visit');
@@ -238,7 +264,7 @@ function final(){
 function open(){
   if (running) return; running = true;
   inv.classList.add('s-open');
-  if (reduce) { $('stage').style.opacity = 0; const L = scenes.length - 1; scenes[L].style.opacity = 1; scenes[L].style.transform = SCENES[L].to; final(); return; }
+  if (reduce) { $('stage').style.opacity = 0; showLast(); final(); return; }
   /* 1. les deux battants s'ouvrent */
   const swing = (el, deg) => { const from = getComputedStyle(el).transform; el.style.animation = 'none';
     go(el, [{transform: from === 'none' ? 'rotateY(0deg)' : from}, {transform: `rotateY(${deg}deg)`}], {duration: 2600, easing: 'cubic-bezier(.45,0,.2,1)'}); };
@@ -250,15 +276,19 @@ function open(){
     /* 3. on avance dans l'allée, puis on passe d'un lieu à l'autre */
     play(0); inv.classList.add('s-visit');
   });
-  SCENES.slice(1).forEach((_, k) => at(1500 + STEP * (k + 1), () => play(k + 1)));
-  bird(4200, 14, 12); bird(12500, 10, 13);
-  at(1500 + STEP * (SCENES.length - 1) + 2600, final);
+  SHOTS.slice(1).forEach((_, k) => at(1500 + FIRST + BEAT * k, () => play(k + 1)));
+  bird(2400, 12, 8);
+  at(1500 + FIRST + BEAT * (SHOTS.length - 2) + 800, final);
+}
+function showLast(){
+  const L = shots.length - 1;
+  shots.forEach((w, k) => { w.getAnimations().forEach(a => a.cancel()); w.style.opacity = k === L ? 1 : 0; });
+  pics.forEach(p => p.getAnimations().forEach(a => a.cancel()));
+  pics[L].style.transform = SHOTS[L].to;
 }
 function skip(){
   timers.forEach(clearTimeout); timers = []; anims.forEach(a => a.finish());
-  scenes.forEach((el, k) => { el.getAnimations().forEach(a => a.cancel()); el.style.opacity = k === scenes.length - 1 ? 1 : 0; });
-  const L = scenes.length - 1; scenes[L].style.transform = SCENES[L].to;
-  final();
+  showLast(); final();
 }
 function reset(){
   timers.forEach(clearTimeout); timers = []; anims.forEach(a => a.cancel()); anims = [];
@@ -266,7 +296,8 @@ function reset(){
   inv.className = ''; running = false; renderFlora();
   $('gauche').style.animation = ''; $('droite').style.animation = '';
   $('stage').style.opacity = '';
-  scenes.forEach((el, k) => { el.style.opacity = k ? 0 : 1; el.style.transform = SCENES[k].from; });
+  shots.forEach(w => { w.style.opacity = ''; w.style.visibility = ''; });
+  pics.forEach((p, k) => p.style.transform = SHOTS[k].from);
 }
 $('door').addEventListener('click', open);
 $('skip').addEventListener('click', e => { e.stopPropagation(); skip(); });
