@@ -1,12 +1,12 @@
 <meta charset="utf-8">
 <title>Le domaine en invitation</title>
-<meta name="claude:search" content="Invitation animée de Daughter of Gaïa : on pousse une porte cintrée en bois et le domaine se dévoile en un grand paysage dessiné. Un cadre de fleurs se referme, le nom de l'invité s'écrit à la main et la date apparaît, avec quelques oiseaux et papillons. Ressemble à un papier peint panoramique ancien ou à un faire-part animé.">
+<meta name="claude:search" content="Invitation animée de Daughter of Gaïa : on pousse une porte cintrée en bois et l'on avance dans l'allée du domaine vers un cheval qui attend au bout. Un cadre de fleurs se referme, le nom de l'invité s'écrit à la main et la date apparaît, avec quelques oiseaux et papillons. Ressemble à un papier peint panoramique ancien ou à un faire-part animé.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/porte.jpg">
-<link rel="preload" as="image" href="img/domaine.jpg">
+<link rel="preload" as="image" href="img/allee-photo.jpg">
 <style>
 :root{color-scheme:light;--ink:#2B2118;--text:#5a4f42;--olive:#626A4E}
 *{box-sizing:border-box;min-width:0}
@@ -17,7 +17,7 @@ body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
 .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* le monde derrière la porte */
-#pano{will-change:transform;transform:scale(1.3);transform-origin:50% 88%}
+#pano{will-change:transform;transform:scale(1.08);transform-origin:53% 47%}   /* point de mire : le cheval au bout de l'allée */
 
 /* la façade : le mur percé à la forme de l'arche, et les deux battants */
 #stage{will-change:transform,opacity;perspective:220cqh}
@@ -43,7 +43,7 @@ body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){#inv #gauche,#inv #droite{animation:none}}
 
 /* brume, texte et fleurs de la fin */
-.mist{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.2s ease;background:radial-gradient(130% 38% at 50% 24%,rgba(246,240,228,.95) 0,rgba(246,240,228,.8) 58%,rgba(246,240,228,0) 100%)}
+.mist{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.2s ease;background:linear-gradient(to bottom,rgba(246,240,228,.97) 0,rgba(246,240,228,.94) 33%,rgba(246,240,228,.74) 42%,rgba(246,240,228,.32) 50%,rgba(246,240,228,0) 57%)}
 .s-final .mist{opacity:1}
 .flora{position:absolute;inset:0;pointer-events:none}
 .fl{position:absolute;transition:transform 2.8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--w,0s)}
@@ -98,7 +98,7 @@ body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
 
 <div id="inv">
   <div class="layer" id="monde">
-    <img class="pic" id="pano" src="img/domaine.jpg" alt="">
+    <img class="pic" id="pano" src="img/allee-photo.jpg" alt="">
     <div class="mist"></div>
     <div class="flora" id="flora"></div>
     <div class="sky" id="sky">
@@ -213,7 +213,7 @@ function final(){
 function open(){
   if (running) return; running = true;
   inv.classList.add('s-open');
-  if (reduce) { $('stage').style.opacity = 0; $('pano').style.transform = 'none'; final(); return; }
+  if (reduce) { $('stage').style.opacity = 0; $('pano').style.transform = 'scale(1.8) translateY(11%)'; final(); return; }
   /* 1. les deux battants s'ouvrent */
   const swing = (el, deg) => { const from = getComputedStyle(el).transform; el.style.animation = 'none';
     go(el, [{transform: from === 'none' ? 'rotateY(0deg)' : from}, {transform: `rotateY(${deg}deg)`}], {duration: 2600, easing: 'cubic-bezier(.45,0,.2,1)'}); };
@@ -222,11 +222,11 @@ function open(){
   /* 2. on passe la porte : la façade grandit et s'efface, l'allée se rapproche */
   at(1500, () => {
     go($('stage'), [{transform: 'scale(1)', opacity: 1}, {transform: 'scale(3.2)', opacity: 1, offset: .75}, {transform: 'scale(4)', opacity: 0}], {duration: 2600, easing: 'cubic-bezier(.55,0,.35,1)'});
-    /* 3. le domaine se dévoile : on part de l'allée et la vue s'élargit sur tout le paysage */
-    go($('pano'), [{transform: 'scale(1.3)'}, {transform: 'scale(1)'}], {duration: 7600, easing: 'cubic-bezier(.45,0,.25,1)'});
+    /* 3. on avance dans l'allée, vers le cheval qui attend au bout */
+    go($('pano'), [{transform: 'scale(1.08)'}, {transform: 'scale(1.8) translateY(11%)'}], {duration: 9000, easing: 'cubic-bezier(.4,0,.35,1)'});
   });
-  bird(3200, 13, 11); bird(6200, 20, 13);
-  at(7400, final);
+  bird(4200, 14, 12);
+  at(8200, final);
 }
 function reset(){
   timers.forEach(clearTimeout); timers = []; anims.forEach(a => a.cancel()); anims = [];
