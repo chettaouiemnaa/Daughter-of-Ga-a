@@ -127,11 +127,11 @@ window.DGInvite = function(root, opts = {}){
     whatsapp: '21628980970',
     mapsQuery: 'Daughter of Gaïa, 64 avenue Fattouma Bourguiba, La Soukra, Tunisie',
     eventName: 'Découverte du domaine',
-    dateText: 'samedi 12 décembre 2026',
-    calStart: '20261212T100000Z', calEnd: '20261212T160000Z',     /* 11 h – 17 h, heure de Tunis */
+    dateText: 'samedi 26 décembre 2026',
+    calStart: '20261226T100000Z', calEnd: '20261226T160000Z',    /* 11 h – 17 h, heure de Tunis */
     guest: '',
     title: 'à la découverte<br>du domaine',
-    date: 'Samedi 12 décembre 2026',
+    date: 'Samedi 26 décembre 2026',
     time: 'de 11 h à 17 h',
     address: 'à La Soukra'
   }, opts.content || {});
@@ -206,7 +206,8 @@ const GUESTS = {
   "fares-seffen":     {name: "Fares Seffen",     places: 1},
   "nourhene-baroudi": {name: "Nourhene Baroudi", places: 1},
   "zakia-siala-chettaoui": {name: "Zakia Siala Chettaoui", places: 1},
-  "molka-boujmil": {name: "Molka Boujmil", places: 1}
+  "molka-boujmil": {name: "Molka Boujmil", places: 1},
+  "yasmine-sellimi": {name: "Yasmine Sellimi", places: 1}
 };
 function guestFromHash(){
   const slug = (location.hash || '').slice(1).toLowerCase();
