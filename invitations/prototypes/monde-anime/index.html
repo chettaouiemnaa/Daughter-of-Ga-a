@@ -1,14 +1,12 @@
 <meta charset="utf-8">
 <title>Le domaine en invitation</title>
-<meta name="claude:search" content="Invitation animée de Daughter of Gaïa : on pousse une porte cintrée en bois, on avance dans l'allée puis un montage rythmé montre les détails du lieu : claustras, porte à demi-lune, vasque en pierre, chevaux de bois, suspension en rotin, comptoir en carreaux verts, brasero, jusqu'au paddock et ses chevaux. Un cadre de fleurs se referme, le nom de l'invité s'écrit à la main et la date apparaît, avec quelques oiseaux et papillons. Ressemble à un papier peint panoramique ancien ou à un faire-part animé.">
+<meta name="claude:search" content="Invitation animée de Daughter of Gaïa : on pousse une porte cintrée en bois, on avance dans l'allée puis un montage rythmé montre les détails du lieu : vasque en pierre, chevaux de bois, suspension en rotin, comptoir en carreaux verts, brasero, jusqu'au paddock et ses chevaux. Un cadre de fleurs se referme, le nom de l'invité s'écrit à la main et la date apparaît, avec quelques oiseaux et papillons. Ressemble à un papier peint panoramique ancien ou à un faire-part animé.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/porte.jpg">
 <link rel="preload" as="image" href="img/allee.jpg">
-<link rel="preload" as="image" href="img/d-claustras.jpg">
-<link rel="preload" as="image" href="img/d-porte-demi-lune.jpg">
 <link rel="preload" as="image" href="img/d-vasque.jpg">
 <link rel="preload" as="image" href="img/d-chevaux-bois.jpg">
 <link rel="preload" as="image" href="img/d-suspension.jpg">
@@ -161,17 +159,15 @@ const IMG = {w:1504, h:2672};
    o = point d'où part le mouvement, from/to = mouvement de caméra, in = transition d'entrée */
 const SHOTS = [
   {src:'allee',             o:'47% 64%', from:'scale(1)',                    to:'scale(1.75)',                 d:3400},
-  {src:'d-claustras',       o:'40% 40%', from:'scale(1.06) translateX(4%)',  to:'scale(1.2) translateX(-3%)',  in:'slideL'},
-  {src:'d-porte-demi-lune', o:'50% 38%', from:'scale(1.28)',                 to:'scale(1.06)',                 in:'arch'},
-  {src:'d-vasque',          o:'45% 55%', from:'scale(1.06) translateX(-4%)', to:'scale(1.18) translateX(3%)',  in:'slideU'},
-  {src:'d-chevaux-bois',    o:'50% 62%', from:'scale(1.02)',                 to:'scale(1.22)',                 in:'iris'},
-  {src:'d-suspension',      o:'50% 14%', from:'scale(1.16) translateY(4%)',  to:'scale(1.04) translateY(-2%)', in:'slideR'},
-  {src:'d-comptoir',        o:'45% 72%', from:'scale(1.04)',                 to:'scale(1.22)',                 in:'zoom'},
-  {src:'d-poignee',         o:'50% 50%', from:'scale(1.32) rotate(-5deg)',   to:'scale(1.1) rotate(2deg)',     in:'iris'},
-  {src:'d-brasero',         o:'70% 70%', from:'scale(1.22) translateX(-4%)', to:'scale(1.06) translateX(3%)',  in:'slideL'},
-  {src:'paddock',           o:'55% 68%', from:'scale(1.3)',                  to:'scale(1.02) translateY(6%)',  d:7000, in:'arch'}
+  {src:'d-vasque',          o:'45% 55%', from:'scale(1.04) translateX(-3%)', to:'scale(1.12) translateX(2%)',  in:'fondu'},
+  {src:'d-chevaux-bois',    o:'50% 62%', from:'scale(1.02)',                 to:'scale(1.12)',                 in:'cercle'},
+  {src:'d-suspension',      o:'50% 14%', from:'scale(1.1) translateY(3%)',   to:'scale(1.03) translateY(-1%)', in:'fondu'},
+  {src:'d-comptoir',        o:'45% 72%', from:'scale(1.03)',                 to:'scale(1.12)',                 in:'fondu'},
+  {src:'d-poignee',         o:'50% 50%', from:'scale(1.16) rotate(-2deg)',   to:'scale(1.06) rotate(1deg)',    in:'arche'},
+  {src:'d-brasero',         o:'70% 70%', from:'scale(1.12) translateX(-3%)', to:'scale(1.03) translateX(2%)',  in:'fondu'},
+  {src:'paddock',           o:'55% 68%', from:'scale(1.22)',                 to:'scale(1.02) translateY(6%)',  d:7500, in:'arche'}
 ];
-const FIRST = 2300, BEAT = 1400, EASE = 'cubic-bezier(.7,0,.2,1)';
+const FIRST = 2800, BEAT = 2300, EASE = 'cubic-bezier(.45,0,.25,1)';
 const FLORA = [
   {src:'fleur-3', o:'100% 0',    w:.0, css:'left:22%;top:-6%;width:56%;transform:translate(0,-110%) rotate(180deg) scaleY(-1)', end:'translate(0,-34%) rotate(180deg) scaleY(-1)'},
   {src:'fleur-2', o:'0 0',       w:.2, css:'left:-7%;top:-3%;width:46%;transform:translate(-80%,-80%)',            end:'translate(-12%,-18%)'},
@@ -239,8 +235,11 @@ function bird(delay, y, d){
 }
 $('scenes').innerHTML = SHOTS.map((s, k) => `<div class="shot" style="z-index:${k}"><img class="pic" style="transform-origin:${s.o};transform:${s.from}" src="img/${s.src}.jpg" alt=""></div>`).join('');
 const shots = [...document.querySelectorAll('.shot')], pics = shots.map(w => w.firstChild);
-/* transitions d'entrée : glissés, arche, cercle qui s'ouvre, zoom sec */
+/* transitions d'entrée, toutes douces : fondu qui glisse, arche, cercle */
 const ENTER = {
+  fondu:  (w) => go(w, [{opacity: 0, transform: 'scale(1.05)'}, {opacity: 1, transform: 'scale(1)'}], {duration: 1200, easing: EASE}),
+  arche:  (w) => go(w, [{clipPath: 'inset(30% 24% 10% 24% round 40cqw 40cqw 0 0)', opacity: 0}, {clipPath: 'inset(0% 0% 0% 0% round 0cqw 0cqw 0 0)', opacity: 1}], {duration: 1400, easing: EASE}),
+  cercle: (w) => go(w, [{clipPath: 'circle(12% at 50% 55%)', opacity: 0}, {clipPath: 'circle(80% at 50% 55%)', opacity: 1}], {duration: 1400, easing: EASE}),
   slideL: (w, p) => { go(w, [{transform: 'translateX(100%)', opacity: 1}, {transform: 'translateX(0)', opacity: 1}], {duration: 520, easing: EASE});
                       go(p, [{transform: 'translateX(0)'}, {transform: 'translateX(-30%)'}], {duration: 520, easing: EASE}); },
   slideR: (w, p) => { go(w, [{transform: 'translateX(-100%)', opacity: 1}, {transform: 'translateX(0)', opacity: 1}], {duration: 520, easing: EASE});
@@ -253,8 +252,8 @@ const ENTER = {
 };
 function play(k){
   const s = SHOTS[k], last = k === SHOTS.length - 1;
-  go(pics[k], [{transform: s.from}, {transform: s.to}], {duration: s.d || BEAT + 900, easing: last ? 'cubic-bezier(.3,0,.2,1)' : 'linear'});
-  if (k) { ENTER[s.in](shots[k], shots[k - 1]); at(800, () => { if (k > 1) shots[k - 2].style.visibility = 'hidden'; }); }
+  go(pics[k], [{transform: s.from}, {transform: s.to}], {duration: s.d || BEAT + 1400, easing: last ? 'cubic-bezier(.3,0,.2,1)' : 'linear'});
+  if (k) { ENTER[s.in](shots[k], shots[k - 1]); at(1600, () => { if (k > 1) shots[k - 2].style.visibility = 'hidden'; }); }
 }
 function final(){
   inv.classList.add('s-final'); inv.classList.remove('s-visit');
@@ -278,7 +277,7 @@ function open(){
   });
   SHOTS.slice(1).forEach((_, k) => at(1500 + FIRST + BEAT * k, () => play(k + 1)));
   bird(2400, 12, 8);
-  at(1500 + FIRST + BEAT * (SHOTS.length - 2) + 800, final);
+  at(1500 + FIRST + BEAT * (SHOTS.length - 2) + 1200, final);
 }
 function showLast(){
   const L = shots.length - 1;
