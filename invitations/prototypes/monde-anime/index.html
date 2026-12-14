@@ -1,12 +1,15 @@
 <meta charset="utf-8">
 <title>Le domaine en invitation</title>
-<meta name="claude:search" content="Invitation animée de Daughter of Gaïa : on pousse une porte cintrée en bois, on avance dans l'allée puis l'on visite le domaine dessiné : la cabane, la maison terracotta, les écuries et le paddock avec ses chevaux. Un cadre de fleurs se referme, le nom de l'invité s'écrit à la main et la date apparaît, avec quelques oiseaux et papillons. Ressemble à un papier peint panoramique ancien ou à un faire-part animé.">
+<meta name="claude:search" content="Invitation animée de Daughter of Gaïa : on pousse une porte cintrée en bois, on avance dans l'allée puis l'on visite le domaine dessiné : la cabane en bois, les écuries et le paddock avec ses chevaux. Un cadre de fleurs se referme, le nom de l'invité s'écrit à la main et la date apparaît, avec quelques oiseaux et papillons. Ressemble à un papier peint panoramique ancien ou à un faire-part animé.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/porte.jpg">
 <link rel="preload" as="image" href="img/portail.jpg">
+<link rel="preload" as="image" href="img/pavillon.jpg">
+<link rel="preload" as="image" href="img/ecuries.jpg">
+<link rel="preload" as="image" href="img/paddock.jpg">
 <style>
 :root{color-scheme:light;--ink:#2B2118;--text:#5a4f42;--olive:#626A4E}
 *{box-sizing:border-box;min-width:0}
@@ -151,7 +154,6 @@ const IMG = {w:1504, h:2672};
 const SCENES = [
   {src:'portail',        o:'50% 55%', from:'scale(1)',                     to:'scale(2.3)',                    d:6600},  // on avance dans l'allée
   {src:'pavillon',       o:'50% 62%', from:'scale(1.16) translateX(4%)',   to:'scale(1.26) translateX(-3%)',   d:6000},  // on longe la cabane
-  {src:'maison-chevaux', o:'50% 50%', from:'scale(1.3) translateY(8%)',    to:'scale(1.12) translateY(-4%)',   d:6000},  // de la fenêtre jusqu'aux chevaux
   {src:'ecuries',        o:'50% 62%', from:'scale(1.02)',                  to:'scale(1.22)',                   d:6000},  // on s'approche des boxes
   {src:'paddock',        o:'55% 68%', from:'scale(1.3)',                   to:'scale(1.02) translateY(6%)',    d:7000}   // la vue s'ouvre sur le paddock
 ];
