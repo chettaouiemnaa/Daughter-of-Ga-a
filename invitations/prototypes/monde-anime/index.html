@@ -1,96 +1,103 @@
 <meta charset="utf-8">
 <title>Le domaine en invitation</title>
-<meta name="claude:search" content="Invitation animée de Daughter of Gaïa : on touche un cachet de cire, une arche s'ouvre sur un domaine dessiné à l'ancienne et la caméra traverse le portail, le pavillon, les écuries et le jardin. Chevaux, oiseaux, papillons et fleurs bougent dans les scènes, puis le nom de l'invité et la date apparaissent. Ressemble à un papier peint panoramique ancien ou à un faire-part animé.">
+<meta name="claude:search" content="Invitation animée de Daughter of Gaïa : on touche un cachet de cire posé sur une porte cintrée en bois, les deux battants s'ouvrent et l'on avance dans l'allée jusqu'à la cabane, sa vasque en pierre et un cheval. Des fleurs encadrent alors le nom de l'invité et la date, avec quelques oiseaux et papillons. Ressemble à un papier peint panoramique ancien ou à un faire-part animé.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/portail.jpg">
-<link rel="preload" as="image" href="img/cachet.webp">
+<link rel="preload" as="image" href="img/porte.jpg">
+<link rel="preload" as="image" href="img/allee.jpg">
 <style>
-:root{color-scheme:light;--ink:#2B2118;--text:#5a4f42;--olive:#626A4E;--terre:#9A4420;--creme:#F3EDE1}
+:root{color-scheme:light;--ink:#2B2118;--text:#5a4f42;--olive:#626A4E}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#1c120b;overflow:hidden;overscroll-behavior:none}
 body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
-#inv{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,calc(100dvh*.5628));transform:translateX(-50%);overflow:hidden;container-type:size;background:var(--terre);-webkit-tap-highlight-color:transparent}
+#inv{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,calc(100dvh*.5628));transform:translateX(-50%);overflow:hidden;container-type:size;background:#e9dfcc;-webkit-tap-highlight-color:transparent}
+.layer{position:absolute;inset:0}
+.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-/* ---------- couverture terracotta ---------- */
-.cover{position:absolute;inset:0;background:var(--terre) url(img/papier.jpg) center/cover;background-blend-mode:multiply}
-.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 42%,rgba(255,210,170,.16),rgba(40,10,0,.32))}
-.hint{position:absolute;left:0;right:0;top:76%;z-index:4;display:flex;flex-direction:column;align-items:center;color:#EBC592;text-align:center;transition:opacity .8s ease;pointer-events:none}
-.hint b{font:500 min(2.3cqh,4.4cqw)/1.2 'Cormorant Garamond',serif;letter-spacing:.22em;text-transform:uppercase;padding-left:.22em}
-.hint i{display:block;width:min(6cqh,13cqw);height:1px;background:#E0B37C;margin:2cqh 0}
-.hint span{font:300 min(1.25cqh,2.8cqw)/1.2 'Jost',sans-serif;letter-spacing:.34em;text-transform:uppercase;padding-left:.34em}
-.seal{position:absolute;z-index:5;width:min(30cqh,62cqw);left:50%;top:44%;transform:translate(-50%,-50%);border:0;padding:0;background:none;cursor:pointer;transition:transform .15s ease,opacity .6s ease;filter:drop-shadow(0 .6cqh .8cqh rgba(40,12,2,.45))}
+/* le monde derrière la porte */
+#allee{will-change:transform}
+#arrivee{opacity:0;will-change:transform,opacity}
+
+/* la façade : le mur percé à la forme de l'arche, et les deux battants */
+#stage{will-change:transform,opacity;perspective:220cqh}
+#mur{background:url(img/porte.jpg) center/cover}
+.leaf{position:absolute;inset:0;background:url(img/porte.jpg) center/cover;transition:transform 2.6s cubic-bezier(.45,0,.2,1);will-change:transform;backface-visibility:hidden}
+.leaf::after{content:"";position:absolute;inset:0;background:#1c0d04;opacity:0;transition:opacity 2.4s ease-in}
+.s-open .leaf::after{opacity:.45}
+
+.hint{position:absolute;left:0;right:0;top:13%;display:flex;flex-direction:column;align-items:center;text-align:center;color:#FBEFD9;text-shadow:0 1px 3px rgba(70,25,5,.45);transition:opacity .8s ease;pointer-events:none}
+.hint b{font:500 min(2.4cqh,4.8cqw)/1.2 'Cormorant Garamond',serif;letter-spacing:.2em;text-transform:uppercase;padding-left:.2em}
+.hint i{display:block;width:min(6cqh,13cqw);height:1px;background:#FBEFD9;margin:1.6cqh 0}
+.hint span{font:400 min(1.25cqh,2.8cqw)/1.2 'Jost',sans-serif;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em}
+.seal{position:absolute;z-index:5;width:min(15cqh,32cqw);border:0;padding:0;background:none;cursor:pointer;transform:translate(-50%,-50%);transition:transform .15s ease,opacity .6s ease;filter:drop-shadow(0 .5cqh .7cqh rgba(40,12,2,.5))}
 .seal img{display:block;width:100%;height:auto}
 .seal:focus-visible{outline:2px solid #EBC592;outline-offset:6px;border-radius:50%}
+.s-open .seal{transform:translate(-50%,-50%) scale(1.2);opacity:0}
+.s-open .hint{opacity:0}
 
-/* ---------- le monde, révélé par une arche ---------- */
-.world{position:absolute;inset:0;z-index:3;overflow:hidden;background:#efe6d4;clip-path:inset(50% 50% 50% 50% round 0);transition:clip-path 1.6s cubic-bezier(.6,0,.2,1)}
-.s-arch .world{clip-path:inset(24% 22% 26% 22% round 28cqw 28cqw 1cqw 1cqw)}
-.s-full .world{clip-path:inset(0 0 0 0 round 0 0 0 0);transition-duration:2s}
-.s-arch .seal{transform:translate(-50%,-50%) scale(1.25);opacity:0}
-.s-arch .hint{opacity:0}
-
-.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity 1.6s ease;will-change:transform,opacity}
-.scene.on{opacity:1;animation:zoom 7s linear forwards}
-@keyframes zoom{from{transform:scale(1.02)}to{transform:scale(1.11) translateY(-1.2%)}}
-.mist{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2s ease;background:radial-gradient(125% 36% at 50% 25%,rgba(246,240,228,.95) 0,rgba(246,240,228,.82) 58%,rgba(246,240,228,0) 100%)}
+/* brume, texte et fleurs de la fin */
+.mist{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.2s ease;background:radial-gradient(130% 38% at 50% 24%,rgba(246,240,228,.95) 0,rgba(246,240,228,.8) 58%,rgba(246,240,228,0) 100%)}
 .s-final .mist{opacity:1}
-
-/* faune */
-.fauna{position:absolute;inset:0;pointer-events:none}
-.fauna>*{position:absolute;left:0;top:0;will-change:transform}
-.fauna img{display:block;width:100%;height:auto}
-.bf img{animation:flap var(--f,.2s) ease-in-out infinite alternate;transform-origin:50% 50%}
-@keyframes flap{to{transform:scaleX(.22)}}
-.bird{width:7cqw}
-.bird img+img{position:absolute;inset:0}
-.bird img{animation:wing .28s steps(1) infinite}
-.bird img+img{animation-delay:-.14s}
-@keyframes wing{0%{opacity:1}50%{opacity:0}}
-.horse img{animation:trot var(--t,.46s) ease-in-out infinite}
-@keyframes trot{50%{transform:translateY(-2.5%) rotate(-.8deg)}}
-
-/* fleurs en cadre */
 .flora{position:absolute;inset:0;pointer-events:none}
-.fl{position:absolute;transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.fl{position:absolute;transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
 .fl img{display:block;width:100%;height:auto;animation:sway 7s ease-in-out infinite alternate}
-@keyframes sway{to{transform:rotate(2.5deg)}}
-
-/* texte final */
-.card{position:absolute;left:0;right:0;top:13%;padding:0 9cqw;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
+@keyframes sway{to{transform:rotate(2.2deg)}}
+.card{position:absolute;left:0;right:0;top:12%;padding:0 9cqw;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
 .card>*{opacity:0;transform:translateY(1.4cqh);transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.2,.6,.2,1)}
 .s-final .card>*{opacity:1;transform:none}
 .s-final .card>:nth-child(2){transition-delay:.4s}.s-final .card>:nth-child(3){transition-delay:.8s}
 .s-final .card>:nth-child(4){transition-delay:1.2s}.s-final .card>:nth-child(5){transition-delay:1.5s}.s-final .card>:nth-child(6){transition-delay:1.8s}
-.c-logo{margin:0;font:400 min(4.6cqh,10cqw)/1 'Cormorant Garamond',serif;color:var(--ink)}
+.c-logo{margin:0;font:400 min(4.6cqh,10cqw)/1 'Cormorant Garamond',serif}
 .c-sub{margin:1.2cqh 0 0;font:400 min(1.2cqh,2.7cqw)/1 'Jost',sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#B5654A;padding-left:.34em}
-.c-s{margin:3.4cqh 0 0;font:italic 300 min(2.5cqh,5.4cqw)/1.3 'Cormorant Garamond',serif;color:var(--text)}
-.c-guest{margin:1cqh 0 0;font:400 min(5cqh,10.6cqw)/1.05 'Cormorant Garamond',serif;color:var(--ink);text-wrap:balance}
-.c-title{margin:.8cqh 0 0;font:300 min(3cqh,6.6cqw)/1.15 'Cormorant Garamond',serif;color:var(--ink)}
-.c-date{margin:2.8cqh 0 0;font:400 min(1.6cqh,3.5cqw)/1.6 'Jost',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);padding-left:.26em}
+.c-s{margin:3.2cqh 0 0;font:italic 300 min(2.5cqh,5.4cqw)/1.3 'Cormorant Garamond',serif;color:var(--text)}
+.c-guest{margin:1cqh 0 0;font:400 min(5cqh,10.6cqw)/1.05 'Cormorant Garamond',serif;text-wrap:balance}
+.c-title{margin:.8cqh 0 0;font:300 min(3cqh,6.6cqw)/1.15 'Cormorant Garamond',serif}
+.c-date{margin:2.6cqh 0 0;font:400 min(1.6cqh,3.5cqw)/1.6 'Jost',sans-serif;letter-spacing:.26em;text-transform:uppercase;padding-left:.26em}
 .c-date small{display:block;font-size:.86em;letter-spacing:.18em;color:var(--text)}
+
+/* oiseaux et papillons : trajectoires CSS, sans à-coups */
+.sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bird{position:absolute;left:0;top:0;width:9cqw;animation:glide var(--d,11s) linear forwards;will-change:transform}
+.bird img{display:block;width:100%;height:auto;animation:beat .34s ease-in-out infinite alternate}
+@keyframes beat{to{transform:scaleY(.45)}}
+@keyframes glide{
+  0%{transform:translate3d(-14cqw,var(--y),0) rotate(-4deg)}
+  50%{transform:translate3d(46cqw,calc(var(--y) - 4cqh),0) rotate(2deg)}
+  100%{transform:translate3d(112cqw,calc(var(--y) - 1cqh),0) rotate(-3deg)}}
+.bf{position:absolute;left:0;top:0;width:8cqw;opacity:0;transition:opacity 1.4s ease 2s}
+.s-final .bf{opacity:1}
+.bf img{display:block;width:100%;height:auto;animation:flap .17s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.25)}}
+.bf.b1{animation:path1 16s ease-in-out infinite}
+.bf.b2{animation:path2 19s ease-in-out infinite;width:7cqw}
+@keyframes path1{
+  0%{transform:translate(78cqw,96cqh) rotate(-20deg)}25%{transform:translate(70cqw,80cqh) rotate(-35deg)}
+  50%{transform:translate(84cqw,72cqh) rotate(15deg)}75%{transform:translate(66cqw,86cqh) rotate(-50deg)}100%{transform:translate(78cqw,96cqh) rotate(-20deg)}}
+@keyframes path2{
+  0%{transform:translate(-8cqw,58cqh) rotate(40deg)}30%{transform:translate(10cqw,66cqh) rotate(70deg)}
+  60%{transform:translate(4cqw,78cqh) rotate(20deg)}100%{transform:translate(-8cqw,58cqh) rotate(40deg)}}
 
 .acts{position:absolute;z-index:6;left:0;right:0;bottom:calc(4cqh + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:1.4cqh;opacity:0;transform:translateY(2cqh);transition:opacity 1.2s ease 2.4s,transform 1.4s ease 2.4s;pointer-events:none}
 .s-final .acts{opacity:1;transform:none;pointer-events:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;width:min(70cqw,320px);border-radius:999px;border:1px solid rgba(243,237,225,.7);font:400 13px/1 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;padding:0 18px}
-.btn.main{background:var(--olive);border-color:var(--olive);color:#F6F1E7}
-.btn.ghost{background:rgba(243,237,225,.82);color:var(--ink);border-color:rgba(98,106,78,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;width:min(70cqw,320px);border-radius:999px;border:1px solid transparent;font:400 13px/1 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;padding:0 18px}
+.btn.main{background:var(--olive);color:#F6F1E7}
+.btn.ghost{background:rgba(243,237,225,.86);color:var(--ink);border-color:rgba(98,106,78,.35)}
 .btn:focus-visible{outline:2px solid #F6F1E7;outline-offset:3px}
-.skip{position:absolute;z-index:6;right:calc(3cqw + env(safe-area-inset-right,0px));bottom:calc(2.5cqh + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(43,33,24,.38);color:#F6F1E7;font:400 12px/1 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s ease}
-.s-visit .skip{opacity:1;pointer-events:auto}
-.s-final .skip{opacity:0;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.scene.on{animation:none}.fl img,.bf img,.bird img,.horse img{animation:none}}
+@media (prefers-reduced-motion:reduce){.fl img,.bf,.bf img,.bird,.bird img{animation:none}}
 </style>
 
 <div id="inv">
-  <div class="cover"></div>
-  <div class="world" aria-hidden="true">
-    <div id="scenes"></div>
+  <div class="layer" id="monde">
+    <img class="pic" id="allee" src="img/allee.jpg" alt="">
+    <img class="pic" id="arrivee" src="img/arrivee.jpg" alt="">
     <div class="mist"></div>
-    <div class="fauna" id="fauna"></div>
     <div class="flora" id="flora"></div>
+    <div class="sky" id="sky">
+      <div class="bf b1"><img src="img/papillon-3.webp" alt=""></div>
+      <div class="bf b2"><img src="img/papillon-1.webp" alt=""></div>
+    </div>
     <div class="card">
       <p class="c-logo">Daughter of Gaïa</p>
       <p class="c-sub">Domaine · La Soukra</p>
@@ -100,13 +107,17 @@ body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
       <p class="c-date">Samedi 26 décembre 2026<small>de 11 h à 17 h · La Soukra</small></p>
     </div>
   </div>
-  <div class="hint"><b>Une invitation vous attend</b><i></i><span>Touchez le cachet</span></div>
-  <button class="seal" id="seal" aria-label="Ouvrir l'invitation"><img src="img/cachet.webp" alt=""></button>
+  <div class="layer" id="stage">
+    <div class="layer" id="mur"></div>
+    <div class="leaf" id="gauche"></div>
+    <div class="leaf" id="droite"></div>
+    <div class="hint"><b>Une invitation vous attend</b><i></i><span>Touchez le cachet</span></div>
+    <button class="seal" id="seal" aria-label="Ouvrir l'invitation"><img src="img/cachet.webp" alt=""></button>
+  </div>
   <div class="acts">
     <a class="btn main" id="rsvp" href="#">Confirmer ma présence</a>
-    <button class="btn ghost" id="again">Revoir le domaine</button>
+    <button class="btn ghost" id="again">Revoir l'ouverture</button>
   </div>
-  <button class="skip" id="skip">Passer</button>
 </div>
 
 <script>
@@ -118,116 +129,106 @@ const GUESTS = {
   "molka-boujmil": "Molka Boujmil",
   "yasmine-sellimi": "Yasmine Sellimi"
 };
-const SCENES = ['portail','pavillon','maison-chevaux','ecuries','paddock','salon-feu'];
-const STEP = 4300;
-/* cheval qui traverse la scène : [scène, image, y en %, largeur en %, durée en s, sens] */
-const HORSES = [[1,'cheval-2',93,40,8,1],[2,'cheval-1',99,30,7,1],[5,'cheval-3',57.5,11,18,1],[5,'cheval-4',57.5,7.5,24,1]];
+/* la porte cintrée dans porte.jpg, en fractions de l'image : centre, demi-largeur, naissance de l'arc, seuil */
+const ARCH = {cx:.501, half:.207, spring:.442, base:.847};
+const IMG = {w:1504, h:2672};
+/* point de fuite de l'allée (là où se trouvent le cheval et la cabane), en fractions de l'image */
+const VP = {x:.497, y:.6};
 const FLORA = [
-  {src:'fleur-2', o:'0 0',       css:'left:-7%;top:-3%;width:42%;transform:translate(-34%,-34%)',            end:'translate(-14%,-22%)'},
-  {src:'fleur-1', o:'0 0',       css:'right:-7%;top:-3%;width:40%;transform:translate(34%,-34%) scaleX(-1)',  end:'translate(14%,-22%) scaleX(-1)'},
-  {src:'fleur-7', o:'0 100%',    css:'left:-9%;bottom:-3%;width:56%;transform:translate(-36%,36%)',           end:'translate(0,0)'},
-  {src:'fleur-4', o:'100% 100%', css:'right:-6%;bottom:-2%;width:40%;transform:translate(36%,36%)',           end:'translate(0,0)'},
-  {src:'fleur-5', o:'0 100%',    css:'left:-6%;top:48%;width:26%;transform:translate(-120%,0)',               end:'translate(-30%,0)'}
+  {src:'fleur-2', o:'0 0',       css:'left:-7%;top:-3%;width:42%;transform:translate(-60%,-60%)',            end:'translate(-14%,-22%)'},
+  {src:'fleur-1', o:'0 0',       css:'right:-7%;top:-3%;width:40%;transform:translate(60%,-60%) scaleX(-1)',  end:'translate(14%,-22%) scaleX(-1)'},
+  {src:'fleur-7', o:'0 100%',    css:'left:-9%;bottom:-3%;width:56%;transform:translate(-70%,70%)',           end:'translate(-8%,4%)'},
+  {src:'fleur-4', o:'100% 100%', css:'right:-6%;bottom:-2%;width:38%;transform:translate(70%,70%)',           end:'translate(6%,8%)'},
+  {src:'fleur-5', o:'0 100%',    css:'left:-6%;top:50%;width:24%;transform:translate(-130%,0)',               end:'translate(-34%,0)'}
 ];
 
-const inv = document.getElementById('inv'), fauna = document.getElementById('fauna');
+const inv = document.getElementById('inv'), $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 const slug = decodeURIComponent(location.hash.slice(1)).toLowerCase();
 const name = GUESTS[slug] || (/^[a-z0-9-]{2,60}$/.test(slug) ? slug.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ') : '');
-if (name) document.getElementById('guest').textContent = name;
-const msg = `Bonjour Daughter of Gaïa${name ? ', c’est ' + name : ''}. Je vous confirme ma présence le samedi 26 décembre 2026. À très bientôt !`;
-document.getElementById('rsvp').href = 'https://wa.me/21628980970?text=' + encodeURIComponent(msg);
+if (name) $('guest').textContent = name;
+$('rsvp').href = 'https://wa.me/21628980970?text=' + encodeURIComponent(`Bonjour Daughter of Gaïa${name ? ', c’est ' + name : ''}. Je vous confirme ma présence le samedi 26 décembre 2026. À très bientôt !`);
 
-document.getElementById('scenes').innerHTML = SCENES.map(s => `<img class="scene" src="img/${s}.jpg" alt="">`).join('');
-const imgs = [...document.querySelectorAll('.scene')];
-const renderFlora = () => document.getElementById('flora').innerHTML = FLORA.map(f => `<div class="fl" style="${f.css}"><img src="img/${f.src}.webp" alt="" style="transform-origin:${f.o}"></div>`).join('');
+const renderFlora = () => $('flora').innerHTML = FLORA.map(f => `<div class="fl" style="${f.css}"><img src="img/${f.src}.webp" alt="" style="transform-origin:${f.o}"></div>`).join('');
 renderFlora();
 
-let timers = [], running = false, raf = 0, sprites = [], scene = -1;
-const at = (ms, fn) => timers.push(setTimeout(fn, ms));
-const add = (cls, html, w) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; if (w) d.style.width = w; fauna.appendChild(d); return d; };
+/* passe des fractions de l'image (affichée en « cover ») aux pixels du cadre */
+function geo(){
+  const W = inv.clientWidth, H = inv.clientHeight, k = Math.max(W / IMG.w, H / IMG.h);
+  const ox = (W - IMG.w * k) / 2, oy = (H - IMG.h * k) / 2;
+  return {W, H, px: fx => ox + fx * IMG.w * k, py: fy => oy + fy * IMG.h * k};
+}
+function arc(cx, sy, r, from, to){
+  const pts = [];
+  for (let a = from; from > to ? a >= to - .01 : a <= to + .01; a += from > to ? -5 : 5) {
+    const t = a * Math.PI / 180; pts.push([cx + r * Math.cos(t), sy - r * Math.sin(t)]);
+  }
+  return pts;
+}
+const poly = pts => pts.map(p => `${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(',');
+function layout(){
+  const g = geo(), cx = g.px(ARCH.cx), r = g.px(ARCH.cx + ARCH.half) - cx, sy = g.py(ARCH.spring), by = g.py(ARCH.base);
+  const full = [[cx - r, by], ...arc(cx, sy, r, 180, 0), [cx + r, by]];
+  const left = [[cx - r, by], ...arc(cx, sy, r, 180, 90), [cx, by]];
+  const right = [[cx, by], ...arc(cx, sy, r, 90, 0), [cx + r, by]];
+  /* mur percé : contour du cadre puis l'arche, règle evenodd = un trou */
+  $('mur').style.clipPath = `polygon(evenodd,0 0,${g.W}px 0,${g.W}px ${g.H}px,0 ${g.H}px,0 0,${poly(full)},${(cx - r).toFixed(1)}px ${by.toFixed(1)}px,0 0)`;
+  $('gauche').style.clipPath = `polygon(${poly(left)})`;
+  $('droite').style.clipPath = `polygon(${poly(right)})`;
+  $('gauche').style.transformOrigin = `${cx - r}px 50%`;
+  $('droite').style.transformOrigin = `${cx + r}px 50%`;
+  $('stage').style.transformOrigin = `${cx}px ${(sy + by) / 2}px`;
+  $('seal').style.left = cx + 'px'; $('seal').style.top = (sy + (by - sy) * .44) + 'px';
+  $('allee').style.transformOrigin = `${g.px(VP.x)}px ${g.py(VP.y)}px`;
+}
+layout(); addEventListener('resize', layout);
 
-function show(i){
-  scene = i;
-  imgs.forEach((im, k) => { if (k === i) { im.classList.remove('on'); void im.offsetWidth; im.classList.add('on'); } else if (k !== i - 1) im.classList.remove('on'); });
-  setTimeout(() => imgs[i - 1]?.classList.remove('on'), 1700);
-  HORSES.filter(h => h[0] === i).forEach(h => {
-    const el = add('horse', `<img src="img/${h[1]}.webp" alt="">`, h[3] + '%');
-    el.style.setProperty('--t', (h[4] > 10 ? .9 : .46) + 's');
-    sprites.push({el, kind: 'horse', t0: performance.now(), dur: h[4] * 1000, y: h[2], w: h[3]});
+let timers = [], running = false, anims = [];
+const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+const go = (el, kf, o) => { const a = el.animate(kf, Object.assign({fill: 'forwards'}, o)); anims.push(a); return a; };
+function bird(delay, y, d){
+  at(delay, () => {
+    const b = document.createElement('div'); b.className = 'bird';
+    b.style.setProperty('--y', y + 'cqh'); b.style.setProperty('--d', d + 's');
+    b.innerHTML = '<img src="img/oiseau-2.webp" alt="">'; $('sky').appendChild(b);
+    b.addEventListener('animationend', e => { if (e.target === b) b.remove(); });
   });
 }
-function bird(){
-  if (!running) return;
-  const dove = Math.random() < .4, dir = dove ? -1 : 1;
-  const el = add('bird', dove ? '<img src="img/oiseau-3.webp" alt=""><img src="img/oiseau-4.webp" alt="">' : '<img src="img/oiseau-1.webp" alt=""><img src="img/oiseau-2.webp" alt="">');
-  el.style.width = (dove ? 8 : 6.5) * (.7 + Math.random() * .5) + '%';
-  sprites.push({el, kind: 'bird', t0: performance.now(), dur: 7000 + Math.random() * 4000, y: 6 + Math.random() * 24, dir, ph: Math.random() * 6});
-  at(1800 + Math.random() * 2600, bird);
-}
-function butterflies(){
-  [1,2,3,4,5].forEach((n, k) => {
-    const el = add('bf', `<img src="img/papillon-${n}.webp" alt="">`, (8 + Math.random() * 3) + '%');
-    el.firstChild.style.setProperty('--f', (.14 + Math.random() * .1) + 's');
-    sprites.push({el, kind: 'bf', x: 15 + Math.random() * 70, y: 35 + Math.random() * 45, a: Math.random() * 6.28, v: .045 + Math.random() * .03, ph: k});
-  });
-}
-function tick(now){
-  const W = inv.clientWidth, H = inv.clientHeight, ymin = inv.classList.contains('s-final') ? 58 : 27;
-  sprites = sprites.filter(s => {
-    if (s.kind === 'bf') {
-      s.a += Math.sin(now / 900 + s.ph) * .035;
-      s.x += Math.cos(s.a) * s.v; s.y += Math.sin(s.a) * s.v;
-      if (s.x < 4 || s.x > 92) s.a = Math.PI - s.a;
-      if (s.y < ymin + 1 || s.y > 90) s.a = -s.a;
-      s.x = Math.min(93, Math.max(3, s.x)); s.y = Math.min(91, Math.max(ymin, s.y + (s.y < ymin ? .25 : 0)));
-      const deg = s.a * 57.3 + 90;
-      s.el.style.transform = `translate(${s.x * W / 100}px,${s.y * H / 100}px) rotate(${deg}deg)`;
-      return true;
-    }
-    const p = (now - s.t0) / s.dur;
-    if (p >= 1) { s.el.remove(); return false; }
-    const w = s.el.offsetWidth;
-    if (s.kind === 'bird') {
-      const x = s.dir > 0 ? -w + p * (W + 2 * w) : W + w - p * (W + 2 * w);
-      const y = s.y * H / 100 + Math.sin(p * 9 + s.ph) * H * .015;
-      s.el.style.transform = `translate(${x}px,${y}px)`;
-    } else {
-      const x = -w + p * (W + 2 * w), y = s.y * H / 100 - s.el.offsetHeight;
-      s.el.style.transform = `translate(${x}px,${y}px)`;
-    }
-    return true;
-  });
-  raf = requestAnimationFrame(tick);
-}
-function finish(){
-  timers.forEach(clearTimeout); timers = [];
-  for (let i = scene + 1; i < SCENES.length; i++) show(i);
-  inv.classList.add('s-final'); inv.classList.remove('s-visit');
-  document.querySelectorAll('.fl').forEach((f, k) => f.style.transform = FLORA[k]?.end || '');
-  at(4000, bird);
+function final(){
+  inv.classList.add('s-final');
+  document.querySelectorAll('.fl').forEach((f, k) => f.style.transform = FLORA[k].end);
+  bird(4000, 8, 13); bird(11000, 15, 15);
 }
 function open(){
   if (running) return; running = true;
-  const seal = document.getElementById('seal');
-  seal.style.transform = 'translate(-50%,-50%) scale(.95)';
-  if (reduce) { inv.classList.add('s-arch','s-full'); show(SCENES.length - 1); finish(); return; }
-  at(140, () => { seal.style.transform = ''; show(0); inv.classList.add('s-arch'); });
-  at(1900, () => { inv.classList.add('s-full','s-visit'); butterflies(); bird(); });
-  SCENES.slice(1).forEach((_, k) => at(1900 + STEP * (k + 1), () => show(k + 1)));
-  at(1900 + STEP * (SCENES.length - 1) + 600, finish);
-  raf = requestAnimationFrame(tick);
+  inv.classList.add('s-open');
+  if (reduce) { $('stage').style.opacity = 0; $('arrivee').style.opacity = 1; final(); return; }
+  /* 1. les deux battants s'ouvrent */
+  $('gauche').style.transform = 'rotateY(-104deg)';
+  $('droite').style.transform = 'rotateY(104deg)';
+  /* 2. on passe la porte : la façade grandit et s'efface, l'allée se rapproche */
+  at(1500, () => {
+    go($('stage'), [{transform: 'scale(1)', opacity: 1}, {transform: 'scale(3.2)', opacity: 1, offset: .75}, {transform: 'scale(4)', opacity: 0}], {duration: 2600, easing: 'cubic-bezier(.55,0,.35,1)'});
+    go($('allee'), [{transform: 'scale(1)'}, {transform: 'scale(1.18)'}], {duration: 2600, easing: 'cubic-bezier(.55,0,.35,1)'});
+  });
+  bird(2800, 12, 10);
+  /* 3. on avance dans l'allée jusqu'au cheval et à la cabane */
+  at(4100, () => go($('allee'), [{transform: 'scale(1.18)'}, {transform: 'scale(2.1)'}], {duration: 6400, easing: 'cubic-bezier(.4,0,.6,1)'}));
+  /* 4. arrivée devant la cabane */
+  at(9000, () => {
+    go($('arrivee'), [{opacity: 0, transform: 'scale(1.12)'}, {opacity: 1, transform: 'scale(1.04)'}], {duration: 1800, easing: 'ease-out'});
+    at(1800, () => go($('arrivee'), [{transform: 'scale(1.04)'}, {transform: 'scale(1)'}], {duration: 9000, easing: 'ease-out'}));
+  });
+  at(10600, final);
 }
 function reset(){
-  timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
-  sprites.forEach(s => s.el.remove()); sprites = []; running = false; scene = -1;
-  imgs.forEach(im => im.classList.remove('on'));
-  inv.className = ''; renderFlora();
-  requestAnimationFrame(() => requestAnimationFrame(open));
+  timers.forEach(clearTimeout); timers = []; anims.forEach(a => a.cancel()); anims = [];
+  $('sky').querySelectorAll('.bird').forEach(b => b.remove());
+  inv.className = ''; running = false; renderFlora();
+  $('gauche').style.transform = ''; $('droite').style.transform = '';
+  $('arrivee').style.opacity = ''; $('stage').style.opacity = '';
 }
-document.getElementById('seal').addEventListener('click', open);
-document.getElementById('skip').addEventListener('click', finish);
-document.getElementById('again').addEventListener('click', reset);
+$('seal').addEventListener('click', open);
+$('again').addEventListener('click', reset);
 }
 </script>
