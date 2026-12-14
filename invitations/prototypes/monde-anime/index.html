@@ -1,12 +1,12 @@
 <meta charset="utf-8">
 <title>Le domaine en invitation</title>
-<meta name="claude:search" content="Invitation animée de Daughter of Gaïa : on pousse une porte cintrée en bois et l'on avance dans l'allée du domaine vers un cheval qui attend au bout. Un cadre de fleurs se referme, le nom de l'invité s'écrit à la main et la date apparaît, avec quelques oiseaux et papillons. Ressemble à un papier peint panoramique ancien ou à un faire-part animé.">
+<meta name="claude:search" content="Invitation animée de Daughter of Gaïa : on pousse une porte cintrée en bois, on avance dans l'allée puis l'on visite le domaine dessiné : la cabane, la maison terracotta, les écuries et le paddock avec ses chevaux. Un cadre de fleurs se referme, le nom de l'invité s'écrit à la main et la date apparaît, avec quelques oiseaux et papillons. Ressemble à un papier peint panoramique ancien ou à un faire-part animé.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/porte.jpg">
-<link rel="preload" as="image" href="img/allee-photo.jpg">
+<link rel="preload" as="image" href="img/portail.jpg">
 <style>
 :root{color-scheme:light;--ink:#2B2118;--text:#5a4f42;--olive:#626A4E}
 *{box-sizing:border-box;min-width:0}
@@ -17,7 +17,13 @@ body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
 .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* le monde derrière la porte */
-#pano{will-change:transform;transform:scale(1.08);transform-origin:53% 47%}   /* point de mire : le cheval au bout de l'allée */
+#monde{z-index:0}#stage{z-index:1}
+#monde>.mist{z-index:10}#monde>.flora{z-index:11}#monde>.sky{z-index:12}#monde>.card{z-index:13}
+.scene{opacity:0;will-change:transform,opacity}
+.scene:first-child{opacity:1}
+.skip{position:absolute;z-index:7;right:calc(3cqw + env(safe-area-inset-right,0px));bottom:calc(2.5cqh + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(43,33,24,.4);color:#F6F1E7;font:400 12px/1 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s ease}
+.s-visit .skip{opacity:1;pointer-events:auto}
+.s-final .skip{opacity:0;pointer-events:none}
 
 /* la façade : le mur percé à la forme de l'arche, et les deux battants */
 #stage{will-change:transform,opacity;perspective:220cqh}
@@ -98,7 +104,7 @@ body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
 
 <div id="inv">
   <div class="layer" id="monde">
-    <img class="pic" id="pano" src="img/allee-photo.jpg" alt="">
+    <div class="layer" id="scenes"></div>
     <div class="mist"></div>
     <div class="flora" id="flora"></div>
     <div class="sky" id="sky">
@@ -121,6 +127,7 @@ body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
     <div class="hint"><b>Derrière cette porte</b><em>une invitation vous attend</em><i></i><span>Poussez la porte</span></div>
     <button class="door" id="door" aria-label="Pousser la porte et ouvrir l'invitation"></button>
   </div>
+  <button class="skip" id="skip">Passer</button>
   <div class="acts">
     <a class="btn main" id="rsvp" href="#">Confirmer ma présence</a>
     <button class="btn ghost" id="again">Revoir l'ouverture</button>
@@ -140,6 +147,15 @@ const GUESTS = {
 const ARCH = {cx:.501, half:.207, spring:.442, base:.847};
 const DOOR = 'double';   /* 'simple' : un seul battant, gond à gauche */
 const IMG = {w:1504, h:2672};
+/* les scènes dessinées, chacune avec son mouvement de caméra (origine du mouvement, départ, arrivée) */
+const SCENES = [
+  {src:'portail',        o:'50% 55%', from:'scale(1)',                     to:'scale(2.3)',                    d:6600},  // on avance dans l'allée
+  {src:'pavillon',       o:'50% 62%', from:'scale(1.16) translateX(4%)',   to:'scale(1.26) translateX(-3%)',   d:6000},  // on longe la cabane
+  {src:'maison-chevaux', o:'50% 50%', from:'scale(1.3) translateY(8%)',    to:'scale(1.12) translateY(-4%)',   d:6000},  // de la fenêtre jusqu'aux chevaux
+  {src:'ecuries',        o:'50% 62%', from:'scale(1.02)',                  to:'scale(1.22)',                   d:6000},  // on s'approche des boxes
+  {src:'paddock',        o:'55% 68%', from:'scale(1.3)',                   to:'scale(1.02) translateY(6%)',    d:7000}   // la vue s'ouvre sur le paddock
+];
+const STEP = 4200, FADE = 1600;
 const FLORA = [
   {src:'fleur-3', o:'100% 0',    w:.0, css:'left:22%;top:-6%;width:56%;transform:translate(0,-110%) rotate(180deg) scaleY(-1)', end:'translate(0,-34%) rotate(180deg) scaleY(-1)'},
   {src:'fleur-2', o:'0 0',       w:.2, css:'left:-7%;top:-3%;width:46%;transform:translate(-80%,-80%)',            end:'translate(-12%,-18%)'},
@@ -205,15 +221,22 @@ function bird(delay, y, d){
     b.addEventListener('animationend', e => { if (e.target === b) b.remove(); });
   });
 }
+$('scenes').innerHTML = SCENES.map((s, k) => `<img class="pic scene" style="transform-origin:${s.o};transform:${s.from};z-index:${k}" src="img/${s.src}.jpg" alt="">`).join('');
+const scenes = [...document.querySelectorAll('.scene')];
+function play(k){
+  const s = SCENES[k], el = scenes[k];
+  go(el, [{transform: s.from}, {transform: s.to}], {duration: s.d, easing: k === SCENES.length - 1 ? 'cubic-bezier(.3,0,.2,1)' : 'linear'});
+  if (k) go(el, [{opacity: 0}, {opacity: 1}], {duration: FADE, easing: 'ease-in-out'});
+}
 function final(){
-  inv.classList.add('s-final');
+  inv.classList.add('s-final'); inv.classList.remove('s-visit');
   document.querySelectorAll('.fl').forEach((f, k) => f.style.transform = FLORA[k].end);
   bird(4000, 8, 13); bird(11000, 15, 15);
 }
 function open(){
   if (running) return; running = true;
   inv.classList.add('s-open');
-  if (reduce) { $('stage').style.opacity = 0; $('pano').style.transform = 'scale(1.8) translateY(11%)'; final(); return; }
+  if (reduce) { $('stage').style.opacity = 0; const L = scenes.length - 1; scenes[L].style.opacity = 1; scenes[L].style.transform = SCENES[L].to; final(); return; }
   /* 1. les deux battants s'ouvrent */
   const swing = (el, deg) => { const from = getComputedStyle(el).transform; el.style.animation = 'none';
     go(el, [{transform: from === 'none' ? 'rotateY(0deg)' : from}, {transform: `rotateY(${deg}deg)`}], {duration: 2600, easing: 'cubic-bezier(.45,0,.2,1)'}); };
@@ -222,11 +245,18 @@ function open(){
   /* 2. on passe la porte : la façade grandit et s'efface, l'allée se rapproche */
   at(1500, () => {
     go($('stage'), [{transform: 'scale(1)', opacity: 1}, {transform: 'scale(3.2)', opacity: 1, offset: .75}, {transform: 'scale(4)', opacity: 0}], {duration: 2600, easing: 'cubic-bezier(.55,0,.35,1)'});
-    /* 3. on avance dans l'allée, vers le cheval qui attend au bout */
-    go($('pano'), [{transform: 'scale(1.08)'}, {transform: 'scale(1.8) translateY(11%)'}], {duration: 9000, easing: 'cubic-bezier(.4,0,.35,1)'});
+    /* 3. on avance dans l'allée, puis on passe d'un lieu à l'autre */
+    play(0); inv.classList.add('s-visit');
   });
-  bird(4200, 14, 12);
-  at(8200, final);
+  SCENES.slice(1).forEach((_, k) => at(1500 + STEP * (k + 1), () => play(k + 1)));
+  bird(4200, 14, 12); bird(12500, 10, 13);
+  at(1500 + STEP * (SCENES.length - 1) + 2600, final);
+}
+function skip(){
+  timers.forEach(clearTimeout); timers = []; anims.forEach(a => a.finish());
+  scenes.forEach((el, k) => { el.getAnimations().forEach(a => a.cancel()); el.style.opacity = k === scenes.length - 1 ? 1 : 0; });
+  const L = scenes.length - 1; scenes[L].style.transform = SCENES[L].to;
+  final();
 }
 function reset(){
   timers.forEach(clearTimeout); timers = []; anims.forEach(a => a.cancel()); anims = [];
@@ -234,8 +264,10 @@ function reset(){
   inv.className = ''; running = false; renderFlora();
   $('gauche').style.animation = ''; $('droite').style.animation = '';
   $('stage').style.opacity = '';
+  scenes.forEach((el, k) => { el.style.opacity = k ? 0 : 1; el.style.transform = SCENES[k].from; });
 }
 $('door').addEventListener('click', open);
+$('skip').addEventListener('click', e => { e.stopPropagation(); skip(); });
 $('stage').addEventListener('click', open);
 $('again').addEventListener('click', reset);
 }
