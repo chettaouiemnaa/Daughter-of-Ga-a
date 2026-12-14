@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/porte.jpg">
-<link rel="preload" as="image" href="img/portail.jpg">
+<link rel="preload" as="image" href="img/allee.jpg">
 <link rel="preload" as="image" href="img/pavillon.jpg">
 <link rel="preload" as="image" href="img/salon-feu.jpg">
 <link rel="preload" as="image" href="img/paddock.jpg">
@@ -152,7 +152,7 @@ const DOOR = 'double';   /* 'simple' : un seul battant, gond à gauche */
 const IMG = {w:1504, h:2672};
 /* les scènes dessinées, chacune avec son mouvement de caméra (origine du mouvement, départ, arrivée) */
 const SCENES = [
-  {src:'portail',        o:'50% 55%', from:'scale(1)',                     to:'scale(2.3)',                    d:6600},  // on avance dans l'allée
+  {src:'allee',          o:'47% 64%', from:'scale(1)',                     to:'scale(1.9)',                    d:6600},  // on avance dans l'allée vers le cheval
   {src:'pavillon',       o:'50% 62%', from:'scale(1.16) translateX(4%)',   to:'scale(1.26) translateX(-3%)',   d:6000},  // on longe la cabane
   {src:'salon-feu',      o:'58% 70%', from:'scale(1.28) translateX(-5%)',  to:'scale(1.1) translateX(4%)',     d:6000},  // on tourne autour du canapé et du brasero
   {src:'paddock',        o:'55% 68%', from:'scale(1.3)',                   to:'scale(1.02) translateY(6%)',    d:7000}   // la vue s'ouvre sur le paddock
