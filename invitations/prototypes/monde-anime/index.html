@@ -1,21 +1,19 @@
 <meta charset="utf-8">
 <title>Le domaine en invitation</title>
-<meta name="claude:search" content="Invitation animée de Daughter of Gaïa : on pousse une porte cintrée en bois, on avance dans l'allée puis un montage rythmé montre les détails du lieu : vasque en pierre, chevaux de bois, suspension en rotin, comptoir en carreaux verts, brasero, jusqu'au paddock et ses chevaux. Un cadre de fleurs se referme, le nom de l'invité s'écrit à la main et la date apparaît, avec quelques oiseaux et papillons. Ressemble à un papier peint panoramique ancien ou à un faire-part animé.">
+<meta name="claude:search" content="Invitation animée de Daughter of Gaïa : on pousse une porte cintrée en bois, on avance dans l'allée puis la promenade continue : le cheval pie à la barrière, les chevaux qui broutent sous les oliviers, la cabane allumée au coucher du soleil et le salon autour du brasero. Un cadre de fleurs se referme, le nom de l'invité s'écrit à la main et la date apparaît, avec quelques oiseaux et papillons. Ressemble à un papier peint panoramique ancien ou à un faire-part animé.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/porte.jpg">
 <link rel="preload" as="image" href="img/allee.jpg">
+<link rel="preload" as="image" href="img/b-cheval-proche.jpg">
+<link rel="preload" as="image" href="img/b-prairie.jpg">
+<link rel="preload" as="image" href="img/b-pavillon-soir.jpg">
+<link rel="preload" as="image" href="img/b-salon-soir.jpg">
 <link rel="preload" as="image" href="img/bord-gauche.webp">
 <link rel="preload" as="image" href="img/bord-droit.webp">
-<link rel="preload" as="image" href="img/d-vasque.jpg">
-<link rel="preload" as="image" href="img/d-chevaux-bois.jpg">
-<link rel="preload" as="image" href="img/d-suspension.jpg">
-<link rel="preload" as="image" href="img/d-comptoir.jpg">
-<link rel="preload" as="image" href="img/d-poignee.jpg">
-<link rel="preload" as="image" href="img/d-brasero.jpg">
-<link rel="preload" as="image" href="img/paddock.jpg">
+
 <style>
 :root{color-scheme:light;--ink:#2B2118;--text:#5a4f42;--olive:#626A4E}
 *{box-sizing:border-box;min-width:0}
@@ -169,16 +167,13 @@ const IMG = {w:1504, h:2672};
 /* le montage : l'allée, puis les détails qui font la signature du lieu, en plans courts et rythmés.
    o = point d'où part le mouvement, from/to = mouvement de caméra, in = transition d'entrée */
 const SHOTS = [
-  {src:'allee',             o:'47% 64%', from:'scale(1)',                    to:'scale(1.75)',                 d:3400},
-  {src:'d-vasque',          o:'45% 55%', from:'scale(1.04) translateX(-3%)', to:'scale(1.12) translateX(2%)',  in:'fondu'},
-  {src:'d-chevaux-bois',    o:'50% 62%', from:'scale(1.02)',                 to:'scale(1.12)',                 in:'cercle'},
-  {src:'d-suspension',      o:'50% 14%', from:'scale(1.1) translateY(3%)',   to:'scale(1.03) translateY(-1%)', in:'fondu'},
-  {src:'d-comptoir',        o:'45% 72%', from:'scale(1.03)',                 to:'scale(1.12)',                 in:'fondu'},
-  {src:'d-poignee',         o:'50% 50%', from:'scale(1.16) rotate(-2deg)',   to:'scale(1.06) rotate(1deg)',    in:'arche'},
-  {src:'d-brasero',         o:'70% 70%', from:'scale(1.12) translateX(-3%)', to:'scale(1.03) translateX(2%)',  in:'fondu'},
-  {src:'paddock',           o:'55% 68%', from:'scale(1.22)',                 to:'scale(1.02) translateY(6%)',  d:7500, in:'arche'}
+  {src:'allee',           o:'47% 64%', from:'scale(1)',                    to:'scale(1.75)',                 d:3600},
+  {src:'b-cheval-proche', o:'32% 42%', from:'scale(1.18)',                 to:'scale(1.04)',                 in:'fondu'},   // le cheval pie, la tête sur la barrière
+  {src:'b-prairie',       o:'50% 60%', from:'scale(1.14) translateX(4%)',  to:'scale(1.14) translateX(-4%)', in:'fondu'},   // les chevaux broutent sous les oliviers
+  {src:'b-pavillon-soir', o:'72% 62%', from:'scale(1.02)',                 to:'scale(1.16)',                 in:'arche'},   // la cabane s'allume au coucher du soleil
+  {src:'b-salon-soir',    o:'50% 78%', from:'scale(1.2)',                  to:'scale(1)',                    d:8000, in:'fondu'}  // le brasero, le ciel pour le nom
 ];
-const FIRST = 2800, BEAT = 2300, EASE = 'cubic-bezier(.45,0,.25,1)';
+const FIRST = 3000, BEAT = 2800, EASE = 'cubic-bezier(.45,0,.25,1)';
 const FLORA = [
   {src:'fleur-3', o:'100% 0',    w:.0, css:'left:22%;top:-6%;width:56%;transform:translate(0,-110%) rotate(180deg) scaleY(-1)', end:'translate(0,-34%) rotate(180deg) scaleY(-1)'},
   {src:'fleur-2', o:'0 0',       w:.2, css:'left:-7%;top:-3%;width:46%;transform:translate(-80%,-80%)',            end:'translate(-12%,-18%)'},
