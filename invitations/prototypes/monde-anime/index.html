@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/porte-v5.jpg">
+<link rel="preload" as="image" href="img/porte.jpg">
 <link rel="preload" as="image" href="img/allee.jpg">
 <link rel="preload" as="image" href="img/b-cheval-proche.jpg">
 <link rel="preload" as="image" href="img/b-prairie.jpg">
@@ -43,8 +43,8 @@ body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
 
 /* la façade : le mur percé à la forme de l'arche, et les deux battants */
 #stage{will-change:transform,opacity;perspective:220cqh}
-#mur{background:url(img/porte-v5.jpg) center/cover}
-.leaf{position:absolute;inset:0;background:url(img/porte-v5.jpg) center/cover;will-change:transform;backface-visibility:hidden}
+#mur{background:url(img/porte.jpg) center/cover}
+.leaf{position:absolute;inset:0;background:url(img/porte.jpg) center/cover;will-change:transform;backface-visibility:hidden}
 .leaf::after{content:"";position:absolute;inset:0;background:#1c0d04;opacity:0;transition:opacity 2.4s ease-in}
 .s-open .leaf::after{opacity:.45}
 
@@ -162,7 +162,7 @@ const GUESTS = {
   "raissa-boujemaa": "Raissa Boujemaa"
 };
 /* la porte cintrée dans porte.jpg, en fractions de l'image : centre, demi-largeur, naissance de l'arc, seuil */
-const ARCH = {cx:.501, half:.154, spring:.512, base:.889};
+const ARCH = {cx:.501, half:.207, spring:.442, base:.847};
 const DOOR = 'double';   /* 'simple' : un seul battant, gond à gauche */
 const IMG = {w:1504, h:2672};
 /* le montage : l'allée, puis les détails qui font la signature du lieu, en plans courts et rythmés.
