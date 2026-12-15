@@ -19,7 +19,9 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#1c120b;overflow:hidden;overscroll-behavior:none}
 body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
-#inv{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,calc(100dvh*.5628));transform:translateX(-50%);overflow:hidden;container-type:size;background:#e9dfcc;-webkit-tap-highlight-color:transparent}
+#inv{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,calc(100dvh*.5628));transform:translateX(-50%);overflow:hidden;container-type:size;background:#e9dfcc;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain;scrollbar-width:none}
+#inv::-webkit-scrollbar{display:none}
+#inv.s-final{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .layer{position:absolute;inset:0}
 .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
@@ -115,6 +117,32 @@ body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
 .btn.main{background:var(--olive);color:#F6F1E7}
 .btn.ghost{background:rgba(243,237,225,.86);color:var(--ink);border-color:rgba(98,106,78,.35)}
 .btn:focus-visible{outline:2px solid #F6F1E7;outline-offset:3px}
+.cue{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 18px 0 calc(18px + .3em);border:1px solid rgba(98,106,78,.3);border-radius:999px;background:rgba(243,237,225,.86);color:var(--ink);font:400 11px/1 'Jost',sans-serif;letter-spacing:.3em;text-transform:uppercase;cursor:pointer}
+.cue i{display:block;width:7px;height:7px;margin-top:-4px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px) rotate(45deg)}}
+
+/* sous la dernière image : les informations pratiques, comme dans l'invitation classique */
+.more{position:absolute;left:0;right:0;top:100%;display:none;padding:9cqh 9cqw calc(7cqh + env(safe-area-inset-bottom,0px));text-align:center;color:var(--ink);
+  background:linear-gradient(#F4EEE2,#EFE7D7)}
+.s-final .more{display:block}
+.more::before{content:"";position:absolute;left:0;right:0;top:-6cqh;height:6cqh;background:linear-gradient(to bottom,rgba(244,238,226,0),#F4EEE2);pointer-events:none}
+.m-head{margin:0 0 1.2cqh;font:italic 300 min(3.4cqh,7.4cqw)/1.15 'Cormorant Garamond',serif;color:#3F4A2C}
+.m-intro{margin:0 auto;max-width:30em;font:400 13px/1.6 'Jost',sans-serif;color:var(--text)}
+.m-sprig{display:block;width:min(34cqw,150px);height:auto;margin:3cqh auto 0;opacity:.9}
+.mi{padding:3.4cqh 0}
+.mr{display:block;width:44px;height:1px;margin:0 auto;background:rgba(98,106,78,.45)}
+.ml{margin:0 0 1.1cqh;font:400 11px/1 'Jost',sans-serif;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em;color:var(--olive)}
+.mv{margin:0;font:400 min(2.7cqh,5.9cqw)/1.3 'Cormorant Garamond',serif;color:var(--ink);text-wrap:balance}
+.mv.sm{font-size:min(2.4cqh,5.2cqw)}
+.mv em{font-style:italic;color:#3F4A2C}
+.mn{margin:1cqh auto 0;max-width:26em;font:400 13px/1.6 'Jost',sans-serif;color:var(--text);text-wrap:pretty}
+.mn.xs{font-size:12px;margin-top:1.2cqh}
+.mb{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:2.2cqh}
+.more .btn.ghost{background:transparent}
+.more .btn:focus-visible{outline-color:var(--olive)}
+a.tel{display:inline-block;padding:8px 4px;color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(98,106,78,.4)}
+.m-end{margin-top:2cqh}
+.m-sign{margin:4cqh 0 0;font:400 min(4.4cqh,9.6cqw)/1 'Pinyon Script',cursive;color:#3F4A2C}
 @media (prefers-reduced-motion:reduce){.fl img,.bf,.bf img,.bird,.bird img{animation:none}}
 </style>
 
@@ -147,8 +175,53 @@ body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
   <button class="skip" id="skip">Passer</button>
   <div class="acts">
     <a class="btn main" id="rsvp" href="#">Confirmer ma présence</a>
-    <button class="btn ghost" id="again">Revoir l'ouverture</button>
+    <button class="cue" id="cue" type="button" aria-label="Voir les informations">Informations<i></i></button>
   </div>
+  <section class="more" id="more" aria-label="Informations">
+    <p class="m-head">Toutes les informations</p>
+    <p class="m-intro">Une journée pour découvrir le domaine, sa table et ses chevaux, au calme de La Soukra.</p>
+    <img class="m-sprig" src="img/fleur-3.webp" alt="">
+    <div class="mi">
+      <p class="ml">Au programme</p>
+      <p class="mv">Une table signée par le chef <em>Aziz Kriaa</em></p>
+      <p class="mv">&amp; un show</p>
+    </div>
+    <span class="mr"></span>
+    <div class="mi">
+      <p class="ml">Quand</p>
+      <p class="mv">Samedi 26 décembre 2026</p>
+      <p class="mn">De 11 h à 17 h</p>
+      <div class="mb"><a class="btn ghost" id="cal" target="_blank" rel="noopener">Ajouter au calendrier</a></div>
+    </div>
+    <span class="mr"></span>
+    <div class="mi">
+      <p class="ml">Dress code</p>
+      <p class="mv">Chic champêtre</p>
+      <p class="mn">Le domaine se découvre sur l’herbe&nbsp;: préférez les talons larges ou les chaussures plates.</p>
+    </div>
+    <span class="mr"></span>
+    <div class="mi">
+      <p class="ml">Accès</p>
+      <p class="mv sm">64 avenue Fattouma Bourguiba<br>La Soukra, Tunis</p>
+      <p class="mn">Parking privé sur place</p>
+      <div class="mb"><a class="btn ghost" id="maps" target="_blank" rel="noopener">Itinéraire</a></div>
+    </div>
+    <span class="mr"></span>
+    <div class="mi">
+      <p class="ml">Votre invitation</p>
+      <p class="mv">Valable pour une personne</p>
+      <p class="mn">Participation&nbsp;: 450&nbsp;DT par personne</p>
+      <div class="mb"><a class="btn main" id="rsvp2" target="_blank" rel="noopener">Confirmer ma présence</a></div>
+      <p class="mn xs">La confirmation s’ouvre dans WhatsApp, avec un message déjà prêt.</p>
+    </div>
+    <span class="mr"></span>
+    <div class="mi">
+      <p class="ml">Contact</p>
+      <a class="mv tel" href="tel:+21628980970">+216 28 980 970</a>
+    </div>
+    <p class="m-sign">Daughter of Gaïa</p>
+    <div class="mb m-end"><button class="btn ghost" id="again">Revoir l'ouverture</button></div>
+  </section>
 </div>
 
 <script>
@@ -184,7 +257,12 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const slug = decodeURIComponent(location.hash.slice(1)).toLowerCase();
 const name = GUESTS[slug] || (/^[a-z0-9-]{2,60}$/.test(slug) ? slug.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ') : '');
 if (name) $('guest').textContent = name;
-$('rsvp').href = 'https://wa.me/21628980970?text=' + encodeURIComponent(`Bonjour Daughter of Gaïa${name ? ', c’est ' + name : ''}. Je vous confirme ma présence le samedi 26 décembre 2026. À très bientôt !`);
+$('rsvp').href = $('rsvp2').href = 'https://wa.me/21628980970?text=' + encodeURIComponent(`Bonjour Daughter of Gaïa${name ? ', c’est ' + name : ''}. Je vous confirme ma présence le samedi 26 décembre 2026. À très bientôt !`);
+$('rsvp').target = '_blank'; $('rsvp').rel = 'noopener';
+const LIEU = 'Daughter of Gaïa, 64 avenue Fattouma Bourguiba, La Soukra, Tunisie';
+$('maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(LIEU);
+$('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Daughter of Gaïa — Découverte du domaine') +
+  '&dates=20261226T100000Z/20261226T160000Z&location=' + encodeURIComponent(LIEU) + '&details=' + encodeURIComponent('Invitation Daughter of Gaïa. Contact : +216 28 980 970');
 
 const renderFlora = () => $('flora').innerHTML = FLORA.map(f => `<div class="fl" style="${f.css};--w:${f.w}s"><img src="img/${f.src}.webp" alt="" style="transform-origin:${f.o}"></div>`).join('');
 renderFlora();
@@ -293,7 +371,7 @@ function skip(){
 function reset(){
   timers.forEach(clearTimeout); timers = []; anims.forEach(a => a.cancel()); anims = [];
   $('sky').querySelectorAll('.bird').forEach(b => b.remove());
-  inv.className = ''; running = false; renderFlora();
+  inv.scrollTop = 0; inv.className = ''; running = false; renderFlora();
   $('gauche').style.animation = ''; $('droite').style.animation = '';
   $('stage').style.opacity = '';
   shots.forEach(w => { w.style.opacity = ''; w.style.visibility = ''; });
@@ -303,5 +381,6 @@ $('door').addEventListener('click', open);
 $('skip').addEventListener('click', e => { e.stopPropagation(); skip(); });
 $('stage').addEventListener('click', open);
 $('again').addEventListener('click', reset);
+$('cue').addEventListener('click', () => inv.scrollTo({top: $('more').offsetTop - inv.clientHeight * .04, behavior: reduce ? 'auto' : 'smooth'}));
 }
 </script>
