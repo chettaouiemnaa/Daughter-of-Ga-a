@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <title>Le domaine en invitation</title>
-<meta name="claude:search" content="Invitation animée de Daughter of Gaïa : on pousse une porte cintrée en bois, on avance dans l'allée puis la promenade continue : le cheval pie à la barrière, les chevaux qui broutent sous les oliviers, la cabane allumée au coucher du soleil et le salon autour du brasero. Un cadre de feuillage se referme, le nom de l'invité s'écrit à la main et la date apparaît, avec quelques oiseaux et papillons. Ressemble à un papier peint panoramique ancien ou à un faire-part animé.">
+<meta name="claude:search" content="Invitation animée de Daughter of Gaïa : on pousse une porte cintrée en bois, on avance dans l'allée puis la promenade continue : le cheval pie à la barrière, les chevaux qui broutent sous les oliviers, la cabane allumée au coucher du soleil et le salon autour du brasero, sous les grands arbres. Un cadre de feuillage se referme, le nom de l'invité s'écrit à la main et la date apparaît, avec quelques oiseaux et papillons. Ressemble à un papier peint panoramique ancien ou à un faire-part animé.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,7 +10,7 @@
 <link rel="preload" as="image" href="img/b-cheval-proche.jpg">
 <link rel="preload" as="image" href="img/b-prairie.jpg">
 <link rel="preload" as="image" href="img/b-pavillon-soir.jpg">
-<link rel="preload" as="image" href="img/b-salon-soir.jpg">
+<link rel="preload" as="image" href="img/b-salon-arbres.jpg">
 <link rel="preload" as="image" href="img/bord-vert-g.webp">
 <link rel="preload" as="image" href="img/bord-vert-d.webp">
 
@@ -65,7 +65,7 @@ body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){#inv #gauche,#inv #droite{animation:none}}
 
 /* brume, texte et fleurs de la fin */
-.mist{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.2s ease;background:linear-gradient(to bottom,rgba(246,240,228,.97) 0,rgba(246,240,228,.94) 33%,rgba(246,240,228,.74) 42%,rgba(246,240,228,.32) 50%,rgba(246,240,228,0) 57%)}
+.mist{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.2s ease;background:linear-gradient(to bottom,rgba(246,240,228,.86) 0,rgba(246,240,228,.8) 30%,rgba(246,240,228,.55) 40%,rgba(246,240,228,.2) 48%,rgba(246,240,228,0) 54%)}
 .s-final .mist{opacity:1}
 .flora{position:absolute;inset:0;pointer-events:none}
 .fl{position:absolute;transition:transform 2.8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--w,0s)}
@@ -171,7 +171,7 @@ const SHOTS = [
   {src:'b-cheval-proche', o:'32% 42%', from:'scale(1.18)',                 to:'scale(1.04)',                 in:'fondu'},   // le cheval pie, la tête sur la barrière
   {src:'b-prairie',       o:'50% 60%', from:'scale(1.14) translateX(4%)',  to:'scale(1.14) translateX(-4%)', in:'fondu'},   // les chevaux broutent sous les oliviers
   {src:'b-pavillon-soir', o:'72% 62%', from:'scale(1.02)',                 to:'scale(1.16)',                 in:'arche'},   // la cabane s'allume au coucher du soleil
-  {src:'b-salon-soir',    o:'50% 78%', from:'scale(1.2)',                  to:'scale(1)',                    d:8000, in:'fondu'}  // le brasero, le ciel pour le nom
+  {src:'b-salon-arbres',  o:'50% 86%', from:'scale(1.6)',                  to:'scale(1)',                    d:8500, in:'fondu'}  // du brasero, on recule sous les grands arbres
 ];
 const FIRST = 3000, BEAT = 2800, EASE = 'cubic-bezier(.45,0,.25,1)';
 const FLORA = [
