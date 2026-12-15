@@ -242,7 +242,7 @@ const SHOTS = [
   {src:'allee',           o:'47% 64%', from:'scale(1)',                    to:'scale(1.75)',                 d:3600},
   {src:'b-cheval-proche', o:'32% 42%', from:'scale(1.18)',                 to:'scale(1.04)',                 in:'fondu'},   // le cheval pie, la tête sur la barrière
   {src:'b-prairie',       o:'50% 60%', from:'scale(1.14) translateX(4%)',  to:'scale(1.14) translateX(-4%)', in:'fondu'},   // les chevaux broutent sous les oliviers
-  {src:'b-pavillon-soir', o:'72% 62%', from:'scale(1.02)',                 to:'scale(1.16)',                 in:'arche'},   // la cabane s'allume au coucher du soleil
+  {src:'b-pavillon-soir', o:'60% 62%', from:'scale(1.16) translateX(6%)',  to:'scale(1.16) translateX(-3%)', in:'glisse'},  // la caméra continue de glisser jusqu'à la cabane, sans zoom
   {src:'b-salon-arbres',  o:'50% 86%', from:'scale(1.6)',                  to:'scale(1)',                    d:8500, in:'fondu'}  // du brasero, on recule sous les grands arbres
 ];
 const FIRST = 3000, BEAT = 2800, EASE = 'cubic-bezier(.45,0,.25,1)';
@@ -315,6 +315,7 @@ const shots = [...document.querySelectorAll('.shot')], pics = shots.map(w => w.f
 /* transitions d'entrée, toutes douces : fondu qui glisse, arche, cercle */
 const ENTER = {
   fondu:  (w) => go(w, [{opacity: 0, transform: 'scale(1.05)'}, {opacity: 1, transform: 'scale(1)'}], {duration: 1200, easing: EASE}),
+  glisse: (w) => go(w, [{opacity: 0}, {opacity: 1}], {duration: 1900, easing: 'cubic-bezier(.4,0,.3,1)'}),
   arche:  (w) => go(w, [{clipPath: 'inset(30% 24% 10% 24% round 40cqw 40cqw 0 0)', opacity: 0}, {clipPath: 'inset(0% 0% 0% 0% round 0cqw 0cqw 0 0)', opacity: 1}], {duration: 1400, easing: EASE}),
   cercle: (w) => go(w, [{clipPath: 'circle(12% at 50% 55%)', opacity: 0}, {clipPath: 'circle(80% at 50% 55%)', opacity: 1}], {duration: 1400, easing: EASE}),
   slideL: (w, p) => { go(w, [{transform: 'translateX(100%)', opacity: 1}, {transform: 'translateX(0)', opacity: 1}], {duration: 520, easing: EASE});
