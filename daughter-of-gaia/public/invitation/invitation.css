@@ -1,0 +1,132 @@
+/* ---------- Daughter of Gaïa — pochette en calque, cachet et monde illustré ---------- */
+.dg{position:relative;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  --ink:#2B2118;--text:#5a4f42;--olive:#6B7355;--olive-a:#626A4E;--mention:#6D6654;--terre:#B5654A}
+.dg *{box-sizing:border-box}
+.dg.s-done{cursor:default}
+/* après l'ouverture, on peut faire glisser l'écran vers le haut pour lire les informations */
+.dg.s-done{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+.dg.s-done::-webkit-scrollbar{display:none}
+/* ---------- enveloppe terracotta à deux volets (d'après l'image de référence) ---------- */
+.dg-env{position:absolute;inset:0;z-index:2;perspective:150cqh;perspective-origin:50% 46%}
+.dg-door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;will-change:transform;
+  transition:transform 2.6s cubic-bezier(.45,0,.2,1)}
+.dg-dl{left:0;transform-origin:0 50%}
+.dg-dr{right:0;transform-origin:100% 50%}
+.dg-din{position:absolute;top:0;bottom:0;width:200%;background-size:auto 100%;background-position:50% 50%;background-repeat:no-repeat;background-color:#9A4420}
+.dg-dl .dg-din{left:0}
+.dg-dr .dg-din{left:-100%}
+.dg-dsh{position:absolute;inset:0;background:#2a0f04;opacity:0;transition:opacity 2.4s ease-in}
+.dg-intro{position:absolute;left:0;right:0;top:80.3%;display:flex;flex-direction:column;align-items:center;text-align:center;color:#EBC592;
+  transition:opacity .9s ease;pointer-events:none}
+.dg-i1{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:min(2.25cqh,4.25cqw);letter-spacing:.23em;text-transform:uppercase;padding-left:.23em;white-space:nowrap}
+.dg-i2{display:block;width:min(6.2cqh,14cqw);height:1px;background:#E0B37C;margin:2.2cqh 0 2.3cqh}
+.dg-i3{margin:0;font-family:'Jost',sans-serif;font-weight:300;font-size:min(1.22cqh,2.75cqw);letter-spacing:.34em;text-transform:uppercase;padding-left:.34em;white-space:nowrap;color:#E6BE8C}
+.dg-wax{position:absolute;max-width:none;width:28.546cqh;height:auto;left:calc(50% + -9.665cqh);top:27.229%;z-index:3;
+  transform-origin:33.1% 67.0%;filter:drop-shadow(.35cqh .6cqh .55cqh rgba(40,12,2,.5));
+  transition:transform .14s ease-out,opacity .5s ease}
+
+/* ---------- le monde derrière l'enveloppe ---------- */
+.dg{container-type:size;background:#26301f}
+.dg-world{position:absolute;inset:0;z-index:0;overflow:hidden;background:#26301f}
+/* l'image du domaine est fixe. Effet de mise au point : elle apparaît floue et dans la pénombre,
+   puis devient nette et lumineuse (simple fondu entre deux images, donc fluide) */
+.dg-ph{position:absolute;top:0;left:50%;height:100%;aspect-ratio:1086/1448;
+  transform:translateX(calc(-50% + min(4cqh, 37.5cqh - 50cqw)))}
+.p-bg,.p-soft{position:absolute;inset:0;width:100%;height:100%;display:block}
+.p-soft{transition:opacity 3.8s cubic-bezier(.4,0,.2,1) 1.5s;will-change:opacity}
+.dg-mist{position:absolute;inset:0;opacity:0;transition:opacity 2.6s ease;
+  background:radial-gradient(105% 34% at 50% 31%,rgba(246,240,228,.93) 0%,rgba(246,240,228,.82) 52%,rgba(246,240,228,0) 100%)}
+.dg-birds{position:absolute;inset:0;opacity:0;transition:opacity 2.5s ease 2s;pointer-events:none}
+.dg-bd{position:absolute;left:0;display:block;will-change:transform}
+.dg-bd img{display:block;width:100%;height:auto;opacity:.8}
+.dg-bd.b0{top:6.5%;width:5.6cqw;animation:dgFlyR 19s linear infinite;animation-delay:-3s}
+.dg-bd.b1{top:12%;width:4.2cqw;animation:dgFlyR 25s linear infinite;animation-delay:-9s}
+.dg-bd.b2{top:2.5%;width:3.4cqw;animation:dgFlyL 31s linear infinite;animation-delay:-4s}
+@keyframes dgFlyR{0%{transform:translate(-14cqw,3cqh)}50%{transform:translate(50cqw,-2cqh)}100%{transform:translate(114cqw,2.5cqh)}}
+@keyframes dgFlyL{0%{transform:translate(114cqw,0) scaleX(-1)}50%{transform:translate(50cqw,3cqh) scaleX(-1)}100%{transform:translate(-14cqw,1cqh) scaleX(-1)}}
+.dg-dark{position:absolute;inset:0;background:#26301f;transition:opacity 2s ease .9s;pointer-events:none}
+.dg-fol{position:absolute;inset:0;pointer-events:none}
+.dg-fol img{position:absolute;max-width:none;height:auto;
+  transform:rotate(var(--r)) scale(calc(var(--f)*1.3),1.3);
+  transition:transform var(--dur) cubic-bezier(.55,0,.2,1)}
+.dg-text{position:absolute;left:0;right:0;top:14.5%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 calc(var(--u)*9)}
+.dg-text>*{opacity:0;transform:translateY(calc(var(--u)*2.5));transition:opacity 1.5s ease,transform 1.8s cubic-bezier(.2,.6,.2,1)}
+.dg-logo{width:calc(var(--u)*62);height:auto;display:block}
+.dg-s{margin:calc(var(--u)*6.5) 0 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:calc(var(--u)*5.4);line-height:1.3;color:var(--text)}
+.dg-title{margin:calc(var(--u)*1.8) 0 0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:calc(var(--u)*8.8);line-height:1.08;color:var(--ink)}
+.dg-guest{margin:calc(var(--u)*2.6) 0 calc(var(--u)*1.2);font-family:'Cormorant Garamond',serif;font-weight:400;font-size:calc(var(--u)*10.4);line-height:1.05;color:var(--ink);text-wrap:balance}
+.dg.has-guest .dg-title{font-size:calc(var(--u)*6.6);line-height:1.12;margin-top:calc(var(--u)*1)}
+.dg.has-guest .dg-d{margin-top:calc(var(--u)*5.2)}
+.dg-d{margin:calc(var(--u)*6) 0 0;font-family:'Jost',sans-serif;font-weight:400;font-size:calc(var(--u)*3.5);letter-spacing:.28em;text-transform:uppercase;color:var(--ink);padding-left:.28em}
+.dg-t{margin:calc(var(--u)*2) 0 0;font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:calc(var(--u)*3.2);color:var(--text)}
+.dg-a{margin:calc(var(--u)*2) 0 0;font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:calc(var(--u)*2.9);color:var(--text)}
+
+/* ---------- séquence d'ouverture : le cachet s'efface et les deux volets s'ouvrent aussitôt ---------- */
+.dg.s-press .dg-wax{transform:scale(.965)}
+.dg.s-open .dg-intro{opacity:0}
+.dg.s-open .dg-wax{transform:scale(1.22);opacity:0;transition:transform .7s ease-out,opacity .55s ease}
+.dg.s-open .dg-dl{transform:rotateY(-98deg)}
+.dg.s-open .dg-dr{transform:rotateY(98deg)}
+.dg.s-open .dg-dsh{opacity:.5}
+.dg.s-gone .dg-env{display:none}
+/* les arbres s'écartent, le domaine apparaît */
+.dg.s-part .dg-dark{opacity:0}
+.dg.s-part .p-soft{opacity:0}
+.dg.s-part .dg-birds{opacity:1}
+.dg.s-part .dg-fol img{transform:translate(var(--ox),var(--oy)) rotate(calc(var(--r) + var(--f)*-6deg)) scale(var(--f),1)}
+/* la brume se lève, le texte se pose */
+.dg.s-mist .dg-mist{opacity:1}
+.dg.s-mist .dg-text>*{opacity:1;transform:none}
+.dg.s-mist .dg-text>:nth-child(2){transition-delay:.5s}
+.dg.s-mist .dg-text>:nth-child(3){transition-delay:.8s}
+.dg.s-mist .dg-text>:nth-child(4){transition-delay:1.25s}
+.dg.s-mist .dg-text>:nth-child(5){transition-delay:1.45s}
+.dg.s-mist .dg-text>:nth-child(6){transition-delay:1.65s}
+.dg.s-mist .dg-text>:nth-child(7){transition-delay:1.85s}
+.dg-instant,.dg-instant *{transition:none!important}
+
+/* ---------- informations sous l'invitation ---------- */
+/* le haut de la feuille d'informations dépasse en bas de l'écran : on la tire vers le haut pour la lire */
+.dg-more{position:absolute;left:0;right:0;top:calc(100% - 8.5cqh);min-height:62cqh;padding:0 calc(var(--u)*10) 9cqh;z-index:1;
+  display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);
+  background:#F3EDE1;box-shadow:0 -3.5cqh 4cqh -.5cqh rgba(243,237,225,.92);
+  opacity:0;transform:translateY(3cqh);transition:opacity 1.6s ease 2.6s,transform 1.8s cubic-bezier(.2,.7,.2,1) 2.6s}
+.dg.s-mist .dg-more{opacity:1;transform:none}
+.dg-cue{display:flex;flex-direction:column;align-items:center;gap:1.1cqh;height:8.5cqh;justify-content:center;margin-bottom:5cqh;
+  padding:0 4cqh;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  font-family:'Jost',sans-serif;font-weight:400;font-size:min(1.25cqh,2.9cqw);letter-spacing:.34em;text-transform:uppercase;color:var(--olive-a)}
+.dg-cue span{padding-left:.34em}
+.dg-cue i{display:block;width:1px;height:2.4cqh;background:linear-gradient(rgba(98,106,78,.8),rgba(98,106,78,0));animation:dgCue 2.4s ease-in-out infinite}
+@keyframes dgCue{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(.6cqh);opacity:1}}
+.dg-mi{max-width:calc(var(--u)*78)}
+.dg-ml{margin:0;font-family:'Jost',sans-serif;font-weight:400;font-size:calc(var(--u)*2.9);letter-spacing:.32em;text-transform:uppercase;color:var(--olive-a);padding-left:.32em}
+.dg-mv{margin:calc(var(--u)*2.4) 0 0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:calc(var(--u)*6.4);line-height:1.2;color:var(--ink);text-wrap:balance}
+.dg-mn{font-variant-numeric:lining-nums;margin:calc(var(--u)*2.2) 0 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:calc(var(--u)*4.6);line-height:1.4;color:var(--text);text-wrap:balance}
+.dg-sm{font-size:calc(var(--u)*5.4);line-height:1.3}
+.dg-xs{font-size:calc(var(--u)*3.7)}
+.dg-btns{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2.6);margin-top:calc(var(--u)*5)}
+.dg-btns .dg-btn{width:calc(var(--u)*64)}
+.dg-btn{display:inline-flex;align-items:center;justify-content:center;min-height:calc(var(--u)*11);padding:0 calc(var(--u)*5);
+  border:1px solid #C7AC86;border-radius:999px;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.35);
+  font-family:'Jost',sans-serif;font-weight:400;font-size:calc(var(--u)*2.9);letter-spacing:.22em;text-transform:uppercase;
+  -webkit-tap-highlight-color:transparent;transition:background .2s ease}
+.dg-btn:active{background:rgba(199,172,134,.25)}
+.dg-main{margin-top:calc(var(--u)*5.5);min-height:calc(var(--u)*13);padding:0 calc(var(--u)*8);background:var(--olive-a);border-color:var(--olive-a);color:#F6F1E7;letter-spacing:.24em}
+.dg-main:active{background:#4f5640}
+.dg-and{margin-top:calc(var(--u)*1);font-style:italic;font-weight:300;color:var(--text)}
+.dg-pay{margin-top:calc(var(--u)*5);min-height:calc(var(--u)*12);width:calc(var(--u)*64)}
+.dg-tel{display:inline-block;text-decoration:none;font-variant-numeric:lining-nums;letter-spacing:.04em}
+.dg-mr{display:block;width:calc(var(--u)*12);height:1px;background:#C7AC86;margin:calc(var(--u)*7.5) 0}
+/* écrans plus courts (anciens téléphones) : le voile descend un peu plus pour que l'adresse reste lisible */
+@container (min-aspect-ratio: 1/1.9){
+  .dg-mist{background:radial-gradient(110% 42% at 50% 34%,rgba(246,240,228,.95) 0%,rgba(246,240,228,.85) 55%,rgba(246,240,228,0) 100%)}
+}
+
+html,body{margin:0;height:100%;background:#1c120b;overflow:hidden;overscroll-behavior:none}
+#inv{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,calc(100dvh*.5628));transform:translateX(-50%)}
+
+/* téléphone : l'invitation remplit tout l'écran, sans bande noire sur les côtés */
+@media (max-width: 700px){
+  #inv{width:100vw}
+  .dg-din{background-size:cover}
+}
