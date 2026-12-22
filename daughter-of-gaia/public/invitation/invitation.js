@@ -208,7 +208,8 @@ const GUESTS = {
   "zakia-siala-chettaoui": {name: "Zakia Siala Chettaoui", places: 1},
   "molka-boujmil": {name: "Molka Boujmil", places: 1},
   "yasmine-sellimi": {name: "Yasmine Sellimi", places: 1},
-  "raissa-boujemaa": {name: "Raissa Boujemaa", places: 1}
+  "raissa-boujemaa": {name: "Raissa Boujemaa", places: 1},
+  "youssef-hmida": {name: "Youssef Hmida", places: 1}
 };
 function guestFromHash(){
   const slug = (location.hash || '').slice(1).toLowerCase();

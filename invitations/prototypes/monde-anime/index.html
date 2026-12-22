@@ -142,6 +142,11 @@ body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
 a.tel{display:inline-block;padding:8px 4px;color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(98,106,78,.4)}
 .m-end{margin-top:2cqh}
 .m-sign{margin:4cqh 0 0;font:400 min(4.4cqh,9.6cqw)/1 'Pinyon Script',cursive;color:#3F4A2C}
+.son{position:absolute;z-index:8;left:calc(3cqw + env(safe-area-inset-left,0px));bottom:calc(2.5cqh + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:0;background:rgba(43,33,24,.4);color:#F6F1E7;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
+#inv.a-son.s-open .son{display:flex}
+.s-final .son{background:rgba(243,237,225,.86);color:var(--ink);border:1px solid rgba(98,106,78,.3)}
+.son svg{width:20px;height:20px}
+.son .off{display:none}.son.muet .on{display:none}.son.muet .off{display:block}
 @media (prefers-reduced-motion:reduce){.fl img,.bf,.bf img,.bird,.bird img{animation:none}}
 </style>
 
@@ -172,6 +177,8 @@ a.tel{display:inline-block;padding:8px 4px;color:var(--ink);text-decoration:none
     <button class="door" id="door" aria-label="Pousser la porte et ouvrir l'invitation"></button>
   </div>
   <button class="skip" id="skip">Passer</button>
+  <button class="son" id="son" type="button" aria-label="Couper la musique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+  <audio id="musique" preload="auto" loop playsinline></audio>
   <div class="acts">
     <a class="btn main" id="rsvp" href="#">Confirmer ma présence</a>
     <button class="cue" id="cue" type="button" aria-label="Voir les informations">Informations<i></i></button>
@@ -230,7 +237,8 @@ const GUESTS = {
   "zakia-siala-chettaoui": "Zakia Siala Chettaoui",
   "molka-boujmil": "Molka Boujmil",
   "yasmine-sellimi": "Yasmine Sellimi",
-  "raissa-boujemaa": "Raissa Boujemaa"
+  "raissa-boujemaa": "Raissa Boujemaa",
+  "youssef-hmida": "Youssef Hmida"
 };
 /* la porte cintrée dans porte.jpg, en fractions de l'image : centre, demi-largeur, naissance de l'arc, seuil */
 const ARCH = {cx:.501, half:.207, spring:.442, base:.847};
@@ -338,8 +346,26 @@ function final(){
   document.querySelectorAll('.fl').forEach((f, k) => f.style.transform = FLORA[k].end);
   bird(4000, 8, 13); bird(11000, 15, 15);
 }
+/* la musique : elle démarre quand on pousse la porte (geste requis sur iPhone), monte doucement, se coupe d'un geste */
+const audio = $('musique'); let muet = false, fade;
+audio.addEventListener('canplay', () => inv.classList.add('a-son'), {once: true});
+function volume(to, ms){
+  clearInterval(fade); const from = audio.volume, t0 = performance.now();
+  fade = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); audio.volume = from + (to - from) * k; if (k === 1) { clearInterval(fade); if (!to) audio.pause(); } }, 50);
+}
+function musique(){
+  if (muet) return;
+  audio.volume = 0; const p = audio.play(); if (p) p.catch(() => {});
+  volume(.8, 3500);
+}
+$('son').addEventListener('click', e => {
+  e.stopPropagation(); muet = !muet; $('son').classList.toggle('muet', muet);
+  $('son').setAttribute('aria-label', muet ? 'Remettre la musique' : 'Couper la musique');
+  if (muet) volume(0, 400); else { const p = audio.play(); if (p) p.catch(() => {}); volume(.8, 800); }
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) audio.pause(); else if (running && !muet) audio.play().catch(() => {}); });
 function open(){
-  if (running) return; running = true;
+  if (running) return; running = true; musique();
   inv.classList.add('s-open');
   if (reduce) { $('stage').style.opacity = 0; showLast(); final(); return; }
   /* 1. les deux battants s'ouvrent */
@@ -370,7 +396,8 @@ function skip(){
 function reset(){
   timers.forEach(clearTimeout); timers = []; anims.forEach(a => a.cancel()); anims = [];
   $('sky').querySelectorAll('.bird').forEach(b => b.remove());
-  inv.scrollTop = 0; inv.className = ''; running = false; renderFlora();
+  clearInterval(fade); audio.pause(); audio.currentTime = 0;
+  inv.scrollTop = 0; inv.className = audio.readyState > 2 ? 'a-son' : ''; running = false; renderFlora();
   $('gauche').style.animation = ''; $('droite').style.animation = '';
   $('stage').style.opacity = '';
   shots.forEach(w => { w.style.opacity = ''; w.style.visibility = ''; });
