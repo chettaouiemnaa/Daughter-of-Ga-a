@@ -40,6 +40,4 @@ m=masque([(40,1100),(230,820),(300,735),(560,700),(800,735),(870,900),(1030,990)
 if __name__=='__main__':
     os.makedirs(S+'vent/hd-cheval',exist_ok=True)
     for i in range(len(V)):
-        n,v=branche_nette(i)
-        if i==60: cv2.imwrite(S+'vent/hb.jpg',np.hstack([x[int(400*k):int(960*k),int(300*k):int(1060*k)] for x in (n,v)]))
-        o=pose(cheval,n); o=o*(1-m)+(V[i]+corr)*m; cv2.imwrite(S+f'vent/hd-cheval/{i:04d}.jpg',o.clip(0,255).astype(np.uint8),[1,95])
+        o=cheval; o=o*(1-m)+(V[i]+corr)*m; cv2.imwrite(S+f'vent/hd-cheval/{i:04d}.jpg',o.clip(0,255).astype(np.uint8),[1,95])

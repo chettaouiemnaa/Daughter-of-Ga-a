@@ -23,6 +23,6 @@ mv=masque([(-60,-60),(1564,-60),(1564,1330),(1000,1395),(620,1405),(215,1420),(2
 Q=[cv2.resize(cv2.imread(f),(W,H)).astype(np.float32) for f in sorted(glob.glob(S+'vent/q-prairie/*.jpg'))]
 os.makedirs(S+'vent/hd-prairie',exist_ok=True)
 for i in range(N):
-    n,_=branche_nette(i); v=V[i].astype(np.float32)+corr; o=Q[min(i,len(Q)-1)]
-    o=o*(1-mv)+n*mv; o=o*(1-ma)+v*ma; o=o*(1-mg)+v*mg; o=o*(1-mp)+(inter(float(tp[i]))+corr)*mp; o=o*(1-mt)+v*mt
+    v=V[i].astype(np.float32)+corr; o=Q[min(i,len(Q)-1)]
+    o=o*(1-ma)+v*ma; o=o*(1-mg)+v*mg; o=o*(1-mp)+(inter(float(tp[i]))+corr)*mp; o=o*(1-mt)+v*mt
     cv2.imwrite(S+f'vent/hd-prairie/{i:04d}.jpg',o.clip(0,255).astype(np.uint8),[1,95])
