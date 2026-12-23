@@ -11,6 +11,8 @@ const GUESTS = {
 };
 /* la porte cintrée dans porte.jpg, en fractions de l'image : centre, demi-largeur, naissance de l'arc, seuil */
 const ARCH = {cx:.501, half:.207, spring:.442, base:.847};
+/* les points de lumière, en fractions de l'image : x, y, diamètre (en largeur d'image) */
+const FEUX = {lg:[.108,.413,.26], ld:[.893,.413,.26], foyer:[.51,.826,.2], lueur:[.51,.835,.95]};
 const DOOR = 'double';   /* 'simple' : un seul battant, gond à gauche */
 const IMG = {w:1504, h:2672};
 /* le montage : l'allée, puis les détails qui font la signature du lieu, en plans courts et rythmés.
@@ -32,7 +34,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const slug = decodeURIComponent((location.pathname.match(/^\/invitation\/([^/]+)\/?$/) || [])[1] || location.hash.slice(1)).toLowerCase();
 const name = GUESTS[slug] || (/^[a-z0-9-]{2,60}$/.test(slug) ? slug.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ') : '');
 if (name) $('guest').textContent = name;
-$('rsvp').href = $('rsvp2').href = 'https://wa.me/21628980970?text=' + encodeURIComponent(`Bonjour Daughter of Gaïa${name ? ', c’est ' + name : ''}. Je vous confirme ma présence le samedi 26 décembre 2026. À très bientôt !`);
+$('rsvp').href = 'https://wa.me/21628980970?text=' + encodeURIComponent(`Bonjour Daughter of Gaïa${name ? ', c’est ' + name : ''}. Je vous confirme ma présence le samedi 26 décembre 2026. À très bientôt !`);
 $('rsvp').target = '_blank'; $('rsvp').rel = 'noopener';
 const LIEU = 'Daughter of Gaïa, 64 avenue Fattouma Bourguiba, La Soukra, Tunisie';
 $('maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(LIEU);
@@ -69,6 +71,9 @@ function layout(){
   $('droite').hidden = single;
   $('gauche').style.transformOrigin = `${cx - r}px 50%`;
   $('droite').style.transformOrigin = `${cx + r}px 50%`;
+  for (const [id, [x, y, l]] of Object.entries(FEUX)) { const e = $(id), t = g.px(l) - g.px(0);
+    if (e) Object.assign(e.style, {left: g.px(x) + 'px', top: g.py(y) + 'px', width: t + 'px', height: (id === 'foyer' ? .5 : id === 'lueur' ? .55 : 1) * t + 'px'}); }
+  document.querySelectorAll('.braise').forEach(b => { b.style.left = g.px(.51 + +b.dataset.x) + 'px'; b.style.top = g.py(.82) + 'px'; });
   $('stage').style.transformOrigin = `${cx}px ${(sy + by) / 2}px`;
   Object.assign($('door').style, {left: cx - r + 'px', top: sy - r + 'px', width: 2 * r + 'px', height: by - sy + r + 'px', borderRadius: `${r}px ${r}px 0 0`});
 }
@@ -89,6 +94,12 @@ function bird(delay, y, d){
 }
 $('scenes').innerHTML = SHOTS.map((s, k) => `<div class="shot" style="z-index:${k}"><img class="pic" style="transform-origin:${s.o};transform:${s.from}" src="/invitation/monde/${s.src}.webp" alt=""></div>`).join('');
 const shots = [...document.querySelectorAll('.shot')], pics = shots.map(w => w.firstChild);
+/* le brasero de la dernière scène : posé dans le même repère que le dessin, il suit exactement la caméra */
+const vie = document.createElement('div'); vie.className = 'vie';
+Object.assign(vie.style, {transformOrigin: SHOTS.at(-1).o, transform: SHOTS.at(-1).from});
+vie.innerHTML = '<div class="feu lueur" id="lueur"></div><div class="feu foyer" id="foyer"></div>' + Array.from({length: 8}, (_, k) =>
+  `<span class="braise" data-x="${((k * 37 % 11) / 11 - .5) * .11}" style="--d:${3.2 + k * 37 % 5 * .55}s;--w:${-k * 1.1}s;--x:${(k * 53 % 9 - 4) * 1.1}cqw"></span>`).join('');
+shots.at(-1).append(vie); layout();
 /* transitions d'entrée, toutes douces : fondu qui glisse, arche, cercle */
 const ENTER = {
   fondu:  (w) => go(w, [{opacity: 0, transform: 'scale(1.05)'}, {opacity: 1, transform: 'scale(1)'}], {duration: 1200, easing: EASE}),
@@ -107,13 +118,15 @@ const ENTER = {
 };
 function play(k){
   const s = SHOTS[k], last = k === SHOTS.length - 1;
-  go(pics[k], [{transform: s.from}, {transform: s.to}], {duration: s.d || BEAT + 1400, easing: last ? 'cubic-bezier(.3,0,.2,1)' : 'linear'});
+  for (const el of last ? [pics[k], vie] : [pics[k]])
+    go(el, [{transform: s.from}, {transform: s.to}], {duration: s.d || BEAT + 1400, easing: last ? 'cubic-bezier(.3,0,.2,1)' : 'linear'});
   if (k) { ENTER[s.in](shots[k], shots[k - 1]); at(1600, () => { if (k > 1) shots[k - 2].style.visibility = 'hidden'; }); }
 }
 function final(){
   inv.classList.add('s-final'); inv.classList.remove('s-visit');
   document.querySelectorAll('.fl').forEach((f, k) => f.style.transform = FLORA[k].end);
   bird(4000, 8, 13); bird(11000, 15, 15);
+  at(reduce ? 0 : 5600, () => inv.classList.add('s-fiche'));   /* une fois le nom et la date écrits */
 }
 /* la musique : elle démarre quand on pousse la porte (geste requis sur iPhone), monte doucement, se coupe d'un geste */
 const audio = $('musique'); let muet = false, fade;
@@ -156,7 +169,8 @@ function showLast(){
   const L = shots.length - 1;
   shots.forEach((w, k) => { w.getAnimations().forEach(a => a.cancel()); w.style.opacity = k === L ? 1 : 0; });
   pics.forEach(p => p.getAnimations().forEach(a => a.cancel()));
-  pics[L].style.transform = SHOTS[L].to;
+  vie.getAnimations().forEach(a => a.cancel());
+  pics[L].style.transform = vie.style.transform = SHOTS[L].to;
 }
 function skip(){
   timers.forEach(clearTimeout); timers = []; anims.forEach(a => a.finish());
@@ -170,11 +184,16 @@ function reset(){
   $('gauche').style.animation = ''; $('droite').style.animation = '';
   $('stage').style.opacity = '';
   shots.forEach(w => { w.style.opacity = ''; w.style.visibility = ''; });
-  pics.forEach((p, k) => p.style.transform = SHOTS[k].from);
+  pics.forEach((p, k) => p.style.transform = SHOTS[k].from); vie.style.transform = SHOTS.at(-1).from;
 }
 $('door').addEventListener('click', open);
 $('skip').addEventListener('click', e => { e.stopPropagation(); skip(); });
 $('stage').addEventListener('click', open);
 $('again').addEventListener('click', reset);
-$('cue').addEventListener('click', () => inv.scrollTo({top: $('more').offsetTop - inv.clientHeight * .04, behavior: reduce ? 'auto' : 'smooth'}));
+$('cue').addEventListener('click', () => { inv.classList.add('s-fiche'); inv.scrollTo({top: inv.clientHeight * .74, behavior: reduce ? 'auto' : 'smooth'}); });
+inv.addEventListener('scroll', () => {
+  if (!inv.classList.contains('s-final')) return;
+  if (inv.scrollTop > 8) inv.classList.add('s-fiche');
+  inv.classList.toggle('s-lu', inv.scrollTop > inv.clientHeight * .16);
+}, {passive: true});
 }

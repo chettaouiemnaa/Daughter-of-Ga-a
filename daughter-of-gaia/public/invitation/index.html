@@ -83,8 +83,19 @@ body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
 @keyframes ajarR{0%,64%,100%{transform:rotateY(0)}76%{transform:rotateY(9deg)}88%{transform:rotateY(2deg)}}
 @media (prefers-reduced-motion:reduce){#inv #gauche,#inv #droite{animation:none}}
 
+/* un peu de vie dans les dessins : la flamme des lanternes tremble, les braises du brasero rougeoient et montent */
+.feu{position:absolute;pointer-events:none;border-radius:50%;translate:-50% -50%;mix-blend-mode:screen}
+.lanterne{background:radial-gradient(closest-side,rgba(255,214,130,.85),rgba(255,176,74,.38) 34%,rgba(255,160,60,0));animation:vacille 3.7s linear infinite}
+.lanterne.d{animation-duration:4.6s;animation-delay:-1.9s}
+@keyframes vacille{0%,100%{opacity:.35;scale:1}8%{opacity:.75}13%{opacity:.45;scale:.97}24%{opacity:.85;scale:1.05}31%{opacity:.6}37%{opacity:.8}52%{opacity:.4;scale:.98}58%{opacity:.7}71%{opacity:.95;scale:1.06}77%{opacity:.5}88%{opacity:.75;scale:1.01}}
+.vie{position:absolute;inset:0;pointer-events:none}
+.foyer{background:radial-gradient(closest-side,rgba(255,168,70,.95),rgba(255,104,28,.55) 38%,rgba(255,90,20,0));animation:vacille 2.9s linear infinite}
+.lueur{background:radial-gradient(closest-side,rgba(255,150,60,.42),rgba(255,130,40,0));animation:vacille 5.3s linear infinite}
+.braise{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFC46B;box-shadow:0 0 6px 2px rgba(255,130,40,.75);opacity:0;animation:monte var(--d) ease-out var(--w) infinite}
+@keyframes monte{0%{opacity:0;transform:none}12%{opacity:1}65%{opacity:.8}100%{opacity:0;transform:translate(var(--x),-13cqh) scale(.4)}}
+
 /* brume, texte et fleurs de la fin */
-.mist{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.2s ease;background:linear-gradient(to bottom,rgba(246,240,228,.86) 0,rgba(246,240,228,.8) 30%,rgba(246,240,228,.55) 40%,rgba(246,240,228,.2) 48%,rgba(246,240,228,0) 54%)}
+.mist{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.2s ease;background:linear-gradient(to bottom,rgba(246,240,228,.86) 0,rgba(246,240,228,.8) 30%,rgba(246,240,228,.74) 41%,rgba(246,240,228,.4) 50%,rgba(246,240,228,0) 62%)}
 .s-final .mist{opacity:1}
 .flora{position:absolute;inset:0;pointer-events:none}
 .fl{position:absolute;transition:transform 2.8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--w,0s)}
@@ -103,8 +114,8 @@ body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
 .s-final .c-guest span{animation:write 2.8s cubic-bezier(.5,0,.4,1) 1.4s forwards}
 @keyframes write{to{clip-path:inset(-30% -6% -30% 0)}}
 .c-title{margin:.2cqh 0 0;font:300 min(3cqh,6.6cqw)/1.15 'Cormorant Garamond',serif}
-.c-date{margin:2.6cqh 0 0;font:400 min(1.6cqh,3.5cqw)/1.6 'Jost',sans-serif;letter-spacing:.26em;text-transform:uppercase;padding-left:.26em}
-.c-date small{display:block;font-size:.86em;letter-spacing:.18em;color:var(--text)}
+.c-date{margin:2.4cqh 0 0;font:500 min(3.3cqh,6.5cqw)/1.2 'Cormorant Garamond',serif;color:var(--ink)}
+.c-date small{display:block;margin-top:.7cqh;font:400 min(1.75cqh,3.7cqw)/1.4 'Jost',sans-serif;letter-spacing:.08em;color:var(--ink)}
 
 /* oiseaux et papillons : trajectoires CSS, sans à-coups */
 .sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -128,25 +139,35 @@ body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
   0%{transform:translate(-8cqw,58cqh) rotate(40deg)}30%{transform:translate(10cqw,66cqh) rotate(70deg)}
   60%{transform:translate(4cqw,78cqh) rotate(20deg)}100%{transform:translate(-8cqw,58cqh) rotate(40deg)}}
 
-.acts{position:absolute;z-index:6;left:0;right:0;bottom:calc(4cqh + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:1.4cqh;opacity:0;transform:translateY(2cqh);transition:opacity 1.2s ease 2.4s,transform 1.4s ease 2.4s;pointer-events:none}
-.s-final .acts{opacity:1;transform:none;pointer-events:auto}
+
+
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;width:min(70cqw,320px);border-radius:999px;border:1px solid transparent;font:400 13px/1 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;padding:0 18px}
 .btn{white-space:nowrap}
 @media (max-width:360px){.btn{width:min(82cqw,320px);font-size:12px;letter-spacing:.14em}}
 .btn.main{background:var(--olive);color:#F6F1E7}
 .btn.ghost{background:rgba(243,237,225,.86);color:var(--ink);border-color:rgba(98,106,78,.35)}
 .btn:focus-visible{outline:2px solid #F6F1E7;outline-offset:3px}
-.cue{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 18px 0 calc(18px + .3em);border:1px solid rgba(98,106,78,.3);border-radius:999px;background:rgba(243,237,225,.86);color:var(--ink);font:400 11px/1 'Jost',sans-serif;letter-spacing:.3em;text-transform:uppercase;cursor:pointer}
-.cue i{display:block;width:7px;height:7px;margin-top:-4px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);animation:nudge 1.8s ease-in-out infinite}
+.cue{display:flex;flex-direction:column;align-items:center;gap:9px;width:100%;margin:0;padding:15px 0 13px;border:0;background:none;color:#3F4A2C;font:italic 400 min(2.9cqh,5.6cqw)/1 'Cormorant Garamond',serif;cursor:pointer}
+.cue:focus-visible{outline:2px solid var(--olive);outline-offset:-6px;border-radius:20px}
+.cue i{display:block;width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);animation:nudge 1.8s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(5px) rotate(45deg)}}
 
 /* sous la dernière image : les informations pratiques, comme dans l'invitation classique */
-.more{position:absolute;left:0;right:0;top:100%;display:none;padding:9cqh 9cqw calc(7cqh + env(safe-area-inset-bottom,0px));text-align:center;color:var(--ink);
-  background:linear-gradient(#F4EEE2,#EFE7D7)}
+.more{--vu:21cqh;position:absolute;z-index:20;left:0;right:0;top:calc(100% - var(--vu));display:none;text-align:center;color:var(--ink);background:linear-gradient(#F7F2E7,#EFE7D7);border-radius:26px 26px 0 0;box-shadow:0 -10px 34px rgba(30,22,10,.28);transform:translateY(calc(var(--vu) + 40px));transition:transform 1.5s cubic-bezier(.2,.7,.2,1)}
 .s-final .more{display:block}
-.more::before{content:"";position:absolute;left:0;right:0;top:-6cqh;height:6cqh;background:linear-gradient(to bottom,rgba(244,238,226,0),#F4EEE2);pointer-events:none}
-.m-head{margin:0 0 1.2cqh;font:italic 300 min(3.4cqh,7.4cqw)/1.15 'Cormorant Garamond',serif;color:#3F4A2C}
-.m-intro{margin:0 auto;max-width:30em;font:400 13px/1.6 'Jost',sans-serif;color:var(--text)}
+/* le carton d'informations glisse sous l'image et en laisse voir le début ; l'image se relève d'autant */
+.s-fiche .more{transform:none}
+#scenes{transition:transform 1.5s cubic-bezier(.2,.7,.2,1)}
+.s-fiche #scenes{transform:translateY(-14cqh)}
+/* tant qu'on n'est pas descendu, il se soulève de temps en temps, comme une feuille qu'on tire */
+.s-fiche:not(.s-lu) .more{animation:tire 6s ease-in-out 3s 4}
+@keyframes tire{0%,60%,100%{transform:none}74%{transform:translateY(-3.6cqh)}84%{transform:translateY(-.6cqh)}90%{transform:translateY(-1.8cqh)}}
+.cue i{transition:opacity .4s}.s-lu .cue i{opacity:0}
+.m-corps{padding:0 9cqw 2cqh}
+.m-corps .mi:first-child{padding-top:1cqh}
+/* la réponse n'arrive qu'une fois les informations ouvertes, et reste alors sous la main */
+.barre{position:sticky;bottom:0;z-index:2;padding:26px 0 calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(239,231,215,0),#EFE7D7 42%);opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.s-lu .barre{opacity:1;transform:none;pointer-events:auto}
 .mi{padding:3.4cqh 0}
 .mr{display:block;width:44px;height:1px;margin:0 auto;background:rgba(98,106,78,.45)}
 .ml{margin:0 0 1.1cqh;font:400 11px/1 'Jost',sans-serif;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em;color:var(--olive)}
@@ -166,7 +187,7 @@ a.tel{display:inline-block;padding:8px 4px;color:var(--ink);text-decoration:none
 .s-final .son{background:rgba(243,237,225,.86);color:var(--ink);border:1px solid rgba(98,106,78,.3)}
 .son svg{width:20px;height:20px}
 .son .off{display:none}.son.muet .on{display:none}.son.muet .off{display:block}
-@media (prefers-reduced-motion:reduce){.fl img,.bf,.bf img,.bird,.bird img{animation:none}}
+@media (prefers-reduced-motion:reduce){.feu,.braise{animation:none}.more,#scenes,.barre{transition:none}#inv.s-fiche .more,.cue i{animation:none}.fl img,.bf,.bf img,.bird,.bird img{animation:none}}
 @media (min-width:1025px),(min-width:601px) and (orientation:landscape){
 body::before{content:"";position:fixed;inset:-40px;background:url(/invitation/monde/porte.webp) center 42%/cover;filter:blur(26px) brightness(.62)}
 #inv{box-shadow:0 0 70px rgba(20,8,2,.55)}}
@@ -195,6 +216,7 @@ body::before{content:"";position:fixed;inset:-40px;background:url(/invitation/mo
   </div>
   <div class="layer" id="stage">
     <div class="layer" id="mur"></div>
+    <div class="feu lanterne g" id="lg"></div><div class="feu lanterne d" id="ld"></div>
     <div class="leaf" id="gauche"></div>
     <div class="leaf" id="droite"></div>
     <div class="hint"><b>Derrière cette porte</b><em>une invitation vous attend</em><i></i><span>Poussez la porte</span></div>
@@ -203,13 +225,9 @@ body::before{content:"";position:fixed;inset:-40px;background:url(/invitation/mo
   <button class="skip" id="skip">Passer</button>
   <button class="son" id="son" type="button" aria-label="Couper la musique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button>
   <audio id="musique" preload="auto" loop playsinline></audio>
-  <div class="acts">
-    <a class="btn main" id="rsvp" href="#">Confirmer ma présence</a>
-    <button class="cue" id="cue" type="button" aria-label="Voir les informations">Informations<i></i></button>
-  </div>
   <section class="more" id="more" aria-label="Informations">
-    <p class="m-head">Toutes les informations</p>
-    <p class="m-intro">Une journée pour découvrir le domaine, sa table et ses chevaux, au calme de La Soukra.</p>
+    <button class="cue" id="cue" type="button"><span>Découvrir la journée</span><i></i></button>
+    <div class="m-corps" id="corps">
     <div class="mi">
       <p class="ml">Au programme</p>
       <p class="mv">Une table signée par le chef <em>Aziz Kriaa</em></p>
@@ -240,7 +258,6 @@ body::before{content:"";position:fixed;inset:-40px;background:url(/invitation/mo
       <p class="ml">Votre invitation</p>
       <p class="mv">Valable pour une personne</p>
       <p class="mn">Participation&nbsp;: 450&nbsp;DT par personne</p>
-      <div class="mb"><a class="btn main" id="rsvp2" target="_blank" rel="noopener">Confirmer ma présence</a></div>
       <p class="mn xs">La confirmation s’ouvre dans WhatsApp, avec un message déjà prêt.</p>
     </div>
     <span class="mr"></span>
@@ -250,6 +267,8 @@ body::before{content:"";position:fixed;inset:-40px;background:url(/invitation/mo
     </div>
     <p class="m-sign">Daughter of Gaïa</p>
     <div class="mb m-end"><button class="btn ghost" id="again">Revoir l'ouverture</button></div>
+    </div>
+    <div class="barre"><a class="btn main" id="rsvp" href="#">Confirmer ma présence</a></div>
   </section>
 </div>
 
