@@ -27,7 +27,7 @@ mg=masque([(800,1600),(905,1610),(1010,1690),(1120,1880),(1140,2180),(770,2180),
 mp=masque([(975,1440),(1160,1440),(1250,1560),(1362,1575),(1366,1700),(1290,1760),(1260,1800),(1190,1900),(1062,1900),(1045,1800),(1015,1770),(950,1730)],7)
 ma=masque([(400,1590),(500,1620),(588,1760),(598,1880),(590,1990),(490,1990),(470,1880),(440,1760),(405,1700)],6)
 # le vent : les branches viennent d'une prise où Luma les redessine vraiment, au-dessus de la clôture seulement
-Vt=accorde(video('vP1.mp4'),ref,0)
+Vt=accorde(video('vP1-lent.avi'),ref,0)
 mv=masque([(-60,-60),(1564,-60),(1564,1405),(620,1405),(215,1420),(205,900),(140,560),(-60,560)],10)
 out=[]
 for i,b in enumerate(B):
@@ -39,9 +39,9 @@ B=[cv2.resize(cv2.imread(S+'video/net.jpg'),(W,H),interpolation=cv2.INTER_AREA).
 # seule la tête et l'encolure bougent ; la barre cache la jointure, le corps reste celui du dessin
 m=masque([(50,1100),(270,800),(380,745),(770,745),(850,900),(1010,990),(1190,1120),(1340,1270),(1340,1548),(1250,1537),(1000,1507),(770,1481),(700,1476),(690,1500),(680,1700),(60,1700)],4)
 # la ramure du fond : la prise où elle frémit (peu, mais pour de vrai), au-dessus des oreilles
-R=accorde(video('vC1.mp4'),B[0],0); mr=masque([(-60,-60),(1232,-60),(1232,700),(-60,700)],8)
+R=accorde(video('vC1-lent.avi'),B[0],0); mr=masque([(-60,-60),(1232,-60),(1232,700),(-60,700)],8)
 # au premier plan, la grande branche de gauche de la prairie, qui se balance pour de vrai, détachée de son ciel
-V0=video('vP1.mp4'); X0,Y0,X1,Y1=[int(v*k) for v in (150,400,1060,960)]
+V0=video('vP1-lent.avi'); X0,Y0,X1,Y1=[int(v*k) for v in (150,400,1060,960)]
 pts=[(1085,450),(1085,640),(1000,800),(790,930),(560,975)]
 cs=np.array([np.median(V0[0][int((y-14)*k):int((y+14)*k),int((x-14)*k):int((x+14)*k)].reshape(-1,3),axis=0) for x,y in pts])
 yl=np.arange(Y0,Y1)/k; ciel=np.stack([np.interp(yl,[q[1] for q in pts],cs[:,c]) for c in range(3)],-1)[:,None].astype(np.float32)
