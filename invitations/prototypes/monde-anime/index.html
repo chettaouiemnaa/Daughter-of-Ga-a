@@ -376,8 +376,9 @@ const films = pics.map(p => p.querySelector('video'));
 films.forEach(v => { if (v) { v.muted = true; v.addEventListener('playing', () => v.classList.add('vif')); } });
 const charge = () => films.forEach(v => { if (v) { v.preload = 'auto'; v.load(); } });
 document.readyState === 'complete' ? charge() : addEventListener('load', charge);   /* après la porte, pour ne pas la retarder */
-const filme = k => { const v = films[k]; if (v) { v.currentTime = 0; v.play().catch(() => {}); } };
-const debloque = () => films.forEach(v => { if (v) v.play().then(() => { v.pause(); v.currentTime = 0; v.classList.remove('vif'); }).catch(() => {}); });   /* sur le geste qui ouvre la porte */
+let enCours = -1;
+const filme = k => { const v = films[k]; enCours = k; if (v) { v.currentTime = 0; v.play().catch(() => {}); } };
+const debloque = () => films.forEach((v, k) => { if (v) v.play().then(() => { if (enCours === k) return; v.pause(); v.currentTime = 0; v.classList.remove('vif'); }).catch(() => {}); });   /* sur le geste qui ouvre la porte */
 const rythme = k => SHOTS[k].b || BEAT;
 function play(k){
   filme(k); if (k > 0 && films[k - 1]) at(1600, () => films[k - 1].pause());
@@ -450,7 +451,7 @@ function reset(){
   $('gauche').style.animation = ''; $('droite').style.animation = '';
   $('stage').style.opacity = '';
   shots.forEach(w => { w.style.opacity = ''; w.style.visibility = ''; });
-  films.forEach(v => { if (v) { v.pause(); v.classList.remove('vif'); } });
+  enCours = -1; films.forEach(v => { if (v) { v.pause(); v.classList.remove('vif'); } });
   pics.forEach((p, k) => p.style.transform = SHOTS[k].from); vie.style.transform = SHOTS.at(-1).from;
 }
 $('door').addEventListener('click', open);

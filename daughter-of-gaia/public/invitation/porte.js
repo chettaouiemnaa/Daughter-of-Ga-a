@@ -19,8 +19,8 @@ const IMG = {w:1504, h:2672};
    o = point d'où part le mouvement, from/to = mouvement de caméra, in = transition d'entrée */
 const SHOTS = [
   {src:'allee',           o:'47% 64%', from:'scale(1)',                    to:'scale(1.75)',                 d:3600},
-  {src:'b-cheval-proche', o:'32% 42%', from:'scale(1.18)',                 to:'scale(1.04)',                 in:'fondu'},   // le cheval pie, la tête sur la barrière
-  {src:'b-prairie',       o:'50% 60%', from:'scale(1.14) translateX(4%)',  to:'scale(1.14) translateX(-4%)', in:'fondu'},   // les chevaux broutent sous les oliviers
+  {src:'b-cheval-proche', film:1, b:4300, o:'32% 42%', from:'scale(1.18)',                 to:'scale(1.04)',                 in:'fondu'},   // le cheval pie, la tête sur la barrière
+  {src:'b-prairie',       film:1, b:4300, o:'50% 60%', from:'scale(1.14) translateX(4%)',  to:'scale(1.14) translateX(-4%)', in:'fondu'},   // les chevaux broutent sous les oliviers
   {src:'b-pavillon-soir', o:'60% 62%', from:'scale(1.16) translateX(6%)',  to:'scale(1.16) translateX(-3%)', in:'glisse'},  // la caméra continue de glisser jusqu'à la cabane, sans zoom
   {src:'b-salon-arbres',  o:'50% 86%', from:'scale(1.6)',                  to:'scale(1)',                    d:8500, in:'fondu'}  // du brasero, on recule sous les grands arbres
 ];
@@ -92,7 +92,7 @@ function bird(delay, y, d){
     b.addEventListener('animationend', e => { if (e.target === b) b.remove(); });
   });
 }
-$('scenes').innerHTML = SHOTS.map((s, k) => `<div class="shot" style="z-index:${k}"><img class="pic" style="transform-origin:${s.o};transform:${s.from}" src="/invitation/monde/${s.src}.webp" alt=""></div>`).join('');
+$('scenes').innerHTML = SHOTS.map((s, k) => `<div class="shot" style="z-index:${k}"><div class="pic" style="transform-origin:${s.o};transform:${s.from}"><img src="/invitation/monde/${s.src}.webp" alt="">${s.film && !reduce ? `<video src="/invitation/monde/${s.src}.mp4" muted playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>` : ''}</div></div>`).join('');
 const shots = [...document.querySelectorAll('.shot')], pics = shots.map(w => w.firstChild);
 /* le brasero de la dernière scène : posé dans le même repère que le dessin, il suit exactement la caméra */
 const vie = document.createElement('div'); vie.className = 'vie';
@@ -116,10 +116,20 @@ const ENTER = {
   iris:   (w) => go(w, [{clipPath: 'circle(0% at 50% 55%)', opacity: 1}, {clipPath: 'circle(80% at 50% 55%)', opacity: 1}], {duration: 620, easing: EASE}),
   zoom:   (w) => go(w, [{transform: 'scale(1.3)', opacity: 0}, {transform: 'scale(1)', opacity: 1}], {duration: 380, easing: 'cubic-bezier(.2,0,.2,1)'})
 };
+/* les scènes filmées : le dessin fixe reste dessous et prend le relais si le téléphone refuse la vidéo */
+const films = pics.map(p => p.querySelector('video'));
+films.forEach(v => { if (v) { v.muted = true; v.addEventListener('playing', () => v.classList.add('vif')); } });
+const charge = () => films.forEach(v => { if (v) { v.preload = 'auto'; v.load(); } });
+document.readyState === 'complete' ? charge() : addEventListener('load', charge);   /* après la porte, pour ne pas la retarder */
+let enCours = -1;
+const filme = k => { const v = films[k]; enCours = k; if (v) { v.currentTime = 0; v.play().catch(() => {}); } };
+const debloque = () => films.forEach((v, k) => { if (v) v.play().then(() => { if (enCours === k) return; v.pause(); v.currentTime = 0; v.classList.remove('vif'); }).catch(() => {}); });   /* sur le geste qui ouvre la porte */
+const rythme = k => SHOTS[k].b || BEAT;
 function play(k){
+  filme(k); if (k > 0 && films[k - 1]) at(1600, () => films[k - 1].pause());
   const s = SHOTS[k], last = k === SHOTS.length - 1;
   for (const el of last ? [pics[k], vie] : [pics[k]])
-    go(el, [{transform: s.from}, {transform: s.to}], {duration: s.d || BEAT + 1400, easing: last ? 'cubic-bezier(.3,0,.2,1)' : 'linear'});
+    go(el, [{transform: s.from}, {transform: s.to}], {duration: s.d || rythme(k) + 1400, easing: last ? 'cubic-bezier(.3,0,.2,1)' : 'linear'});
   if (k) { ENTER[s.in](shots[k], shots[k - 1]); at(1600, () => { if (k > 1) shots[k - 2].style.visibility = 'hidden'; }); }
 }
 function final(){
@@ -148,7 +158,7 @@ $('son').addEventListener('click', e => {
 document.addEventListener('visibilitychange', () => { if (document.hidden) audio.pause(); else if (running && !muet) audio.play().catch(() => {}); });
 function open(){
   if (running) return; running = true; musique();
-  inv.classList.add('s-open');
+  inv.classList.add('s-open'); if (!reduce) debloque();
   if (reduce) { $('stage').style.opacity = 0; showLast(); final(); return; }
   /* 1. les deux battants s'ouvrent */
   const swing = (el, deg) => { const from = getComputedStyle(el).transform; el.style.animation = 'none';
@@ -161,12 +171,14 @@ function open(){
     /* 3. on avance dans l'allée, puis on passe d'un lieu à l'autre */
     play(0); inv.classList.add('s-visit');
   });
-  SHOTS.slice(1).forEach((_, k) => at(1500 + FIRST + BEAT * k, () => play(k + 1)));
+  let quand = 1500 + FIRST;
+  for (let k = 1; k < SHOTS.length; k++) { at(quand, () => play(k)); if (k < SHOTS.length - 1) quand += rythme(k); }
   bird(2400, 12, 8);
-  at(1500 + FIRST + BEAT * (SHOTS.length - 2) + 1200, final);
+  at(quand + 1200, final);
 }
 function showLast(){
   const L = shots.length - 1;
+  films.forEach(v => v && v.pause());
   shots.forEach((w, k) => { w.getAnimations().forEach(a => a.cancel()); w.style.opacity = k === L ? 1 : 0; });
   pics.forEach(p => p.getAnimations().forEach(a => a.cancel()));
   vie.getAnimations().forEach(a => a.cancel());
@@ -184,6 +196,7 @@ function reset(){
   $('gauche').style.animation = ''; $('droite').style.animation = '';
   $('stage').style.opacity = '';
   shots.forEach(w => { w.style.opacity = ''; w.style.visibility = ''; });
+  enCours = -1; films.forEach(v => { if (v) { v.pause(); v.classList.remove('vif'); } });
   pics.forEach((p, k) => p.style.transform = SHOTS[k].from); vie.style.transform = SHOTS.at(-1).from;
 }
 $('door').addEventListener('click', open);

@@ -19,13 +19,14 @@ IMG.mkdir(parents=True, exist_ok=True)
 
 # 1. images, en pleine résolution
 grandes = {'porte': MONDE / 'porte.jpg', 'allee': MONDE / 'allee-cheval.jpg',
-           'b-cheval-proche': MONDE / 'balade/cheval-proche.jpg', 'b-prairie': MONDE / 'balade/prairie.jpg',
+           'b-cheval-proche': PROTO_IMG / 'b-cheval-proche.jpg', 'b-prairie': PROTO_IMG / 'b-prairie.jpg',
            'b-pavillon-soir': MONDE / 'balade/pavillon-soir.jpg', 'b-salon-arbres': MONDE / 'balade/salon-arbres.jpg'}
 for nom, f in grandes.items():
     im = Image.open(f).convert('RGB')
-    if im.size != (1504, 2672): im = im.resize((1504, 2672), Image.LANCZOS)
+    if im.width > 1504: im = im.resize((1504, 2672), Image.LANCZOS)
     im.save(IMG / f'{nom}.webp', quality=84, method=6)
 # feuillages, oiseau, papillon : les versions détourées (les PNG de public/monde/elements ont encore leur fond blanc)
+for f in PROTO_IMG.glob('*.mp4'): shutil.copy(f, IMG / f.name)   # les scènes filmées (la première image de chaque film sert de dessin fixe)
 for nom in ['bord-vert-g', 'bord-vert-d', 'fleur-3', 'oiseau-2', 'papillon-1']:
     im = Image.open(PROTO_IMG / f'{nom}.webp')
     assert im.mode == 'RGBA' and im.getchannel('A').getextrema()[0] == 0, f'{nom} : pas détouré'
