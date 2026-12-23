@@ -44,7 +44,7 @@ script = re.search(r'<script>\n(.*?)\n</script>', html, re.S)
 js, html = script.group(1), html[:script.start()] + '<script src="/invitation/porte.js"></script>' + html[script.end():]
 def chemins(t):
     t = re.sub(r'img/([\w-]+)\.(?:jpg|webp)', r'/invitation/monde/\1.webp', t)
-    return t.replace("img/${s.src}.jpg", "/invitation/monde/${s.src}.webp").replace("img/${f.src}.webp", "/invitation/monde/${f.src}.webp")
+    return t.replace("img/${s.src}.mp4", "/invitation/monde/${s.src}.mp4").replace("img/${s.src}.jpg", "/invitation/monde/${s.src}.webp").replace("img/${f.src}.webp", "/invitation/monde/${f.src}.webp")
 html, js = chemins(html), chemins(js)
 assert 'img/' not in js and 'img/' not in html.split('<body')[0].replace('<img', ''), 'chemin d\u2019image oublié'
 # le nom de l'invité : /invitation/prenom-nom, ou #prenom-nom
