@@ -3,6 +3,10 @@
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/tournages", "destination": "/tournages.html" },
+    { "source": "/invitation", "destination": "/invitation/index.html" },
+    { "source": "/invitation/enveloppe", "destination": "/invitation/enveloppe/index.html" },
+    { "source": "/invitation/enveloppe/:invite", "destination": "/invitation/enveloppe/index.html" },
+    { "source": "/invitation/:invite", "destination": "/invitation/index.html" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
   "headers": [
