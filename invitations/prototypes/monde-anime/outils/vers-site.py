@@ -26,7 +26,6 @@ for nom, f in grandes.items():
     if im.size != (1504, 2672): im = im.resize((1504, 2672), Image.LANCZOS)
     im.save(IMG / f'{nom}.webp', quality=84, method=6)
 # feuillages, oiseau, papillon : les versions détourées (les PNG de public/monde/elements ont encore leur fond blanc)
-for f in [*PROTO_IMG.glob('vent-*.webp'), PROTO_IMG / 'queues.webp']: shutil.copy(f, IMG / f.name)
 for nom in ['bord-vert-g', 'bord-vert-d', 'fleur-3', 'oiseau-2', 'papillon-1']:
     im = Image.open(PROTO_IMG / f'{nom}.webp')
     assert im.mode == 'RGBA' and im.getchannel('A').getextrema()[0] == 0, f'{nom} : pas détouré'
@@ -45,7 +44,7 @@ script = re.search(r'<script>\n(.*?)\n</script>', html, re.S)
 js, html = script.group(1), html[:script.start()] + '<script src="/invitation/porte.js"></script>' + html[script.end():]
 def chemins(t):
     t = re.sub(r'img/([\w-]+)\.(?:jpg|webp)', r'/invitation/monde/\1.webp', t)
-    return t.replace("img/vent-${", "/invitation/monde/vent-${").replace("img/${s.src}.jpg", "/invitation/monde/${s.src}.webp").replace("img/${f.src}.webp", "/invitation/monde/${f.src}.webp")
+    return t.replace("img/${s.src}.jpg", "/invitation/monde/${s.src}.webp").replace("img/${f.src}.webp", "/invitation/monde/${f.src}.webp")
 html, js = chemins(html), chemins(js)
 assert 'img/' not in js and 'img/' not in html.split('<body')[0].replace('<img', ''), 'chemin d\u2019image oublié'
 # le nom de l'invité : /invitation/prenom-nom, ou #prenom-nom
