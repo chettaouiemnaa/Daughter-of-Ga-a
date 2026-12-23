@@ -1,20 +1,20 @@
-/* Daughter of Gaïa — invitation. Images servies depuis /invitation/img/ */
+/* Daughter of Gaïa — invitation. Images servies depuis /invitation/enveloppe/img/ */
 window.DG_ASSETS = {
-  "envPaper": "/invitation/img/papier.jpg",
-  "envSeal": "/invitation/img/cachet.webp",
-  "signature": "/invitation/img/signature.png",
-  "scene": "/invitation/img/domaine.jpg",
-  "sceneSoft": "/invitation/img/domaine-flou.jpg",
+  "envPaper": "/invitation/enveloppe/img/papier.jpg",
+  "envSeal": "/invitation/enveloppe/img/cachet.webp",
+  "signature": "/invitation/enveloppe/img/signature.png",
+  "scene": "/invitation/enveloppe/img/domaine.jpg",
+  "sceneSoft": "/invitation/enveloppe/img/domaine-flou.jpg",
   "boughs": [
-    "/invitation/img/branche-0.webp",
-    "/invitation/img/branche-1.webp",
-    "/invitation/img/branche-2.webp",
-    "/invitation/img/branche-3.webp"
+    "/invitation/enveloppe/img/branche-0.webp",
+    "/invitation/enveloppe/img/branche-1.webp",
+    "/invitation/enveloppe/img/branche-2.webp",
+    "/invitation/enveloppe/img/branche-3.webp"
   ],
   "birds": [
-    "/invitation/img/oiseau-0.png",
-    "/invitation/img/oiseau-1.png",
-    "/invitation/img/oiseau-2.png"
+    "/invitation/enveloppe/img/oiseau-0.png",
+    "/invitation/enveloppe/img/oiseau-1.png",
+    "/invitation/enveloppe/img/oiseau-2.png"
   ]
 };
 
@@ -212,7 +212,7 @@ const GUESTS = {
   "youssef-hmida": {name: "Youssef Hmida", places: 1}
 };
 function guestFromHash(){
-  const slug = (location.hash || '').slice(1).toLowerCase();
+  const slug = decodeURIComponent((location.pathname.match(/^\/invitation\/enveloppe\/([^/]+)\/?$/) || [])[1] || (location.hash || '').slice(1)).toLowerCase();
   if(!/^[a-z0-9-]{2,60}$/.test(slug)) return {name: '', places: 1};
   if(GUESTS[slug]) return GUESTS[slug];
   return {name: slug.split('-').filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '), places: 1};

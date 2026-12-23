@@ -1,31 +1,259 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Une invitation vous attend · Daughter of Gaïa</title>
-<meta name="description" content="Touchez le cachet pour découvrir votre invitation au domaine Daughter of Gaïa, à La Soukra.">
-<!-- page réservée aux invités : pas de référencement -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1c120b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Poussez la porte : une invitation vous attend au domaine Daughter of Gaïa, à La Soukra.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Daughter of Gaïa">
-<meta property="og:url" content="https://www.daughterofgaia.com/invitation">
 <meta property="og:title" content="Une invitation vous attend · Daughter of Gaïa">
-<meta property="og:description" content="Touchez le cachet pour découvrir votre invitation.">
-<meta property="og:image" content="https://www.daughterofgaia.com/invitation/img/partage.jpg">
+<meta property="og:description" content="Poussez la porte pour découvrir votre invitation.">
+<meta property="og:image" content="https://www.daughterofgaia.com/invitation/apercu-porte.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="/invitation/img/papier.jpg">
-<link rel="preload" as="image" href="/invitation/img/cachet.webp">
+<meta charset="utf-8">
+<title>Une invitation vous attend · Daughter of Gaïa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/invitation/invitation.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/invitation/monde/porte.webp">
+<link rel="preload" as="image" href="/invitation/monde/allee.webp">
+<link rel="preload" as="image" href="/invitation/monde/b-cheval-proche.webp">
+<link rel="preload" as="image" href="/invitation/monde/b-prairie.webp">
+<link rel="preload" as="image" href="/invitation/monde/b-pavillon-soir.webp">
+<link rel="preload" as="image" href="/invitation/monde/b-salon-arbres.webp">
+<link rel="preload" as="image" href="/invitation/monde/bord-vert-g.webp">
+<link rel="preload" as="image" href="/invitation/monde/bord-vert-d.webp">
+
+<style>
+:root{color-scheme:light;--ink:#2B2118;--text:#5a4f42;--olive:#626A4E}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#1c120b;overflow:hidden;overscroll-behavior:none}
+body{font:16px/1.5 'Jost',system-ui,sans-serif;color:var(--ink)}
+#inv{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,calc(100dvh*.5628));transform:translateX(-50%);overflow:hidden;container-type:size;background:#e9dfcc;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain;scrollbar-width:none}
+#inv::-webkit-scrollbar{display:none}
+/* téléphone et tablette debout : l'invitation remplit tout l'écran, sans bande sur les côtés */
+@media (max-width:600px),(max-width:1024px) and (orientation:portrait){#inv{width:100vw}}
+#inv.s-final{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.layer{position:absolute;inset:0}
+.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* le monde derrière la porte */
+#monde{z-index:0}#stage{z-index:1}
+#monde>.mist{z-index:10}#monde>.bords{z-index:11}#monde>.flora{z-index:12}#monde>.sky{z-index:13}#monde>.card{z-index:14}
+/* les bordures de plantes, comme dans la vidéo : elles encadrent tout le montage */
+.bords{position:absolute;inset:0;pointer-events:none}
+.bord{position:absolute;top:-2%;bottom:-2%;transition:transform 2s cubic-bezier(.2,.7,.2,1)}
+.bord img{display:block;height:100%;width:auto;animation:sway3 7s ease-in-out infinite alternate}
+.bord.g{left:-2%;transform:translateX(-105%)}.bord.g img{transform-origin:0 100%}
+.bord.d{right:-2%;transform:translateX(105%)}.bord.d img{transform-origin:100% 100%;animation-delay:-3.5s}
+.s-final .bord.g{transform:translateX(-24%)}.s-final .bord.d{transform:translateX(24%)}
+@keyframes sway3{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+.shot{position:absolute;inset:0;overflow:hidden;opacity:0;will-change:transform,clip-path,opacity}
+.shot:first-child{opacity:1}
+.shot img{will-change:transform}
+.skip{position:absolute;z-index:7;right:calc(3cqw + env(safe-area-inset-right,0px));bottom:calc(2.5cqh + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(43,33,24,.4);color:#F6F1E7;font:400 12px/1 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s ease}
+.s-visit .skip{opacity:1;pointer-events:auto}
+.s-final .skip{opacity:0;pointer-events:none}
+
+/* la façade : le mur percé à la forme de l'arche, et les deux battants */
+#stage{will-change:transform,opacity;perspective:220cqh}
+#mur{background:url(/invitation/monde/porte.webp) center/cover}
+.leaf{position:absolute;inset:0;background:url(/invitation/monde/porte.webp) center/cover;will-change:transform;backface-visibility:hidden}
+.leaf::after{content:"";position:absolute;inset:0;background:#1c0d04;opacity:0;transition:opacity 2.4s ease-in}
+.s-open .leaf::after{opacity:.45}
+
+.hint{position:absolute;left:0;right:0;top:13%;display:flex;flex-direction:column;align-items:center;text-align:center;color:#FBEFD9;text-shadow:0 1px 3px rgba(70,25,5,.45);transition:opacity .8s ease;pointer-events:none}
+.hint b{font:500 min(1.5cqh,3.2cqw)/1.2 'Jost',sans-serif;letter-spacing:.34em;text-transform:uppercase;padding-left:.34em}
+.hint em{display:block;margin-top:1.2cqh;font:italic 400 min(4.2cqh,8.6cqw)/1.1 'Cormorant Garamond',serif}
+.hint i{display:block;width:min(6cqh,13cqw);height:1px;background:#FBEFD9;margin:1.6cqh 0}
+.hint span{font:400 min(1.25cqh,2.8cqw)/1.2 'Jost',sans-serif;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em}
+.door{position:absolute;z-index:5;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.door:focus-visible{outline:2px solid #FBEFD9;outline-offset:4px}
+.s-open .door{pointer-events:none}
+.s-open .hint{opacity:0}
+/* la porte s'entrouvre un instant, de temps en temps, comme pour inviter à entrer */
+#inv:not(.s-open) #gauche{animation:ajarL 5s ease-in-out 1.6s infinite}
+#inv:not(.s-open) #droite{animation:ajarR 5s ease-in-out 1.6s infinite}
+@keyframes ajarL{0%,64%,100%{transform:rotateY(0)}76%{transform:rotateY(-9deg)}88%{transform:rotateY(-2deg)}}
+@keyframes ajarR{0%,64%,100%{transform:rotateY(0)}76%{transform:rotateY(9deg)}88%{transform:rotateY(2deg)}}
+@media (prefers-reduced-motion:reduce){#inv #gauche,#inv #droite{animation:none}}
+
+/* brume, texte et fleurs de la fin */
+.mist{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.2s ease;background:linear-gradient(to bottom,rgba(246,240,228,.86) 0,rgba(246,240,228,.8) 30%,rgba(246,240,228,.55) 40%,rgba(246,240,228,.2) 48%,rgba(246,240,228,0) 54%)}
+.s-final .mist{opacity:1}
+.flora{position:absolute;inset:0;pointer-events:none}
+.fl{position:absolute;transition:transform 2.8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--w,0s)}
+.fl img{display:block;width:100%;height:auto;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(2.2deg)}}
+.card{position:absolute;left:0;right:0;top:12%;padding:0 9cqw;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
+.card>*{opacity:0;transform:translateY(1.4cqh);transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.2,.6,.2,1)}
+.s-final .card>*{opacity:1;transform:none}
+.s-final .card>:nth-child(2){transition-delay:.4s}.s-final .card>:nth-child(3){transition-delay:.8s}
+.s-final .card>:nth-child(4){transition-delay:1.2s}.s-final .card>:nth-child(5){transition-delay:3.6s}.s-final .card>:nth-child(6){transition-delay:4s}
+.c-logo{margin:0;font:500 min(1.5cqh,3.2cqw)/1 'Jost',sans-serif;letter-spacing:.34em;text-transform:uppercase;padding-left:.34em;color:#5a3a22}
+.c-sub{margin:1cqh 0 0;font:400 min(1.15cqh,2.5cqw)/1 'Jost',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#626A4E;padding-left:.3em}
+.c-s{margin:2.6cqh 0 0;font:italic 400 min(2.6cqh,5.6cqw)/1.3 'Cormorant Garamond',serif;color:var(--text)}
+.c-guest{margin:.4cqh 0 0;font:400 min(6.6cqh,14cqw)/1.25 'Pinyon Script','Cormorant Garamond',cursive;color:#3F4A2C;text-wrap:balance}
+.c-guest span{display:inline-block;padding:0 .2em;clip-path:inset(-30% 100% -30% 0)}
+.s-final .c-guest span{animation:write 2.8s cubic-bezier(.5,0,.4,1) 1.4s forwards}
+@keyframes write{to{clip-path:inset(-30% -6% -30% 0)}}
+.c-title{margin:.2cqh 0 0;font:300 min(3cqh,6.6cqw)/1.15 'Cormorant Garamond',serif}
+.c-date{margin:2.6cqh 0 0;font:400 min(1.6cqh,3.5cqw)/1.6 'Jost',sans-serif;letter-spacing:.26em;text-transform:uppercase;padding-left:.26em}
+.c-date small{display:block;font-size:.86em;letter-spacing:.18em;color:var(--text)}
+
+/* oiseaux et papillons : trajectoires CSS, sans à-coups */
+.sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bird{position:absolute;left:0;top:0;width:9cqw;animation:glide var(--d,11s) linear forwards;will-change:transform}
+.bird img{display:block;width:100%;height:auto;animation:beat .34s ease-in-out infinite alternate}
+@keyframes beat{to{transform:scaleY(.45)}}
+@keyframes glide{
+  0%{transform:translate3d(-14cqw,var(--y),0) rotate(-4deg)}
+  50%{transform:translate3d(46cqw,calc(var(--y) - 4cqh),0) rotate(2deg)}
+  100%{transform:translate3d(112cqw,calc(var(--y) - 1cqh),0) rotate(-3deg)}}
+.bf{position:absolute;left:0;top:0;width:8cqw;opacity:0;transition:opacity 1.4s ease 2s}
+.s-final .bf{opacity:1}
+.bf img{display:block;width:100%;height:auto;animation:flap .17s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.25)}}
+.bf.b1{animation:path1 16s ease-in-out infinite}
+.bf.b2{animation:path2 19s ease-in-out infinite;width:7cqw}
+@keyframes path1{
+  0%{transform:translate(78cqw,96cqh) rotate(-20deg)}25%{transform:translate(70cqw,80cqh) rotate(-35deg)}
+  50%{transform:translate(84cqw,72cqh) rotate(15deg)}75%{transform:translate(66cqw,86cqh) rotate(-50deg)}100%{transform:translate(78cqw,96cqh) rotate(-20deg)}}
+@keyframes path2{
+  0%{transform:translate(-8cqw,58cqh) rotate(40deg)}30%{transform:translate(10cqw,66cqh) rotate(70deg)}
+  60%{transform:translate(4cqw,78cqh) rotate(20deg)}100%{transform:translate(-8cqw,58cqh) rotate(40deg)}}
+
+.acts{position:absolute;z-index:6;left:0;right:0;bottom:calc(4cqh + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:1.4cqh;opacity:0;transform:translateY(2cqh);transition:opacity 1.2s ease 2.4s,transform 1.4s ease 2.4s;pointer-events:none}
+.s-final .acts{opacity:1;transform:none;pointer-events:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;width:min(70cqw,320px);border-radius:999px;border:1px solid transparent;font:400 13px/1 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;padding:0 18px}
+.btn{white-space:nowrap}
+@media (max-width:360px){.btn{width:min(82cqw,320px);font-size:12px;letter-spacing:.14em}}
+.btn.main{background:var(--olive);color:#F6F1E7}
+.btn.ghost{background:rgba(243,237,225,.86);color:var(--ink);border-color:rgba(98,106,78,.35)}
+.btn:focus-visible{outline:2px solid #F6F1E7;outline-offset:3px}
+.cue{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 18px 0 calc(18px + .3em);border:1px solid rgba(98,106,78,.3);border-radius:999px;background:rgba(243,237,225,.86);color:var(--ink);font:400 11px/1 'Jost',sans-serif;letter-spacing:.3em;text-transform:uppercase;cursor:pointer}
+.cue i{display:block;width:7px;height:7px;margin-top:-4px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px) rotate(45deg)}}
+
+/* sous la dernière image : les informations pratiques, comme dans l'invitation classique */
+.more{position:absolute;left:0;right:0;top:100%;display:none;padding:9cqh 9cqw calc(7cqh + env(safe-area-inset-bottom,0px));text-align:center;color:var(--ink);
+  background:linear-gradient(#F4EEE2,#EFE7D7)}
+.s-final .more{display:block}
+.more::before{content:"";position:absolute;left:0;right:0;top:-6cqh;height:6cqh;background:linear-gradient(to bottom,rgba(244,238,226,0),#F4EEE2);pointer-events:none}
+.m-head{margin:0 0 1.2cqh;font:italic 300 min(3.4cqh,7.4cqw)/1.15 'Cormorant Garamond',serif;color:#3F4A2C}
+.m-intro{margin:0 auto;max-width:30em;font:400 13px/1.6 'Jost',sans-serif;color:var(--text)}
+.mi{padding:3.4cqh 0}
+.mr{display:block;width:44px;height:1px;margin:0 auto;background:rgba(98,106,78,.45)}
+.ml{margin:0 0 1.1cqh;font:400 11px/1 'Jost',sans-serif;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em;color:var(--olive)}
+.mv{margin:0;font:400 min(2.7cqh,5.9cqw)/1.3 'Cormorant Garamond',serif;color:var(--ink);text-wrap:balance}
+.mv.sm{font-size:min(2.4cqh,5.2cqw)}
+.mv em{font-style:italic;color:#3F4A2C}
+.mn{margin:1cqh auto 0;max-width:26em;font:400 13px/1.6 'Jost',sans-serif;color:var(--text);text-wrap:pretty}
+.mn.xs{font-size:12px;margin-top:1.2cqh}
+.mb{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:2.2cqh}
+.more .btn.ghost{background:transparent}
+.more .btn:focus-visible{outline-color:var(--olive)}
+a.tel{display:inline-block;padding:8px 4px;color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(98,106,78,.4)}
+.m-end{margin-top:2cqh}
+.m-sign{margin:4cqh 0 0;font:400 min(4.4cqh,9.6cqw)/1 'Pinyon Script',cursive;color:#3F4A2C}
+.son{position:absolute;z-index:8;left:calc(3cqw + env(safe-area-inset-left,0px));bottom:calc(2.5cqh + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:0;background:rgba(43,33,24,.4);color:#F6F1E7;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
+#inv.a-son.s-open .son{display:flex}
+.s-final .son{background:rgba(243,237,225,.86);color:var(--ink);border:1px solid rgba(98,106,78,.3)}
+.son svg{width:20px;height:20px}
+.son .off{display:none}.son.muet .on{display:none}.son.muet .off{display:block}
+@media (prefers-reduced-motion:reduce){.fl img,.bf,.bf img,.bird,.bird img{animation:none}}
+@media (min-width:1025px),(min-width:601px) and (orientation:landscape){
+body::before{content:"";position:fixed;inset:-40px;background:url(/invitation/monde/porte.webp) center 42%/cover;filter:blur(26px) brightness(.62)}
+#inv{box-shadow:0 0 70px rgba(20,8,2,.55)}}
+</style>
+
 </head>
 <body>
-<div id="inv"></div>
-<script src="/invitation/invitation.js"></script>
+<div id="inv">
+  <div class="layer" id="monde">
+    <div class="layer" id="scenes"></div>
+    <div class="mist"></div>
+    <div class="bords"><div class="bord g"><img src="/invitation/monde/bord-vert-g.webp" alt=""></div><div class="bord d"><img src="/invitation/monde/bord-vert-d.webp" alt=""></div></div>
+    <div class="flora" id="flora"></div>
+    <div class="sky" id="sky">
+      <div class="bf b1"><img src="/invitation/monde/papillon-1.webp" alt=""></div>
+      <div class="bf b2"><img src="/invitation/monde/papillon-1.webp" alt=""></div>
+    </div>
+    <div class="card">
+      <p class="c-logo">Daughter of Gaïa</p>
+      <p class="c-sub">Domaine · La Soukra</p>
+      <p class="c-s">a le plaisir de convier</p>
+      <p class="c-guest"><span id="guest">nos invités</span></p>
+      <p class="c-title">à la découverte du domaine</p>
+      <p class="c-date">Samedi 26 décembre 2026<small>de 11 h à 17 h · La Soukra</small></p>
+    </div>
+  </div>
+  <div class="layer" id="stage">
+    <div class="layer" id="mur"></div>
+    <div class="leaf" id="gauche"></div>
+    <div class="leaf" id="droite"></div>
+    <div class="hint"><b>Derrière cette porte</b><em>une invitation vous attend</em><i></i><span>Poussez la porte</span></div>
+    <button class="door" id="door" aria-label="Pousser la porte et ouvrir l'invitation"></button>
+  </div>
+  <button class="skip" id="skip">Passer</button>
+  <button class="son" id="son" type="button" aria-label="Couper la musique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+  <audio id="musique" preload="auto" loop playsinline></audio>
+  <div class="acts">
+    <a class="btn main" id="rsvp" href="#">Confirmer ma présence</a>
+    <button class="cue" id="cue" type="button" aria-label="Voir les informations">Informations<i></i></button>
+  </div>
+  <section class="more" id="more" aria-label="Informations">
+    <p class="m-head">Toutes les informations</p>
+    <p class="m-intro">Une journée pour découvrir le domaine, sa table et ses chevaux, au calme de La Soukra.</p>
+    <div class="mi">
+      <p class="ml">Au programme</p>
+      <p class="mv">Une table signée par le chef <em>Aziz Kriaa</em></p>
+      <p class="mv">&amp; un show</p>
+    </div>
+    <span class="mr"></span>
+    <div class="mi">
+      <p class="ml">Quand</p>
+      <p class="mv">Samedi 26 décembre 2026</p>
+      <p class="mn">De 11 h à 17 h</p>
+      <div class="mb"><a class="btn ghost" id="cal" target="_blank" rel="noopener">Ajouter au calendrier</a></div>
+    </div>
+    <span class="mr"></span>
+    <div class="mi">
+      <p class="ml">Dress code</p>
+      <p class="mv">Chic champêtre</p>
+      <p class="mn">Le domaine se découvre sur l’herbe&nbsp;: préférez les talons larges ou les chaussures plates.</p>
+    </div>
+    <span class="mr"></span>
+    <div class="mi">
+      <p class="ml">Accès</p>
+      <p class="mv sm">64 avenue Fattouma Bourguiba<br>La Soukra, Tunis</p>
+      <p class="mn">Parking privé sur place</p>
+      <div class="mb"><a class="btn ghost" id="maps" target="_blank" rel="noopener">Itinéraire</a></div>
+    </div>
+    <span class="mr"></span>
+    <div class="mi">
+      <p class="ml">Votre invitation</p>
+      <p class="mv">Valable pour une personne</p>
+      <p class="mn">Participation&nbsp;: 450&nbsp;DT par personne</p>
+      <div class="mb"><a class="btn main" id="rsvp2" target="_blank" rel="noopener">Confirmer ma présence</a></div>
+      <p class="mn xs">La confirmation s’ouvre dans WhatsApp, avec un message déjà prêt.</p>
+    </div>
+    <span class="mr"></span>
+    <div class="mi">
+      <p class="ml">Contact</p>
+      <a class="mv tel" href="tel:+21628980970">+216 28 980 970</a>
+    </div>
+    <p class="m-sign">Daughter of Gaïa</p>
+    <div class="mb m-end"><button class="btn ghost" id="again">Revoir l'ouverture</button></div>
+  </section>
+</div>
+
+<script src="/invitation/porte.js"></script>
+
 </body>
 </html>
