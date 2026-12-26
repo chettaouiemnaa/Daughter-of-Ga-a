@@ -44,9 +44,9 @@ const V_SALON = "/images/salon.jpg";
    800 px pour le défilement et en 1600 px pour le plein écran. Aucune
    photo de la maison : elle reste réservée aux tournages. */
 const VISITE = [
-  { id: "arrivee", photos: ["046", "016", "191", "202", "187", "181", "189"] },
+  { id: "arrivee", photos: ["046", "016", "191", "202", "187", "185", "189"] },
   { id: "exterieurs", photos: ["003", "014", "025", "033", "030", "048", "244", "249"] },
-  { id: "terrasse", photos: ["004", "010", "055", "206", "216", "219", "228"] },
+  { id: "terrasse", photos: ["004", "010", "055", "206", "216", "215", "228"] },
   { id: "interieur", photos: ["270", "135", "151", "155", "264", "276", "259"] },
   { id: "cuisine", photos: ["288", "289", "290", "291"] },
   { id: "sanitaires", photos: ["159", "166", "173", "175", "169", "170"] },
@@ -259,7 +259,7 @@ fr: {
       arrivee: { nav: "Arrivée", titre: "L'arrivée et le parking",
         texte: "Un portail privé, une allée sous les arbres et un espace de stationnement à l'entrée du domaine. Vos invités arrivent au calme, loin de l'agitation de la ville.",
         reperes: ["Portail privé", "Stationnement sur place", "Allées éclairées le soir"],
-        legendes: { "187": "L'espace de stationnement", "181": "L'espace de stationnement", "189": "L'espace de stationnement" } },
+        legendes: { "187": "L'espace de stationnement", "185": "L'espace de stationnement", "189": "L'espace de stationnement" } },
       exterieurs: { nav: "Jardin", titre: "Le jardin et les extérieurs",
         texte: "650\u00a0m² aménagés à l'ombre des arbres, une pelouse généreuse et un salon autour du foyer extérieur. Le cœur de vos réceptions en plein air, de jour comme de nuit.",
         reperes: ["650\u00a0m² aménagés", "Salon autour du foyer", "Lumière du soir"] },
@@ -457,7 +457,7 @@ en: {
       arrivee: { nav: "Arrival", titre: "Arrival and parking",
         texte: "A private gate, a tree-lined drive and parking at the entrance to the estate. Your guests arrive in calm, far from the bustle of the city.",
         reperes: ["Private gate", "Parking on site", "Paths lit at night"],
-        legendes: { "187": "Parking area", "181": "Parking area", "189": "Parking area" } },
+        legendes: { "187": "Parking area", "185": "Parking area", "189": "Parking area" } },
       exterieurs: { nav: "Garden", titre: "The garden and outdoor spaces",
         texte: "650\u00a0m² laid out in the shade of the trees, a generous lawn and a lounge around the outdoor fire pit. The heart of your open-air receptions, by day and by night.",
         reperes: ["650\u00a0m² laid out", "Lounge around the fire pit", "Evening light"] },
