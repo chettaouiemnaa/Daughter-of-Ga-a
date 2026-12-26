@@ -34,12 +34,12 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const slug = decodeURIComponent((location.pathname.match(/^\/invitation\/([^/]+)\/?$/) || [])[1] || location.hash.slice(1)).toLowerCase();
 const name = GUESTS[slug] || (/^[a-z0-9-]{2,60}$/.test(slug) ? slug.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ') : '');
 if (name) $('guest').textContent = name;
-$('rsvp').href = 'https://wa.me/21628980970?text=' + encodeURIComponent(`Bonjour Daughter of Gaïa${name ? ', c’est ' + name : ''}. Je vous confirme ma présence le samedi 26 décembre 2026. À très bientôt !`);
+$('rsvp').href = 'https://wa.me/21628980970?text=' + encodeURIComponent(`Bonjour Daughter of Gaïa${name ? ', c’est ' + name : ''}. Je vous confirme ma présence le mercredi 3 mars 2027. À très bientôt !`);
 $('rsvp').target = '_blank'; $('rsvp').rel = 'noopener';
 const LIEU = 'Daughter of Gaïa, 64 avenue Fattouma Bourguiba, La Soukra, Tunisie';
 $('maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(LIEU);
 $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Daughter of Gaïa — Découverte du domaine') +
-  '&dates=20261226T100000Z/20261226T160000Z&location=' + encodeURIComponent(LIEU) + '&details=' + encodeURIComponent('Invitation Daughter of Gaïa. Contact : +216 28 980 970');
+  '&dates=20270303T100000Z/20270303T160000Z&location=' + encodeURIComponent(LIEU) + '&details=' + encodeURIComponent('Invitation Daughter of Gaïa. Contact : +216 28 980 970');
 
 const renderFlora = () => $('flora').innerHTML = FLORA.map(f => `<div class="fl" style="${f.css};--w:${f.w}s"><img src="/invitation/monde/${f.src}.webp" alt="" style="transform-origin:${f.o}"></div>`).join('');
 renderFlora();

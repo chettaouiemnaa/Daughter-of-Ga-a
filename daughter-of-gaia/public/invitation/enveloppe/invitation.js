@@ -127,11 +127,11 @@ window.DGInvite = function(root, opts = {}){
     whatsapp: '21628980970',
     mapsQuery: 'Daughter of Gaïa, 64 avenue Fattouma Bourguiba, La Soukra, Tunisie',
     eventName: 'Découverte du domaine',
-    dateText: 'samedi 26 décembre 2026',
-    calStart: '20261226T100000Z', calEnd: '20261226T160000Z',    /* 11 h – 17 h, heure de Tunis */
+    dateText: 'mercredi 3 mars 2027',
+    calStart: '20270303T100000Z', calEnd: '20270303T160000Z',    /* 11 h – 17 h, heure de Tunis */
     guest: '',
     title: 'à la découverte<br>du domaine',
-    date: 'Samedi 26 décembre 2026',
+    date: 'Mercredi 3 mars 2027',
     time: 'de 11 h à 17 h',
     address: 'à La Soukra'
   }, opts.content || {});
