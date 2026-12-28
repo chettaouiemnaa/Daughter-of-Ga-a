@@ -199,3 +199,63 @@ fs.writeFileSync(sortie, html, "utf-8");
 
 const mots = (CONTENU.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean)).length;
 console.log(`${sortie} genere — titre propre, ${mots} mots indexables`);
+
+/* ═══════════════════════════════════════════════════════════════
+   Page /visite : la visite en images réservée aux professionnels.
+
+   Elle n'est liée nulle part sur le site et ne figure ni dans le plan
+   du site ni dans robots.txt (qui est public et la signalerait). Elle
+   demande aux moteurs de ne pas l'indexer. Son HTML propre sert surtout
+   l'aperçu de partage : WhatsApp lit le titre, la description et la
+   photo directement dans ce fichier, sans exécuter le JavaScript.
+   ═══════════════════════════════════════════════════════════════ */
+
+const V_TITRE = "Daughter of Gaïa, visite privée du domaine";
+const V_DESCRIPTION =
+  "Le domaine espace par espace, en images. L'arrivée, le jardin, la terrasse couverte, l'intérieur, la cuisine, les sanitaires et le côté des chevaux.";
+const V_URL = "https://www.daughterofgaia.com/visite";
+const V_IMAGE = "https://www.daughterofgaia.com/images/visite-partage.jpg";
+const V_IMAGE_ALT = "La terrasse couverte et son bar éclairés le soir, face au jardin du domaine Daughter of Gaïa";
+
+const V_CONTENU = `
+      <div style="max-width:40rem;margin:4rem auto;padding:0 1.5rem;font-family:system-ui,sans-serif;line-height:1.7;color:#2B2118;">
+        <h1 style="font-weight:400;">Daughter of Gaïa, visite privée du domaine</h1>
+        <p>Cette visite en images a besoin de JavaScript pour s'afficher. Pour organiser une visite sur place, écrivez-nous à <a href="mailto:contact@daughterofgaia.com">contact@daughterofgaia.com</a> ou appelez le <a href="tel:+21628980970">+216 28 980 970</a>.</p>
+      </div>`;
+
+let vHtml = fs.readFileSync(source, "utf-8");
+const vRemplacements = [
+  [/<title>[^<]*<\/title>/, `<title>${V_TITRE}</title>`],
+  [/(<meta name="robots" content=")[^"]*(")/, `$1noindex, nofollow$2`],
+  [/(<meta name="description" content=")[^"]*(")/, `$1${V_DESCRIPTION}$2`],
+  [/(<link rel="canonical" href=")[^"]*(")/, `$1${V_URL}$2`],
+  [/(<meta property="og:url" content=")[^"]*(")/, `$1${V_URL}$2`],
+  [/(<meta property="og:title" content=")[^"]*(")/, `$1${V_TITRE}$2`],
+  [/(<meta property="og:description" content=")[^"]*(")/, `$1${V_DESCRIPTION}$2`],
+  [/(<meta property="og:image" content=")[^"]*(")/, `$1${V_IMAGE}$2`],
+  [/(<meta property="og:image:alt" content=")[^"]*(")/, `$1${V_IMAGE_ALT}$2`],
+  [/(<meta name="twitter:title" content=")[^"]*(")/, `$1${V_TITRE}$2`],
+  [/(<meta name="twitter:description" content=")[^"]*(")/, `$1${V_DESCRIPTION}$2`],
+  [/(<meta name="twitter:image" content=")[^"]*(")/, `$1${V_IMAGE}$2`],
+  [/<noscript>.*?<\/noscript>/s, `<noscript>${V_CONTENU}\n    </noscript>`],
+];
+let vEchecs = 0;
+for (const [re, remplacement] of vRemplacements) {
+  if (!re.test(vHtml)) {
+    console.error("Motif introuvable (visite) :", re);
+    vEchecs++;
+    continue;
+  }
+  vHtml = vHtml.replace(re, remplacement);
+}
+/* Les données structurées décrivent l'établissement pour Google : sans
+   objet sur une page qui ne doit pas être indexée. */
+vHtml = vHtml.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
+
+if (vEchecs > 0) {
+  console.error(`\n${vEchecs} remplacement(s) impossible(s) — page visite non generee.`);
+  process.exit(1);
+}
+const vSortie = path.join(DIST, "visite.html");
+fs.writeFileSync(vSortie, vHtml, "utf-8");
+console.log(`${vSortie} genere — page privee, non indexee`);
